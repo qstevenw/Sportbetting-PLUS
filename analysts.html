@@ -289,7 +289,7 @@
 <div id="toast"></div>
 
 <script src="./analyst-core.js?v=20261115all"></script>
-<script src="./analyst-advice.js?v=20261115all"></script>
+<script src="./analyst-advice.js?v=20261129bf"></script>
 <script src="./nhl_stake_core.js?v=20261004total2"></script>
 <script src="./nhl_bet365_core.js?v=20261004total2"></script>
 <script>
@@ -1255,11 +1255,22 @@
     if (!table) return `<span class="arec" data-advrec="1" title="系統戰績（存檔判斷，自 ${rec.since.slice(5).replace('-', '/')}）">📒 ${short(lg)}</span>`;
     let h = '';
     {
-      const RULE = { anomaly: '異常', both: '異常', spot: '價差', lineMove: '加深', analysts: '分析師' };
+      const RULE = { anomaly: '異常', both: '異常＋分析師', spot: '價差', lineMove: '加深', analysts: '分析師' };   // both＝分析師判斷與「收斂·只有一家對調」同方向
       h += `<div class="aev arec-tbl">${Object.entries(rec.byLeague).map(([k, c]) => `<div class="evl"><span class="evk">${k}</span><span>${fmt(c)}${c.skip ? ` · ⏭ ${c.skip}` : ''}</span></div>`).join('')}
         ${Object.entries(rec.byRule).map(([k, c]) => `<div class="evl"><span class="evk">${RULE[k] || k}</span><span>${fmt(c)}</span></div>`).join('')}
         ${rec.alt.ok.n || rec.alt.no.n ? `<div class="evl"><span class="evk">−1.5</span><span>可加 ${fmt(rec.alt.ok)}</span></div>` : ''}
       </div>`;
+      // 補算（2026-11-29）：GitHub 停權後推薦沒傳到主機、當時沒存判斷 → 事後用開賽前盤口重算；另列，不算進上面
+      const bf = window.AnalystAdvice.adviceRecord(RESULTS, Core, 'adviceBackfill');
+      if (bf.since) {
+        const d = (x) => x.slice(5).replace('-', '/');
+        h += `<div class="aev arec-tbl" title="補算：當時推薦沒傳到主機、沒存判斷，事後用開賽前最後盤口和開賽前登錄的推薦重算（${d(bf.since)}–${d(bf.until)}），不算進上面的戰績">
+          <div class="evl"><span class="evk">🧮 補算</span><span>${d(bf.since)}–${d(bf.until)}</span></div>
+          ${Object.entries(bf.byLeague).map(([k, c]) => `<div class="evl"><span class="evk">${k}</span><span>${fmt(c)}${c.skip ? ` · ⏭ ${c.skip}` : ''}</span></div>`).join('')}
+          ${Object.entries(bf.byRule).map(([k, c]) => `<div class="evl"><span class="evk">${RULE[k] || k}</span><span>${fmt(c)}</span></div>`).join('')}
+          ${bf.alt.ok.n ? `<div class="evl"><span class="evk">−1.5</span><span>可加 ${fmt(bf.alt.ok)}</span></div>` : ''}
+        </div>`;
+      }
     }
     return h;
   }

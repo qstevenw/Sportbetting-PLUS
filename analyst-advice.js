@@ -174,8 +174,9 @@
   }
   const sameAdvice = (x, y) => { const strip = (o) => o && Object.assign({}, o, { at: null }); return JSON.stringify(strip(x)) === JSON.stringify(strip(y)); };
 
-  // 存檔判斷的戰績：games＝結算檔的 games（每場 advice＋比分）；回傳 { all, byLeague, byRule, alt }
-  function adviceRecord(games, Core) {
+  // 存檔判斷的戰績：games＝結算檔的 games（每場 advice＋比分）；回傳 { since, until, all, byLeague, byRule, alt }
+  // field＝'adviceBackfill' 時改算補算（2026-11-29 tools/advice_backfill.js：缺口期間用開賽前盤口重算，不混進真的存檔）
+  function adviceRecord(games, Core, field = 'advice') {
     const cell = () => ({ n: 0, w: 0, priced: 0, profit: 0, skip: 0 });
     const all = cell(); const byLeague = {}; const byRule = {}; const alt = { ok: cell(), no: cell() };
     const add = (c, res, odds) => {
@@ -183,11 +184,12 @@
       c.n++; if (res === 'win') c.w++;
       if (Number(odds) > 1) { c.priced++; c.profit += res === 'win' ? Number(odds) - 1 : -1; }
     };
-    let since = null;
+    let since = null; let until = null;
     for (const g of Object.values(games || {})) {
-      const adv = g && g.advice;
+      const adv = g && g[field];
       if (!adv) continue;
       if (!since || g.date < since) since = g.date;
+      if (!until || g.date > until) until = g.date;
       if (!g.final || g.awayScore == null || g.homeScore == null) continue;
       const lg = byLeague[g.league] || (byLeague[g.league] = cell());
       if (!adv.side) { all.skip++; lg.skip++; continue; }
@@ -197,7 +199,7 @@
       add(byRule[rule] || (byRule[rule] = cell()), res, adv.odds);
       if (adv.alt && adv.alt.line) add(adv.alt.ok ? alt.ok : alt.no, Core.settlePick({ side: adv.side, market: 'SPREAD', line: adv.alt.line }, g).result, adv.alt.odds);
     }
-    return { since, all, byLeague, byRule, alt };
+    return { since, until, all, byLeague, byRule, alt };
   }
 
   return { stakeSnapshot, defaultSpreadLine, liveAnomaly, liveLineMove, marketMove, quote, decide, freeze, sameAdvice, adviceRecord };
