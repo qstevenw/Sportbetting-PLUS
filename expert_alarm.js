@@ -25,11 +25,12 @@ const BASELINES = {
   // 2026-08-05 使用者拍板：與棒球錯開半小時（01:00 波 push 競速丟資料案）——整組 −30 分，
   // 與 npb 12/15/18、kbo 12:30/15:30/18:30、cpbl 13/16、mlb 9~18/22/23:30/1/2:30 全部相隔 ≥30 分。
   wnba: { hot: [[11,30],[14,30],[17,30],[21,30],[23,0],[0,30],[2,0]], deep: [4,40] },
+  nba:  { hot: [[11,30],[14,30],[17,30],[21,30],[23,0],[0,30],[2,0]], deep: [4,40] },   // NBA 同為台灣早晨賽程，節奏同 WNBA（2026-11-21）
   // （deep 04:40 錯開 mlb 04:00/kbo 04:00/cpbl 04:20,2026-08-03 使用者核准）
   // NHL 同為台灣清晨賽程；與 MLB/WNBA 波次錯開，深掃 05:00。
   nhl:  { hot: [[10,30],[13,30],[16,30],[20,30],[22,30],[0,0],[1,30],[3,0]], deep: [5,0] },
 };
-const PFX = { npb:'NPB', kbo:'KBO', cpbl:'CPBL', mlb:'MLB', wnba:'WNBA', nhl:'NHL' };
+const PFX = { npb:'NPB', kbo:'KBO', cpbl:'CPBL', mlb:'MLB', wnba:'WNBA', nba:'NBA', nhl:'NHL' };
 // 賽後公開單（殺手單）與 result 回補不在此排波：改由深掃輪加抓玩運彩 yesterday 頁完成
 // （2026-07-26 使用者釐清：單子不會消失，過午夜只是掛到昨天 → 按日期往前撈即可）。
 // 見 expert_picks.js 的 dates 建構。此處刻意不留晚間回收波，避免同資料重複掃兩次。
@@ -39,6 +40,7 @@ const SUBGROUP_MIN = 20, LOOKBACK_MIN = 45;
 function twDayStartMs(nowMs) { const d = new Date(nowMs + TZ8); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - TZ8; }
 function scheduleFileFor(lg) {
   if (lg === 'wnba') return 'data/wnba_pregame.json';
+  if (lg === 'nba') return 'data/nba_pregame.json';
   if (lg === 'nhl') return 'data/nhl_pregame.json';
   return 'data/pregame_data.json';
 }
@@ -49,7 +51,9 @@ function loadGames(lg, nowMs) {
   const out = [];
   for (const g of arr) {
     const id = (g && g.officialId) || '';
-    const m = id.match(new RegExp('^' + PFX[lg] + '_(\\d{8})_.+_(\\d{2})(\\d{2})$'));
+    let m = id.match(new RegExp('^' + PFX[lg] + '_(\\d{8})_.+_(\\d{2})(\\d{2})$'));
+    // NBA officialId 沒有 _HHMM 尾碼（NBA_20261124_MEM@CHA）→ 改用 date＋time（台灣時間）
+    if (!m && id.startsWith(PFX[lg] + '_') && /^\d{4}-\d{2}-\d{2}$/.test(g.date || '') && /^\d{2}:\d{2}$/.test(g.time || '')) m = [null, g.date.replace(/-/g, ''), g.time.slice(0, 2), g.time.slice(3, 5)];
     if (!m) continue;
     const [, ymd, hh, mm] = m;
     const startMs = Date.UTC(+ymd.slice(0,4), +ymd.slice(4,6)-1, +ymd.slice(6,8), +hh-8, +mm);

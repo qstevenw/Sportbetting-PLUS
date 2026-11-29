@@ -1,149 +1,534 @@
 {
  "provider": "playsport-taiwan",
- "updated": "2026-11-14T22:11:39.404Z",
- "count": 65,
+ "updated": "2026-11-29T07:40:27.559Z",
+ "count": 61,
  "health": {
   "status": "ok",
   "failures": []
  },
  "games": [
   {
-   "officialId": "NBA_20261108_DEN@IND",
+   "officialId": "NBA_20261122_MIL@PHI",
    "league": "NBA",
-   "date": "2026-11-08",
-   "time": "06:00",
-   "away": "金塊",
-   "home": "溜馬",
-   "gid": "2026110831001",
+   "date": "2026-11-22",
+   "time": "02:00",
+   "away": "公鹿",
+   "home": "76人",
+   "gid": "2026112231001",
    "status": "finished",
    "inning": "",
-   "awayScore": 114,
-   "homeScore": 102,
+   "awayScore": 129,
+   "homeScore": 132,
    "qAway": [
-    27,
-    37,
-    26,
-    24,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    19,
-    22,
-    37,
-    24,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 9.5,
-   "hdSrc": "運彩",
-   "totLine": 229.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.18,
-     "home": 3.1
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 9.5,
-     "away": 1.75,
-     "home": 1.68
-    },
-    "ou": {
-     "line": 229.5,
-     "over": 1.73,
-     "under": 1.7
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261108_BKN@ATL",
-   "league": "NBA",
-   "date": "2026-11-08",
-   "time": "08:30",
-   "away": "籃網",
-   "home": "老鷹",
-   "gid": "2026110831002",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 121,
-   "homeScore": 124,
-   "qAway": [
-    37,
+    30,
+    29,
     33,
-    25,
-    26,
+    37,
     0,
     0,
     0,
     0
    ],
    "qHome": [
-    27,
-    39,
-    22,
-    36,
+    29,
+    31,
+    38,
+    34,
     0,
     0,
     0,
     0
    ],
    "hdFav": "home",
-   "hdVal": 7.5,
+   "hdVal": 11.5,
    "hdSrc": "運彩",
-   "totLine": 226.5,
+   "totLine": 230.5,
    "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": 2.8,
-     "home": 1.23
+     "away": 3.5,
+     "home": 1.12
     },
     "hd": {
      "favorite": "home",
-     "line": 7.5,
-     "away": 1.73,
-     "home": 1.7
+     "line": 11.5,
+     "away": 1.72,
+     "home": 1.72
     },
     "ou": {
-     "line": 226.5,
-     "over": 1.66,
-     "under": 1.76
+     "line": 230.5,
+     "over": 1.72,
+     "under": 1.72
     }
    }
   },
   {
-   "officialId": "NBA_20261108_NY@CLE",
+   "officialId": "NBA_20261122_POR@NY",
    "league": "NBA",
-   "date": "2026-11-08",
-   "time": "09:00",
-   "away": "尼克",
-   "home": "騎士",
-   "gid": "2026110831003",
+   "date": "2026-11-22",
+   "time": "08:30",
+   "away": "拓荒者",
+   "home": "尼克",
+   "gid": "2026112231002",
    "status": "finished",
    "inning": "",
-   "awayScore": 109,
+   "awayScore": 96,
    "homeScore": 97,
    "qAway": [
-    26,
-    37,
-    25,
-    21,
+    23,
+    20,
+    29,
+    24,
     0,
     0,
     0,
     0
    ],
    "qHome": [
-    27,
+    40,
     26,
-    17,
+    15,
+    16,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 1.5,
+   "hdSrc": "運彩",
+   "totLine": 213.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.68,
+     "home": 1.75
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 1.5,
+     "away": 1.75,
+     "home": 1.68
+    },
+    "ou": {
+     "line": 213.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261122_NO@SA",
+   "league": "NBA",
+   "date": "2026-11-22",
+   "time": "09:00",
+   "away": "鵜鶘",
+   "home": "馬刺",
+   "gid": "2026112231003",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 91,
+   "homeScore": 114,
+   "qAway": [
+    29,
+    16,
+    21,
+    25,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    32,
+    29,
+    28,
+    25,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 19.5,
+   "hdSrc": "運彩",
+   "totLine": 227.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 4.75,
+     "home": 1.03
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 19.5,
+     "away": 1.68,
+     "home": 1.75
+    },
+    "ou": {
+     "line": 227.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261122_MEM@MIN",
+   "league": "NBA",
+   "date": "2026-11-22",
+   "time": "09:00",
+   "away": "灰熊",
+   "home": "灰狼",
+   "gid": "2026112231004",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 95,
+   "homeScore": 104,
+   "qAway": [
+    34,
+    12,
+    16,
+    33,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    28,
+    28,
     27,
+    21,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 4.5,
+   "hdSrc": "運彩",
+   "totLine": 228.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.1,
+     "home": 1.43
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 4.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 228.5,
+     "over": 1.68,
+     "under": 1.75
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261122_LAC@DAL",
+   "league": "NBA",
+   "date": "2026-11-22",
+   "time": "09:00",
+   "away": "快艇",
+   "home": "獨行俠",
+   "gid": "2026112231005",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 100,
+   "homeScore": 110,
+   "qAway": [
+    26,
+    18,
+    30,
+    26,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    23,
+    29,
+    26,
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 5.5,
+   "hdSrc": "運彩",
+   "totLine": 230.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.35,
+     "home": 1.33
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 5.5,
+     "away": 1.75,
+     "home": 1.68
+    },
+    "ou": {
+     "line": 230.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261122_BOS@SAC",
+   "league": "NBA",
+   "date": "2026-11-22",
+   "time": "11:00",
+   "away": "塞爾提",
+   "home": "國王",
+   "gid": "2026112231006",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 96,
+   "homeScore": 97,
+   "qAway": [
+    27,
+    27,
+    13,
+    29,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    25,
+    16,
+    35,
+    21,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 12.5,
+   "hdSrc": "運彩",
+   "totLine": 217.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.1,
+     "home": 3.65
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 12.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 217.5,
+     "over": 1.75,
+     "under": 1.68
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261123_DET@ATL",
+   "league": "NBA",
+   "date": "2026-11-23",
+   "time": "04:30",
+   "away": "活塞",
+   "home": "老鷹",
+   "gid": "2026112331001",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 97,
+   "homeScore": 107,
+   "qAway": [
+    26,
+    26,
+    33,
+    12,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    29,
+    22,
+    23,
+    33,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 1.5,
+   "hdSrc": "運彩",
+   "totLine": 224.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.6,
+     "home": 1.85
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 1.5,
+     "away": 1.68,
+     "home": 1.75
+    },
+    "ou": {
+     "line": 224.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261123_OKC@MIA",
+   "league": "NBA",
+   "date": "2026-11-23",
+   "time": "07:00",
+   "away": "雷霆",
+   "home": "熱火",
+   "gid": "2026112331002",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 113,
+   "homeScore": 123,
+   "qAway": [
+    24,
+    30,
+    26,
+    33,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    36,
+    31,
+    28,
+    28,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 4.5,
+   "hdSrc": "運彩",
+   "totLine": 226.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.15,
+     "home": 1.42
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 4.5,
+     "away": 1.72,
+     "home": 1.72
+    },
+    "ou": {
+     "line": 226.5,
+     "over": 1.73,
+     "under": 1.7
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261123_DAL@UTA",
+   "league": "NBA",
+   "date": "2026-11-23",
+   "time": "08:00",
+   "away": "獨行俠",
+   "home": "爵士",
+   "gid": "2026112331003",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 116,
+   "homeScore": 114,
+   "qAway": [
+    33,
+    31,
+    27,
+    25,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    35,
+    22,
+    17,
+    40,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 2.5,
+   "hdSrc": "運彩",
+   "totLine": 227.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.53,
+     "home": 1.93
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 2.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 227.5,
+     "over": 1.75,
+     "under": 1.68
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261123_ORL@WAS",
+   "league": "NBA",
+   "date": "2026-11-23",
+   "time": "08:00",
+   "away": "魔術",
+   "home": "巫師",
+   "gid": "2026112331004",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 96,
+   "homeScore": 116,
+   "qAway": [
+    21,
+    30,
+    26,
+    19,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    38,
+    25,
+    34,
+    19,
     0,
     0,
     0,
@@ -152,7 +537,7 @@
    "hdFav": "away",
    "hdVal": 4.5,
    "hdSrc": "運彩",
-   "totLine": 223.5,
+   "totLine": 219.5,
    "mlOffered": true,
    "taiwan": {
     "ml": {
@@ -162,264 +547,44 @@
     "hd": {
      "favorite": "away",
      "line": 4.5,
-     "away": 1.68,
-     "home": 1.75
-    },
-    "ou": {
-     "line": 223.5,
-     "over": 1.75,
-     "under": 1.68
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261108_WAS@OKC",
-   "league": "NBA",
-   "date": "2026-11-08",
-   "time": "09:00",
-   "away": "巫師",
-   "home": "雷霆",
-   "gid": "2026110831004",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 75,
-   "homeScore": 114,
-   "qAway": [
-    19,
-    17,
-    23,
-    16,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    25,
-    32,
-    33,
-    24,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 12.5,
-   "hdSrc": "運彩",
-   "totLine": 223.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 3.4,
-     "home": 1.13
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 12.5,
      "away": 1.7,
      "home": 1.73
     },
     "ou": {
-     "line": 223.5,
+     "line": 219.5,
      "over": 1.7,
      "under": 1.73
     }
    }
   },
   {
-   "officialId": "NBA_20261108_ORL@GS",
+   "officialId": "NBA_20261123_DEN@CHI",
    "league": "NBA",
-   "date": "2026-11-08",
-   "time": "09:30",
-   "away": "魔術",
-   "home": "勇士",
-   "gid": "2026110831005",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 119,
-   "homeScore": 126,
-   "qAway": [
-    19,
-    22,
-    37,
-    32,
-    9,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    31,
-    26,
-    20,
-    33,
-    16,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 7.5,
-   "hdSrc": "運彩",
-   "totLine": 220.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 2.85,
-     "home": 1.22
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 7.5,
-     "away": 1.76,
-     "home": 1.66
-    },
-    "ou": {
-     "line": 220.5,
-     "over": 1.72,
-     "under": 1.72
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261108_HOU@PHO",
-   "league": "NBA",
-   "date": "2026-11-08",
-   "time": "10:00",
-   "away": "火箭",
-   "home": "太陽",
-   "gid": "2026110831006",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 99,
-   "homeScore": 102,
-   "qAway": [
-    23,
-    24,
-    28,
-    24,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    35,
-    12,
-    29,
-    26,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 6.5,
-   "hdSrc": "運彩",
-   "totLine": 223.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.28,
-     "home": 2.55
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 6.5,
-     "away": 1.72,
-     "home": 1.72
-    },
-    "ou": {
-     "line": 223.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261108_SA@POR",
-   "league": "NBA",
-   "date": "2026-11-08",
-   "time": "11:00",
-   "away": "馬刺",
-   "home": "拓荒者",
-   "gid": "2026110831007",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 125,
-   "homeScore": 103,
-   "qAway": [
-    22,
-    42,
-    45,
-    16,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    20,
-    29,
-    27,
-    27,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 5.5,
-   "hdSrc": "運彩",
-   "totLine": 229.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.32,
-     "home": 2.4
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 5.5,
-     "away": 1.66,
-     "home": 1.76
-    },
-    "ou": {
-     "line": 229.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261109_PHI@CHI",
-   "league": "NBA",
-   "date": "2026-11-09",
-   "time": "04:30",
-   "away": "76人",
+   "date": "2026-11-23",
+   "time": "08:00",
+   "away": "金塊",
    "home": "公牛",
-   "gid": "2026110931001",
+   "gid": "2026112331005",
    "status": "finished",
    "inning": "",
-   "awayScore": 127,
-   "homeScore": 121,
+   "awayScore": 151,
+   "homeScore": 145,
    "qAway": [
-    34,
-    34,
-    31,
-    28,
-    0,
+    33,
+    39,
+    33,
+    26,
+    20,
     0,
     0,
     0
    ],
    "qHome": [
-    33,
-    28,
-    32,
-    28,
-    0,
+    31,
+    39,
+    25,
+    36,
+    14,
     0,
     0,
     0
@@ -442,1917 +607,102 @@
     },
     "ou": {
      "line": 237.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261109_LAL@DET",
-   "league": "NBA",
-   "date": "2026-11-09",
-   "time": "07:00",
-   "away": "湖人",
-   "home": "活塞",
-   "gid": "2026110931002",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 121,
-   "homeScore": 116,
-   "qAway": [
-    38,
-    23,
-    27,
-    33,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    14,
-    34,
-    33,
-    35,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 7.5,
-   "hdSrc": "運彩",
-   "totLine": 216.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 2.6,
-     "home": 1.26
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 7.5,
-     "away": 1.73,
-     "home": 1.7
-    },
-    "ou": {
-     "line": 216.5,
-     "over": 1.73,
-     "under": 1.7
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261109_UTA@MIN",
-   "league": "NBA",
-   "date": "2026-11-09",
-   "time": "08:00",
-   "away": "爵士",
-   "home": "灰狼",
-   "gid": "2026110931003",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 100,
-   "homeScore": 115,
-   "qAway": [
-    25,
-    26,
-    27,
-    22,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    28,
-    29,
-    33,
-    25,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 12.5,
-   "hdSrc": "運彩",
-   "totLine": 222.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 3.65,
-     "home": 1.1
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 12.5,
-     "away": 1.68,
-     "home": 1.75
-    },
-    "ou": {
-     "line": 222.5,
-     "over": 1.73,
-     "under": 1.7
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261109_BKN@DAL",
-   "league": "NBA",
-   "date": "2026-11-09",
-   "time": "08:30",
-   "away": "籃網",
-   "home": "獨行俠",
-   "gid": "2026110931004",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 93,
-   "homeScore": 130,
-   "qAway": [
-    26,
-    20,
-    25,
-    22,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    33,
-    33,
-    34,
-    30,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 7.5,
-   "hdSrc": "運彩",
-   "totLine": 223.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 2.7,
-     "home": 1.25
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 7.5,
-     "away": 1.72,
-     "home": 1.72
-    },
-    "ou": {
-     "line": 223.5,
-     "over": 1.75,
-     "under": 1.68
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261109_BOS@MIL",
-   "league": "NBA",
-   "date": "2026-11-09",
-   "time": "09:00",
-   "away": "塞爾提",
-   "home": "公鹿",
-   "gid": "2026110931005",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 117,
-   "homeScore": 97,
-   "qAway": [
-    25,
-    33,
-    33,
-    26,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    27,
-    18,
-    29,
-    23,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 13.5,
-   "hdSrc": "運彩",
-   "totLine": 222.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.09,
-     "home": 3.8
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 13.5,
-     "away": 1.7,
-     "home": 1.73
-    },
-    "ou": {
-     "line": 222.5,
-     "over": 1.75,
-     "under": 1.68
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261109_NO@LAC",
-   "league": "NBA",
-   "date": "2026-11-09",
-   "time": "10:00",
-   "away": "鵜鶘",
-   "home": "快艇",
-   "gid": "2026110931006",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 123,
-   "homeScore": 139,
-   "qAway": [
-    28,
-    32,
-    35,
-    28,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    28,
-    39,
-    35,
-    37,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 1.5,
-   "hdSrc": "運彩",
-   "totLine": 226.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.62,
-     "home": 1.82
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 1.5,
-     "away": 1.7,
-     "home": 1.73
-    },
-    "ou": {
-     "line": 226.5,
      "over": 1.72,
      "under": 1.72
     }
    }
   },
   {
-   "officialId": "NBA_20261109_MIA@SAC",
+   "officialId": "NBA_20261123_IND@NY",
    "league": "NBA",
-   "date": "2026-11-09",
-   "time": "10:00",
-   "away": "熱火",
-   "home": "國王",
-   "gid": "2026110931007",
+   "date": "2026-11-23",
+   "time": "09:00",
+   "away": "溜馬",
+   "home": "尼克",
+   "gid": "2026112331006",
    "status": "finished",
    "inning": "",
-   "awayScore": 114,
-   "homeScore": 108,
+   "awayScore": 106,
+   "homeScore": 113,
    "qAway": [
-    34,
-    34,
-    23,
-    23,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    30,
-    29,
-    22,
-    27,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 11.5,
-   "hdSrc": "運彩",
-   "totLine": 237.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.15,
-     "home": 3.3
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 11.5,
-     "away": 1.73,
-     "home": 1.7
-    },
-    "ou": {
-     "line": 237.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261110_LAL@ATL",
-   "league": "NBA",
-   "date": "2026-11-10",
-   "time": "08:00",
-   "away": "湖人",
-   "home": "老鷹",
-   "gid": "2026111031001",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 124,
-   "homeScore": 114,
-   "qAway": [
-    31,
-    37,
-    27,
-    29,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    22,
-    35,
-    33,
-    24,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 2.5,
-   "hdSrc": "運彩",
-   "totLine": 233.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.93,
-     "home": 1.53
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 2.5,
-     "away": 1.73,
-     "home": 1.7
-    },
-    "ou": {
-     "line": 233.5,
-     "over": 1.68,
-     "under": 1.75
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261110_WAS@DET",
-   "league": "NBA",
-   "date": "2026-11-10",
-   "time": "08:00",
-   "away": "巫師",
-   "home": "活塞",
-   "gid": "2026111031002",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 111,
-   "homeScore": 122,
-   "qAway": [
-    32,
     26,
-    29,
-    24,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    31,
-    37,
-    35,
-    19,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 9.5,
-   "hdSrc": "運彩",
-   "totLine": 219.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 3.3,
-     "home": 1.15
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 9.5,
-     "away": 1.68,
-     "home": 1.75
-    },
-    "ou": {
-     "line": 219.5,
-     "over": 1.75,
-     "under": 1.68
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261110_CLE@CHA",
-   "league": "NBA",
-   "date": "2026-11-10",
-   "time": "08:00",
-   "away": "騎士",
-   "home": "黃蜂",
-   "gid": "2026111031003",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 112,
-   "homeScore": 124,
-   "qAway": [
-    28,
     25,
     27,
-    32,
+    28,
     0,
     0,
     0,
     0
    ],
    "qHome": [
+    26,
     29,
-    40,
-    38,
-    17,
+    34,
+    24,
     0,
     0,
     0,
     0
    ],
-   "hdFav": "away",
-   "hdVal": 10.5,
+   "hdFav": "home",
+   "hdVal": 6.5,
    "hdSrc": "運彩",
    "totLine": 215.5,
    "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": 1.13,
-     "home": 3.4
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 10.5,
-     "away": 1.68,
-     "home": 1.75
-    },
-    "ou": {
-     "line": 215.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261110_MEM@TOR",
-   "league": "NBA",
-   "date": "2026-11-10",
-   "time": "08:30",
-   "away": "灰熊",
-   "home": "暴龍",
-   "gid": "2026111031004",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 118,
-   "homeScore": 102,
-   "qAway": [
-    25,
-    34,
-    30,
-    29,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    26,
-    27,
-    28,
-    21,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 1.5,
-   "hdSrc": "運彩",
-   "totLine": 225.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.63,
-     "home": 1.8
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 1.5,
-     "away": 1.72,
-     "home": 1.72
-    },
-    "ou": {
-     "line": 225.5,
-     "over": 1.72,
-     "under": 1.72
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261110_IND@DAL",
-   "league": "NBA",
-   "date": "2026-11-10",
-   "time": "09:00",
-   "away": "溜馬",
-   "home": "獨行俠",
-   "gid": "2026111031005",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 122,
-   "homeScore": 125,
-   "qAway": [
-    31,
-    35,
-    27,
-    29,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    26,
-    30,
-    34,
-    35,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 5.5,
-   "hdSrc": "運彩",
-   "totLine": 227.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 2.28,
-     "home": 1.36
+     "away": 2.55,
+     "home": 1.28
     },
     "hd": {
      "favorite": "home",
-     "line": 5.5,
-     "away": 1.72,
-     "home": 1.72
-    },
-    "ou": {
-     "line": 227.5,
-     "over": 1.75,
-     "under": 1.68
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261110_DEN@HOU",
-   "league": "NBA",
-   "date": "2026-11-10",
-   "time": "09:30",
-   "away": "金塊",
-   "home": "火箭",
-   "gid": "2026111031006",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 100,
-   "homeScore": 110,
-   "qAway": [
-    24,
-    16,
-    28,
-    32,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    32,
-    22,
-    23,
-    33,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 4.5,
-   "hdSrc": "運彩",
-   "totLine": 219.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 2.2,
-     "home": 1.4
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 4.5,
+     "line": 6.5,
      "away": 1.73,
      "home": 1.7
     },
     "ou": {
-     "line": 219.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261110_SA@PHO",
-   "league": "NBA",
-   "date": "2026-11-10",
-   "time": "10:00",
-   "away": "馬刺",
-   "home": "太陽",
-   "gid": "2026111031007",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 122,
-   "homeScore": 96,
-   "qAway": [
-    31,
-    30,
-    32,
-    29,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    25,
-    21,
-    22,
-    28,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 10.5,
-   "hdSrc": "運彩",
-   "totLine": 225.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.15,
-     "home": 3.3
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 10.5,
-     "away": 1.75,
-     "home": 1.68
-    },
-    "ou": {
-     "line": 225.5,
+     "line": 215.5,
      "over": 1.75,
      "under": 1.68
     }
    }
   },
   {
-   "officialId": "NBA_20261110_NO@GS",
+   "officialId": "NBA_20261123_BOS@GS",
    "league": "NBA",
-   "date": "2026-11-10",
-   "time": "11:00",
-   "away": "鵜鶘",
+   "date": "2026-11-23",
+   "time": "09:30",
+   "away": "塞爾提",
    "home": "勇士",
-   "gid": "2026111031008",
+   "gid": "2026112331007",
    "status": "finished",
    "inning": "",
    "awayScore": 87,
-   "homeScore": 138,
+   "homeScore": 88,
    "qAway": [
     20,
-    23,
     22,
-    22,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    35,
-    37,
-    40,
-    26,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 12.5,
-   "hdSrc": "運彩",
-   "totLine": 231.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 3.65,
-     "home": 1.1
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 12.5,
-     "away": 1.66,
-     "home": 1.76
-    },
-    "ou": {
-     "line": 231.5,
-     "over": 1.73,
-     "under": 1.7
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261111_MIL@NY",
-   "league": "NBA",
-   "date": "2026-11-11",
-   "time": "08:30",
-   "away": "公鹿",
-   "home": "尼克",
-   "gid": "2026111131001",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 85,
-   "homeScore": 117,
-   "qAway": [
-    21,
-    13,
-    38,
-    13,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    26,
-    32,
-    27,
-    32,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 16.5,
-   "hdSrc": "運彩",
-   "totLine": 221.5,
-   "mlOffered": false,
-   "taiwan": {
-    "ml": {
-     "away": null,
-     "home": null
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 16.5,
-     "away": 1.68,
-     "home": 1.75
-    },
-    "ou": {
-     "line": 221.5,
-     "over": 1.75,
-     "under": 1.68
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261111_BOS@PHI",
-   "league": "NBA",
-   "date": "2026-11-11",
-   "time": "09:00",
-   "away": "塞爾提",
-   "home": "76人",
-   "gid": "2026111131002",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 123,
-   "homeScore": 101,
-   "qAway": [
-    30,
-    32,
-    29,
-    32,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    23,
-    28,
-    31,
-    19,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 1.5,
-   "hdSrc": "運彩",
-   "totLine": 217.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.7,
-     "home": 1.73
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 1.5,
-     "away": 1.78,
-     "home": 1.65
-    },
-    "ou": {
-     "line": 217.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261111_LAC@PHO",
-   "league": "NBA",
-   "date": "2026-11-11",
-   "time": "10:00",
-   "away": "快艇",
-   "home": "太陽",
-   "gid": "2026111131003",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 110,
-   "homeScore": 133,
-   "qAway": [
-    18,
-    29,
-    25,
-    38,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    29,
-    35,
-    35,
-    34,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 4.5,
-   "hdSrc": "運彩",
-   "totLine": 224.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 2.2,
-     "home": 1.4
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 4.5,
-     "away": 1.73,
-     "home": 1.7
-    },
-    "ou": {
-     "line": 224.5,
-     "over": 1.73,
-     "under": 1.7
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261111_MIA@UTA",
-   "league": "NBA",
-   "date": "2026-11-11",
-   "time": "10:00",
-   "away": "熱火",
-   "home": "爵士",
-   "gid": "2026111131004",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 115,
-   "homeScore": 109,
-   "qAway": [
-    29,
-    35,
-    28,
-    23,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    25,
-    29,
-    18,
-    37,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 6.5,
-   "hdSrc": "運彩",
-   "totLine": 227.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.2,
-     "home": 2.95
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 6.5,
-     "away": 1.72,
-     "home": 1.72
-    },
-    "ou": {
-     "line": 227.5,
-     "over": 1.72,
-     "under": 1.72
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261111_ORL@SAC",
-   "league": "NBA",
-   "date": "2026-11-11",
-   "time": "11:00",
-   "away": "魔術",
-   "home": "國王",
-   "gid": "2026111131005",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 107,
-   "homeScore": 100,
-   "qAway": [
-    34,
-    23,
-    27,
-    23,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    27,
-    25,
-    24,
-    24,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 5.5,
-   "hdSrc": "運彩",
-   "totLine": 221.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.36,
-     "home": 2.28
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 5.5,
-     "away": 1.7,
-     "home": 1.73
-    },
-    "ou": {
-     "line": 221.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261111_OKC@POR",
-   "league": "NBA",
-   "date": "2026-11-11",
-   "time": "12:00",
-   "away": "雷霆",
-   "home": "拓荒者",
-   "gid": "2026111131006",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 103,
-   "homeScore": 123,
-   "qAway": [
-    27,
-    32,
-    21,
-    23,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    26,
     33,
-    38,
-    26,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 2.5,
-   "hdSrc": "運彩",
-   "totLine": 226.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.52,
-     "home": 1.94
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 2.5,
-     "away": 1.68,
-     "home": 1.75
-    },
-    "ou": {
-     "line": 226.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261112_CLE@NY",
-   "league": "NBA",
-   "date": "2026-11-12",
-   "time": "08:00",
-   "away": "騎士",
-   "home": "尼克",
-   "gid": "2026111231001",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 115,
-   "homeScore": 107,
-   "qAway": [
-    33,
-    26,
-    23,
-    33,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    23,
-    30,
-    23,
-    31,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 5.5,
-   "hdSrc": "運彩",
-   "totLine": 221.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 2.4,
-     "home": 1.32
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 5.5,
-     "away": 1.76,
-     "home": 1.66
-    },
-    "ou": {
-     "line": 221.5,
-     "over": 1.72,
-     "under": 1.72
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261112_BOS@TOR",
-   "league": "NBA",
-   "date": "2026-11-12",
-   "time": "08:00",
-   "away": "塞爾提",
-   "home": "暴龍",
-   "gid": "2026111231002",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 98,
-   "homeScore": 93,
-   "qAway": [
-    29,
-    25,
-    21,
-    23,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    38,
-    23,
-    19,
-    13,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 7.5,
-   "hdSrc": "運彩",
-   "totLine": 215.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.26,
-     "home": 2.6
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 7.5,
-     "away": 1.73,
-     "home": 1.7
-    },
-    "ou": {
-     "line": 215.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261112_WAS@IND",
-   "league": "NBA",
-   "date": "2026-11-12",
-   "time": "08:00",
-   "away": "巫師",
-   "home": "溜馬",
-   "gid": "2026111231003",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 101,
-   "homeScore": 114,
-   "qAway": [
-    25,
-    25,
-    27,
-    24,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    26,
-    29,
-    22,
-    37,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 2.5,
-   "hdSrc": "運彩",
-   "totLine": 227.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.93,
-     "home": 1.53
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 2.5,
-     "away": 1.73,
-     "home": 1.7
-    },
-    "ou": {
-     "line": 227.5,
-     "over": 1.68,
-     "under": 1.75
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261112_LAL@MIL",
-   "league": "NBA",
-   "date": "2026-11-12",
-   "time": "09:00",
-   "away": "湖人",
-   "home": "公鹿",
-   "gid": "2026111231004",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 123,
-   "homeScore": 112,
-   "qAway": [
-    30,
-    31,
-    33,
-    29,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    28,
-    22,
-    23,
-    39,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 14.5,
-   "hdSrc": "運彩",
-   "totLine": 230.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.13,
-     "home": 3.4
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 14.5,
-     "away": 1.73,
-     "home": 1.7
-    },
-    "ou": {
-     "line": 230.5,
-     "over": 1.73,
-     "under": 1.7
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261112_BKN@NO",
-   "league": "NBA",
-   "date": "2026-11-12",
-   "time": "09:00",
-   "away": "籃網",
-   "home": "鵜鶘",
-   "gid": "2026111231005",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 145,
-   "homeScore": 111,
-   "qAway": [
-    39,
-    44,
-    24,
-    38,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    25,
-    41,
-    15,
-    30,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 3.5,
-   "hdSrc": "運彩",
-   "totLine": 228.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.96,
-     "home": 1.5
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 3.5,
-     "away": 1.68,
-     "home": 1.75
-    },
-    "ou": {
-     "line": 228.5,
-     "over": 1.75,
-     "under": 1.68
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261112_DEN@MEM",
-   "league": "NBA",
-   "date": "2026-11-12",
-   "time": "09:00",
-   "away": "金塊",
-   "home": "灰熊",
-   "gid": "2026111231006",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 123,
-   "homeScore": 118,
-   "qAway": [
-    35,
-    30,
-    29,
-    29,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    24,
-    28,
-    38,
-    28,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 4.5,
-   "hdSrc": "運彩",
-   "totLine": 230.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.45,
-     "home": 2.07
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 4.5,
-     "away": 1.75,
-     "home": 1.68
-    },
-    "ou": {
-     "line": 230.5,
-     "over": 1.72,
-     "under": 1.72
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261112_SA@CHI",
-   "league": "NBA",
-   "date": "2026-11-12",
-   "time": "09:00",
-   "away": "馬刺",
-   "home": "公牛",
-   "gid": "2026111231007",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 124,
-   "homeScore": 119,
-   "qAway": [
-    29,
-    27,
-    34,
-    34,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    41,
-    29,
-    19,
-    30,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 15.5,
-   "hdSrc": "運彩",
-   "totLine": 236.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.05,
-     "home": 4.3
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 15.5,
-     "away": 1.7,
-     "home": 1.73
-    },
-    "ou": {
-     "line": 236.5,
-     "over": 1.75,
-     "under": 1.68
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261112_ORL@UTA",
-   "league": "NBA",
-   "date": "2026-11-12",
-   "time": "10:00",
-   "away": "魔術",
-   "home": "爵士",
-   "gid": "2026111231008",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 123,
-   "homeScore": 108,
-   "qAway": [
-    29,
-    37,
-    19,
-    38,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    34,
-    25,
-    28,
-    21,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 3.5,
-   "hdSrc": "運彩",
-   "totLine": 216.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.45,
-     "home": 2.07
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 3.5,
-     "away": 1.7,
-     "home": 1.73
-    },
-    "ou": {
-     "line": 216.5,
-     "over": 1.75,
-     "under": 1.68
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261112_GS@HOU",
-   "league": "NBA",
-   "date": "2026-11-12",
-   "time": "10:30",
-   "away": "勇士",
-   "home": "火箭",
-   "gid": "2026111231009",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 108,
-   "homeScore": 115,
-   "qAway": [
-    20,
-    31,
-    28,
-    29,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    35,
-    21,
-    29,
-    30,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 5.5,
-   "hdSrc": "運彩",
-   "totLine": 220.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 2.25,
-     "home": 1.38
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 5.5,
-     "away": 1.68,
-     "home": 1.75
-    },
-    "ou": {
-     "line": 220.5,
-     "over": 1.68,
-     "under": 1.75
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261112_OKC@POR",
-   "league": "NBA",
-   "date": "2026-11-12",
-   "time": "11:00",
-   "away": "雷霆",
-   "home": "拓荒者",
-   "gid": "2026111231010",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 108,
-   "homeScore": 118,
-   "qAway": [
-    32,
-    18,
-    35,
-    23,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    28,
-    28,
-    32,
-    30,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 2.5,
-   "hdSrc": "運彩",
-   "totLine": 224.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.9,
-     "home": 1.55
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 2.5,
-     "away": 1.72,
-     "home": 1.72
-    },
-    "ou": {
-     "line": 224.5,
-     "over": 1.72,
-     "under": 1.72
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261113_TOR@PHI",
-   "league": "NBA",
-   "date": "2026-11-13",
-   "time": "08:00",
-   "away": "暴龍",
-   "home": "76人",
-   "gid": "2026111331001",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 112,
-   "homeScore": 123,
-   "qAway": [
-    33,
-    27,
-    27,
-    25,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    24,
-    36,
-    36,
-    27,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 7.5,
-   "hdSrc": "運彩",
-   "totLine": 224.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 2.7,
-     "home": 1.25
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 7.5,
-     "away": 1.73,
-     "home": 1.7
-    },
-    "ou": {
-     "line": 224.5,
-     "over": 1.73,
-     "under": 1.7
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261113_DET@WAS",
-   "league": "NBA",
-   "date": "2026-11-13",
-   "time": "08:00",
-   "away": "活塞",
-   "home": "巫師",
-   "gid": "2026111331002",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 144,
-   "homeScore": 140,
-   "qAway": [
-    31,
-    30,
-    27,
-    11,
     12,
     0,
     0,
+    0,
     0
    ],
    "qHome": [
-    29,
-    29,
-    31,
-    11,
-    8,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 10.5,
-   "hdSrc": "運彩",
-   "totLine": 222.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.15,
-     "home": 3.3
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 10.5,
-     "away": 1.75,
-     "home": 1.68
-    },
-    "ou": {
-     "line": 222.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261113_DAL@MIN",
-   "league": "NBA",
-   "date": "2026-11-13",
-   "time": "09:00",
-   "away": "獨行俠",
-   "home": "灰狼",
-   "gid": "2026111331003",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 94,
-   "homeScore": 133,
-   "qAway": [
-    26,
-    26,
+    27,
     17,
     25,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    34,
-    33,
-    36,
-    30,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 5.5,
-   "hdSrc": "運彩",
-   "totLine": 226.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 2.35,
-     "home": 1.33
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 5.5,
-     "away": 1.75,
-     "home": 1.68
-    },
-    "ou": {
-     "line": 226.5,
-     "over": 1.72,
-     "under": 1.72
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261113_CHA@PHO",
-   "league": "NBA",
-   "date": "2026-11-13",
-   "time": "10:00",
-   "away": "黃蜂",
-   "home": "太陽",
-   "gid": "2026111331004",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 96,
-   "homeScore": 101,
-   "qAway": [
-    22,
-    28,
-    26,
-    20,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    28,
-    27,
-    17,
-    29,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 6.5,
-   "hdSrc": "運彩",
-   "totLine": 214.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 2.3,
-     "home": 1.35
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 6.5,
-     "away": 1.66,
-     "home": 1.76
-    },
-    "ou": {
-     "line": 214.5,
-     "over": 1.75,
-     "under": 1.68
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261114_NY@IND",
-   "league": "NBA",
-   "date": "2026-11-14",
-   "time": "08:00",
-   "away": "尼克",
-   "home": "溜馬",
-   "gid": "2026111431001",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 104,
-   "homeScore": 106,
-   "qAway": [
-    27,
-    22,
-    35,
-    20,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    26,
-    32,
-    27,
-    21,
+    19,
     0,
     0,
     0,
     0
    ],
    "hdFav": "away",
-   "hdVal": 8.5,
+   "hdVal": 9.5,
    "hdSrc": "運彩",
-   "totLine": 219.5,
+   "totLine": 211.5,
    "mlOffered": true,
    "taiwan": {
     "ml": {
@@ -2361,99 +711,99 @@
     },
     "hd": {
      "favorite": "away",
-     "line": 8.5,
-     "away": 1.66,
-     "home": 1.76
+     "line": 9.5,
+     "away": 1.73,
+     "home": 1.7
     },
     "ou": {
-     "line": 219.5,
+     "line": 211.5,
      "over": 1.7,
      "under": 1.73
     }
    }
   },
   {
-   "officialId": "NBA_20261114_MIL@ORL",
+   "officialId": "NBA_20261124_MEM@CHA",
    "league": "NBA",
-   "date": "2026-11-14",
+   "date": "2026-11-24",
    "time": "08:00",
-   "away": "公鹿",
-   "home": "魔術",
-   "gid": "2026111431002",
+   "away": "灰熊",
+   "home": "黃蜂",
+   "gid": "2026112431001",
    "status": "finished",
    "inning": "",
-   "awayScore": 99,
-   "homeScore": 107,
+   "awayScore": 117,
+   "homeScore": 111,
    "qAway": [
-    15,
-    22,
-    35,
+    28,
+    34,
     27,
+    28,
     0,
     0,
     0,
     0
    ],
    "qHome": [
-    23,
-    29,
     32,
-    23,
+    28,
+    22,
+    29,
     0,
     0,
     0,
     0
    ],
-   "hdFav": "home",
-   "hdVal": 9.5,
+   "hdFav": "away",
+   "hdVal": 3.5,
    "hdSrc": "運彩",
-   "totLine": 223.5,
+   "totLine": 213.5,
    "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": 3.2,
-     "home": 1.16
+     "away": 1.48,
+     "home": 2
     },
     "hd": {
-     "favorite": "home",
-     "line": 9.5,
+     "favorite": "away",
+     "line": 3.5,
      "away": 1.73,
      "home": 1.7
     },
     "ou": {
-     "line": 223.5,
-     "over": 1.72,
-     "under": 1.72
+     "line": 213.5,
+     "over": 1.68,
+     "under": 1.75
     }
    }
   },
   {
-   "officialId": "NBA_20261114_CLE@MIA",
+   "officialId": "NBA_20261124_POR@PHI",
    "league": "NBA",
-   "date": "2026-11-14",
-   "time": "09:00",
-   "away": "騎士",
-   "home": "熱火",
-   "gid": "2026111431003",
+   "date": "2026-11-24",
+   "time": "08:00",
+   "away": "拓荒者",
+   "home": "76人",
+   "gid": "2026112431002",
    "status": "finished",
    "inning": "",
-   "awayScore": 121,
-   "homeScore": 133,
+   "awayScore": 128,
+   "homeScore": 111,
    "qAway": [
+    30,
+    39,
+    32,
     27,
-    30,
-    34,
-    30,
     0,
     0,
     0,
     0
    ],
    "qHome": [
-    29,
-    25,
-    38,
-    41,
+    32,
+    37,
+    23,
+    19,
     0,
     0,
     0,
@@ -2462,98 +812,98 @@
    "hdFav": "home",
    "hdVal": 2.5,
    "hdSrc": "運彩",
-   "totLine": 235.5,
+   "totLine": 231.5,
    "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": 1.9,
-     "home": 1.55
+     "away": 1.88,
+     "home": 1.56
     },
     "hd": {
      "favorite": "home",
      "line": 2.5,
-     "away": 1.72,
-     "home": 1.72
+     "away": 1.7,
+     "home": 1.73
     },
     "ou": {
-     "line": 235.5,
+     "line": 231.5,
      "over": 1.72,
      "under": 1.72
     }
    }
   },
   {
-   "officialId": "NBA_20261114_ATL@CHI",
+   "officialId": "NBA_20261124_BKN@MIN",
    "league": "NBA",
-   "date": "2026-11-14",
-   "time": "09:00",
-   "away": "老鷹",
-   "home": "公牛",
-   "gid": "2026111431004",
+   "date": "2026-11-24",
+   "time": "08:30",
+   "away": "籃網",
+   "home": "灰狼",
+   "gid": "2026112431003",
    "status": "finished",
    "inning": "",
-   "awayScore": 117,
-   "homeScore": 125,
+   "awayScore": 116,
+   "homeScore": 142,
    "qAway": [
-    24,
-    29,
+    28,
+    33,
     30,
-    27,
-    7,
+    25,
+    0,
     0,
     0,
     0
    ],
    "qHome": [
+    41,
     33,
+    41,
     27,
-    24,
-    26,
-    15,
+    0,
     0,
     0,
     0
    ],
-   "hdFav": "away",
-   "hdVal": 6.5,
+   "hdFav": "home",
+   "hdVal": 10.5,
    "hdSrc": "運彩",
-   "totLine": 246.5,
+   "totLine": 222.5,
    "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": 1.3,
-     "home": 2.5
+     "away": 3.8,
+     "home": 1.09
     },
     "hd": {
-     "favorite": "away",
-     "line": 6.5,
+     "favorite": "home",
+     "line": 10.5,
      "away": 1.73,
      "home": 1.7
     },
     "ou": {
-     "line": 246.5,
-     "over": 1.73,
-     "under": 1.7
+     "line": 222.5,
+     "over": 1.68,
+     "under": 1.75
     }
    }
   },
   {
-   "officialId": "NBA_20261114_MEM@NO",
+   "officialId": "NBA_20261124_MIL@TOR",
    "league": "NBA",
-   "date": "2026-11-14",
-   "time": "09:00",
-   "away": "灰熊",
-   "home": "鵜鶘",
-   "gid": "2026111431005",
+   "date": "2026-11-24",
+   "time": "08:30",
+   "away": "公鹿",
+   "home": "暴龍",
+   "gid": "2026112431004",
    "status": "finished",
    "inning": "",
-   "awayScore": 142,
+   "awayScore": 116,
    "homeScore": 111,
    "qAway": [
-    35,
-    35,
-    35,
-    37,
+    28,
+    21,
+    36,
+    31,
     0,
     0,
     0,
@@ -2561,9 +911,64 @@
    ],
    "qHome": [
     28,
-    30,
-    28,
     25,
+    27,
+    31,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 10.5,
+   "hdSrc": "運彩",
+   "totLine": 222.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 3.5,
+     "home": 1.12
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 10.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 222.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261124_OKC@IND",
+   "league": "NBA",
+   "date": "2026-11-24",
+   "time": "08:30",
+   "away": "雷霆",
+   "home": "溜馬",
+   "gid": "2026112431005",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 120,
+   "homeScore": 125,
+   "qAway": [
+    27,
+    24,
+    40,
+    29,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    27,
+    29,
+    40,
+    29,
     0,
     0,
     0,
@@ -2572,7 +977,7 @@
    "hdFav": "away",
    "hdVal": 4.5,
    "hdSrc": "運彩",
-   "totLine": 235.5,
+   "totLine": 225.5,
    "mlOffered": true,
    "taiwan": {
     "ml": {
@@ -2586,148 +991,38 @@
      "home": 1.72
     },
     "ou": {
-     "line": 235.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261114_UTA@HOU",
-   "league": "NBA",
-   "date": "2026-11-14",
-   "time": "09:30",
-   "away": "爵士",
-   "home": "火箭",
-   "gid": "2026111431006",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 118,
-   "homeScore": 125,
-   "qAway": [
-    27,
-    26,
-    36,
-    29,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    27,
-    36,
-    29,
-    33,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 15.5,
-   "hdSrc": "運彩",
-   "totLine": 221.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 4.75,
-     "home": 1.03
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 15.5,
-     "away": 1.68,
-     "home": 1.75
-    },
-    "ou": {
-     "line": 221.5,
+     "line": 225.5,
      "over": 1.73,
      "under": 1.7
     }
    }
   },
   {
-   "officialId": "NBA_20261114_GS@SA",
+   "officialId": "NBA_20261124_CLE@CHI",
    "league": "NBA",
-   "date": "2026-11-14",
-   "time": "10:30",
-   "away": "勇士",
-   "home": "馬刺",
-   "gid": "2026111431007",
+   "date": "2026-11-24",
+   "time": "09:00",
+   "away": "騎士",
+   "home": "公牛",
+   "gid": "2026112431006",
    "status": "finished",
    "inning": "",
-   "awayScore": 85,
-   "homeScore": 123,
+   "awayScore": 108,
+   "homeScore": 122,
    "qAway": [
-    14,
-    19,
-    27,
-    25,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    38,
-    25,
-    34,
-    26,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "home",
-   "hdVal": 12.5,
-   "hdSrc": "運彩",
-   "totLine": 216.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 3.8,
-     "home": 1.09
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 12.5,
-     "away": 1.72,
-     "home": 1.72
-    },
-    "ou": {
-     "line": 216.5,
-     "over": 1.73,
-     "under": 1.7
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261114_POR@SAC",
-   "league": "NBA",
-   "date": "2026-11-14",
-   "time": "11:00",
-   "away": "拓荒者",
-   "home": "國王",
-   "gid": "2026111431008",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 120,
-   "homeScore": 107,
-   "qAway": [
-    34,
     30,
-    29,
-    27,
+    20,
+    39,
+    19,
     0,
     0,
     0,
     0
    ],
    "qHome": [
-    25,
-    28,
-    25,
+    27,
+    45,
+    21,
     29,
     0,
     0,
@@ -2735,212 +1030,64 @@
     0
    ],
    "hdFav": "away",
-   "hdVal": 10.5,
+   "hdVal": 8.5,
    "hdSrc": "運彩",
-   "totLine": 229.5,
+   "totLine": 241.5,
    "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": 1.12,
-     "home": 3.5
+     "away": 1.2,
+     "home": 2.95
     },
     "hd": {
      "favorite": "away",
-     "line": 10.5,
-     "away": 1.73,
-     "home": 1.7
-    },
-    "ou": {
-     "line": 229.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261114_OKC@LAC",
-   "league": "NBA",
-   "date": "2026-11-14",
-   "time": "11:30",
-   "away": "雷霆",
-   "home": "快艇",
-   "gid": "2026111431009",
-   "status": "finished",
-   "inning": "",
-   "awayScore": 112,
-   "homeScore": 113,
-   "qAway": [
-    27,
-    17,
-    40,
-    28,
-    0,
-    0,
-    0,
-    0
-   ],
-   "qHome": [
-    33,
-    24,
-    25,
-    31,
-    0,
-    0,
-    0,
-    0
-   ],
-   "hdFav": "away",
-   "hdVal": 7.5,
-   "hdSrc": "運彩",
-   "totLine": 221.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.26,
-     "home": 2.6
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 7.5,
-     "away": 1.72,
-     "home": 1.72
-    },
-    "ou": {
-     "line": 221.5,
-     "over": 1.7,
-     "under": 1.73
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261115_DEN@NO",
-   "league": "NBA",
-   "date": "2026-11-15",
-   "time": "08:00",
-   "away": "金塊",
-   "home": "鵜鶘",
-   "gid": "2026111531001",
-   "status": "upcoming",
-   "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
-   "hdFav": "away",
-   "hdVal": 12.5,
-   "hdSrc": "運彩",
-   "totLine": 236.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.12,
-     "home": 3.5
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 12.5,
+     "line": 8.5,
      "away": 1.7,
      "home": 1.73
     },
     "ou": {
-     "line": 236.5,
+     "line": 241.5,
      "over": 1.75,
      "under": 1.68
     }
    }
   },
   {
-   "officialId": "NBA_20261115_DAL@CLE",
+   "officialId": "NBA_20261124_PHO@NO",
    "league": "NBA",
-   "date": "2026-11-15",
-   "time": "08:30",
-   "away": "獨行俠",
-   "home": "騎士",
-   "gid": "2026111531002",
-   "status": "upcoming",
-   "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
-   "hdFav": "away",
-   "hdVal": 5.5,
-   "hdSrc": "運彩",
-   "totLine": 228.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.38,
-     "home": 2.25
-    },
-    "hd": {
-     "favorite": "away",
-     "line": 5.5,
-     "away": 1.75,
-     "home": 1.68
-    },
-    "ou": {
-     "line": 228.5,
-     "over": 1.72,
-     "under": 1.72
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261115_BKN@MEM",
-   "league": "NBA",
-   "date": "2026-11-15",
+   "date": "2026-11-24",
    "time": "09:00",
-   "away": "籃網",
-   "home": "灰熊",
-   "gid": "2026111531003",
-   "status": "upcoming",
+   "away": "太陽",
+   "home": "鵜鶘",
+   "gid": "2026112431007",
+   "status": "finished",
    "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
-   "hdFav": "home",
-   "hdVal": 1.5,
-   "hdSrc": "運彩",
-   "totLine": 226.5,
-   "mlOffered": true,
-   "taiwan": {
-    "ml": {
-     "away": 1.8,
-     "home": 1.63
-    },
-    "hd": {
-     "favorite": "home",
-     "line": 1.5,
-     "away": 1.73,
-     "home": 1.7
-    },
-    "ou": {
-     "line": 226.5,
-     "over": 1.73,
-     "under": 1.7
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261115_DET@MIA",
-   "league": "NBA",
-   "date": "2026-11-15",
-   "time": "09:00",
-   "away": "活塞",
-   "home": "熱火",
-   "gid": "2026111531004",
-   "status": "upcoming",
-   "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
+   "awayScore": 123,
+   "homeScore": 119,
+   "qAway": [
+    31,
+    25,
+    23,
+    30,
+    14,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    35,
+    19,
+    29,
+    26,
+    10,
+    0,
+    0,
+    0
+   ],
    "hdFav": "away",
    "hdVal": 3.5,
    "hdSrc": "運彩",
-   "totLine": 229.5,
+   "totLine": 231.5,
    "mlOffered": true,
    "taiwan": {
     "ml": {
@@ -2950,34 +1097,162 @@
     "hd": {
      "favorite": "away",
      "line": 3.5,
-     "away": 1.72,
-     "home": 1.72
+     "away": 1.68,
+     "home": 1.75
     },
     "ou": {
-     "line": 229.5,
-     "over": 1.75,
-     "under": 1.68
+     "line": 231.5,
+     "over": 1.68,
+     "under": 1.75
     }
    }
   },
   {
-   "officialId": "NBA_20261115_CHI@MIN",
+   "officialId": "NBA_20261124_LAC@HOU",
    "league": "NBA",
-   "date": "2026-11-15",
-   "time": "09:00",
-   "away": "公牛",
-   "home": "灰狼",
-   "gid": "2026111531005",
-   "status": "upcoming",
+   "date": "2026-11-24",
+   "time": "09:30",
+   "away": "快艇",
+   "home": "火箭",
+   "gid": "2026112431008",
+   "status": "finished",
    "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
+   "awayScore": 104,
+   "homeScore": 116,
+   "qAway": [
+    15,
+    28,
+    32,
+    29,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    25,
+    22,
+    38,
+    31,
+    0,
+    0,
+    0,
+    0
+   ],
    "hdFav": "home",
-   "hdVal": 15.5,
+   "hdVal": 13.5,
    "hdSrc": "運彩",
-   "totLine": 235.5,
+   "totLine": 223.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 3.8,
+     "home": 1.09
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 13.5,
+     "away": 1.68,
+     "home": 1.75
+    },
+    "ou": {
+     "line": 223.5,
+     "over": 1.7,
+     "under": 1.73
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261124_SA@SAC",
+   "league": "NBA",
+   "date": "2026-11-24",
+   "time": "11:00",
+   "away": "馬刺",
+   "home": "國王",
+   "gid": "2026112431009",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 123,
+   "homeScore": 107,
+   "qAway": [
+    19,
+    41,
+    32,
+    31,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    28,
+    23,
+    23,
+    33,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 9.5,
+   "hdSrc": "運彩",
+   "totLine": 223.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.2,
+     "home": 2.95
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 9.5,
+     "away": 1.76,
+     "home": 1.66
+    },
+    "ou": {
+     "line": 223.5,
+     "over": 1.68,
+     "under": 1.75
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261124_UTA@LAL",
+   "league": "NBA",
+   "date": "2026-11-24",
+   "time": "11:00",
+   "away": "爵士",
+   "home": "湖人",
+   "gid": "2026112431010",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 94,
+   "homeScore": 109,
+   "qAway": [
+    20,
+    22,
+    35,
+    17,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    30,
+    23,
+    25,
+    31,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 12.5,
+   "hdSrc": "運彩",
+   "totLine": 224.5,
    "mlOffered": true,
    "taiwan": {
     "ml": {
@@ -2986,347 +1261,1924 @@
     },
     "hd": {
      "favorite": "home",
-     "line": 15.5,
+     "line": 12.5,
+     "away": 1.75,
+     "home": 1.68
+    },
+    "ou": {
+     "line": 224.5,
+     "over": 1.68,
+     "under": 1.75
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261125_DET@ORL",
+   "league": "NBA",
+   "date": "2026-11-25",
+   "time": "08:00",
+   "away": "活塞",
+   "home": "魔術",
+   "gid": "2026112531001",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 104,
+   "homeScore": 86,
+   "qAway": [
+    16,
+    32,
+    25,
+    31,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    22,
+    14,
+    25,
+    25,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 2.5,
+   "hdSrc": "運彩",
+   "totLine": 210.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.94,
+     "home": 1.52
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 2.5,
+     "away": 1.75,
+     "home": 1.68
+    },
+    "ou": {
+     "line": 210.5,
+     "over": 1.7,
+     "under": 1.73
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261125_BOS@WAS",
+   "league": "NBA",
+   "date": "2026-11-25",
+   "time": "09:00",
+   "away": "塞爾提",
+   "home": "巫師",
+   "gid": "2026112531002",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 131,
+   "homeScore": 116,
+   "qAway": [
+    34,
+    46,
+    24,
+    27,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    28,
+    21,
+    40,
+    27,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 10.5,
+   "hdSrc": "運彩",
+   "totLine": 218.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.16,
+     "home": 3.2
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 10.5,
+     "away": 1.68,
+     "home": 1.75
+    },
+    "ou": {
+     "line": 218.5,
+     "over": 1.68,
+     "under": 1.75
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261125_DAL@DEN",
+   "league": "NBA",
+   "date": "2026-11-25",
+   "time": "11:00",
+   "away": "獨行俠",
+   "home": "金塊",
+   "gid": "2026112531003",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 120,
+   "homeScore": 101,
+   "qAway": [
+    24,
+    34,
+    26,
+    36,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    17,
+    22,
+    38,
+    24,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 8.5,
+   "hdSrc": "運彩",
+   "totLine": 234.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.8,
+     "home": 1.23
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 8.5,
+     "away": 1.68,
+     "home": 1.75
+    },
+    "ou": {
+     "line": 234.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261126_MIA@PHI",
+   "league": "NBA",
+   "date": "2026-11-26",
+   "time": "06:00",
+   "away": "熱火",
+   "home": "76人",
+   "gid": "2026112631001",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 104,
+   "homeScore": 111,
+   "qAway": [
+    32,
+    21,
+    28,
+    23,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    29,
+    33,
+    28,
+    21,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 1.5,
+   "hdSrc": "運彩",
+   "totLine": 237.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.65,
+     "home": 1.78
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 1.5,
      "away": 1.72,
      "home": 1.72
     },
     "ou": {
-     "line": 235.5,
+     "line": 237.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261126_CHI@CHA",
+   "league": "NBA",
+   "date": "2026-11-26",
+   "time": "08:00",
+   "away": "公牛",
+   "home": "黃蜂",
+   "gid": "2026112631002",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 107,
+   "homeScore": 105,
+   "qAway": [
+    21,
+    25,
+    27,
+    34,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    23,
+    25,
+    23,
+    34,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 4.5,
+   "hdSrc": "運彩",
+   "totLine": 218.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.15,
+     "home": 1.42
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 4.5,
+     "away": 1.72,
+     "home": 1.72
+    },
+    "ou": {
+     "line": 218.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261126_CLE@NY",
+   "league": "NBA",
+   "date": "2026-11-26",
+   "time": "08:30",
+   "away": "騎士",
+   "home": "尼克",
+   "gid": "2026112631003",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 102,
+   "homeScore": 121,
+   "qAway": [
+    34,
+    27,
+    24,
+    17,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    23,
+    33,
+    26,
+    39,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 4.5,
+   "hdSrc": "運彩",
+   "totLine": 220.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.1,
+     "home": 1.43
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 4.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 220.5,
      "over": 1.75,
      "under": 1.68
     }
    }
   },
   {
-   "officialId": "NBA_20261116_IND@PHI",
+   "officialId": "NBA_20261126_MIN@OKC",
    "league": "NBA",
-   "date": "2026-11-16",
-   "time": "02:00",
-   "away": "溜馬",
-   "home": "76人",
-   "gid": "2026111631001",
-   "status": "upcoming",
+   "date": "2026-11-26",
+   "time": "08:30",
+   "away": "灰狼",
+   "home": "雷霆",
+   "gid": "2026112631004",
+   "status": "finished",
    "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
-   "hdFav": null,
-   "hdVal": null,
-   "hdSrc": null,
-   "totLine": null,
-   "mlOffered": false,
+   "awayScore": 113,
+   "homeScore": 106,
+   "qAway": [
+    26,
+    21,
+    40,
+    26,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    16,
+    37,
+    30,
+    23,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 2.5,
+   "hdSrc": "運彩",
+   "totLine": 222.5,
+   "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": null,
-     "home": null
+     "away": 1.86,
+     "home": 1.58
     },
     "hd": {
-     "favorite": null,
-     "line": null,
-     "away": null,
-     "home": null
+     "favorite": "home",
+     "line": 2.5,
+     "away": 1.68,
+     "home": 1.75
     },
     "ou": {
-     "line": null,
-     "over": null,
-     "under": null
+     "line": 222.5,
+     "over": 1.7,
+     "under": 1.73
     }
    }
   },
   {
-   "officialId": "NBA_20261116_LAL@PHO",
+   "officialId": "NBA_20261126_LAC@MEM",
    "league": "NBA",
-   "date": "2026-11-16",
-   "time": "05:00",
-   "away": "湖人",
-   "home": "太陽",
-   "gid": "2026111631002",
-   "status": "upcoming",
+   "date": "2026-11-26",
+   "time": "09:00",
+   "away": "快艇",
+   "home": "灰熊",
+   "gid": "2026112631005",
+   "status": "finished",
    "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
-   "hdFav": null,
-   "hdVal": null,
-   "hdSrc": null,
-   "totLine": null,
-   "mlOffered": false,
+   "awayScore": 97,
+   "homeScore": 115,
+   "qAway": [
+    15,
+    28,
+    26,
+    28,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    32,
+    18,
+    32,
+    33,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 7.5,
+   "hdSrc": "運彩",
+   "totLine": 227.5,
+   "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": null,
-     "home": null
+     "away": 2.6,
+     "home": 1.26
     },
     "hd": {
-     "favorite": null,
-     "line": null,
-     "away": null,
-     "home": null
+     "favorite": "home",
+     "line": 7.5,
+     "away": 1.68,
+     "home": 1.75
     },
     "ou": {
-     "line": null,
-     "over": null,
-     "under": null
+     "line": 227.5,
+     "over": 1.68,
+     "under": 1.75
     }
    }
   },
   {
-   "officialId": "NBA_20261116_CHA@LAC",
+   "officialId": "NBA_20261126_BKN@MIL",
    "league": "NBA",
-   "date": "2026-11-16",
-   "time": "05:30",
-   "away": "黃蜂",
-   "home": "快艇",
-   "gid": "2026111631003",
-   "status": "upcoming",
+   "date": "2026-11-26",
+   "time": "09:00",
+   "away": "籃網",
+   "home": "公鹿",
+   "gid": "2026112631006",
+   "status": "finished",
    "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
-   "hdFav": null,
-   "hdVal": null,
-   "hdSrc": null,
-   "totLine": null,
-   "mlOffered": false,
+   "awayScore": 104,
+   "homeScore": 97,
+   "qAway": [
+    28,
+    23,
+    26,
+    27,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    24,
+    23,
+    24,
+    26,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 1.5,
+   "hdSrc": "運彩",
+   "totLine": 233.5,
+   "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": null,
-     "home": null
+     "away": 1.78,
+     "home": 1.65
     },
     "hd": {
-     "favorite": null,
-     "line": null,
-     "away": null,
-     "home": null
+     "favorite": "home",
+     "line": 1.5,
+     "away": 1.72,
+     "home": 1.72
     },
     "ou": {
-     "line": null,
-     "over": null,
-     "under": null
+     "line": 233.5,
+     "over": 1.68,
+     "under": 1.75
     }
    }
   },
   {
-   "officialId": "NBA_20261116_SA@UTA",
+   "officialId": "NBA_20261126_PHO@HOU",
    "league": "NBA",
-   "date": "2026-11-16",
-   "time": "06:00",
+   "date": "2026-11-26",
+   "time": "09:30",
+   "away": "太陽",
+   "home": "火箭",
+   "gid": "2026112631007",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 104,
+   "homeScore": 116,
+   "qAway": [
+    33,
+    23,
+    25,
+    23,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    29,
+    37,
+    26,
+    24,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 9.5,
+   "hdSrc": "運彩",
+   "totLine": 222.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 3.1,
+     "home": 1.18
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 9.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 222.5,
+     "over": 1.68,
+     "under": 1.75
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261126_SA@POR",
+   "league": "NBA",
+   "date": "2026-11-26",
+   "time": "11:00",
    "away": "馬刺",
-   "home": "爵士",
-   "gid": "2026111631004",
-   "status": "upcoming",
+   "home": "拓荒者",
+   "gid": "2026112631008",
+   "status": "finished",
    "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
-   "hdFav": null,
-   "hdVal": null,
-   "hdSrc": null,
-   "totLine": null,
-   "mlOffered": false,
+   "awayScore": 111,
+   "homeScore": 116,
+   "qAway": [
+    35,
+    22,
+    30,
+    24,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    38,
+    22,
+    24,
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 3.5,
+   "hdSrc": "運彩",
+   "totLine": 227.5,
+   "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": null,
-     "home": null
+     "away": 1.46,
+     "home": 2.05
     },
     "hd": {
-     "favorite": null,
-     "line": null,
-     "away": null,
-     "home": null
+     "favorite": "away",
+     "line": 3.5,
+     "away": 1.7,
+     "home": 1.73
     },
     "ou": {
-     "line": null,
-     "over": null,
-     "under": null
+     "line": 227.5,
+     "over": 1.75,
+     "under": 1.68
     }
    }
   },
   {
-   "officialId": "NBA_20261116_NY@TOR",
+   "officialId": "NBA_20261126_SAC@GS",
    "league": "NBA",
-   "date": "2026-11-16",
-   "time": "07:00",
-   "away": "尼克",
-   "home": "暴龍",
-   "gid": "2026111631005",
-   "status": "upcoming",
+   "date": "2026-11-26",
+   "time": "11:00",
+   "away": "國王",
+   "home": "勇士",
+   "gid": "2026112631009",
+   "status": "finished",
    "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
-   "hdFav": null,
-   "hdVal": null,
-   "hdSrc": null,
-   "totLine": null,
-   "mlOffered": false,
+   "awayScore": 110,
+   "homeScore": 129,
+   "qAway": [
+    19,
+    34,
+    36,
+    21,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    44,
+    28,
+    29,
+    28,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 8.5,
+   "hdSrc": "運彩",
+   "totLine": 215.5,
+   "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": null,
-     "home": null
+     "away": 2.85,
+     "home": 1.22
     },
     "hd": {
-     "favorite": null,
-     "line": null,
-     "away": null,
-     "home": null
+     "favorite": "home",
+     "line": 8.5,
+     "away": 1.75,
+     "home": 1.68
     },
     "ou": {
-     "line": null,
-     "over": null,
-     "under": null
+     "line": 215.5,
+     "over": 1.7,
+     "under": 1.73
     }
    }
   },
   {
-   "officialId": "NBA_20261116_DAL@BOS",
+   "officialId": "NBA_20261128_MIA@NY",
    "league": "NBA",
-   "date": "2026-11-16",
-   "time": "07:00",
-   "away": "獨行俠",
-   "home": "塞爾提",
-   "gid": "2026111631006",
-   "status": "upcoming",
-   "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
-   "hdFav": null,
-   "hdVal": null,
-   "hdSrc": null,
-   "totLine": null,
-   "mlOffered": false,
-   "taiwan": {
-    "ml": {
-     "away": null,
-     "home": null
-    },
-    "hd": {
-     "favorite": null,
-     "line": null,
-     "away": null,
-     "home": null
-    },
-    "ou": {
-     "line": null,
-     "over": null,
-     "under": null
-    }
-   }
-  },
-  {
-   "officialId": "NBA_20261116_HOU@WAS",
-   "league": "NBA",
-   "date": "2026-11-16",
+   "date": "2026-11-28",
    "time": "08:00",
-   "away": "火箭",
-   "home": "巫師",
-   "gid": "2026111631007",
-   "status": "upcoming",
+   "away": "熱火",
+   "home": "尼克",
+   "gid": "2026112831001",
+   "status": "finished",
    "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
-   "hdFav": null,
-   "hdVal": null,
-   "hdSrc": null,
-   "totLine": null,
-   "mlOffered": false,
+   "awayScore": 108,
+   "homeScore": 105,
+   "qAway": [
+    31,
+    29,
+    26,
+    22,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    21,
+    23,
+    35,
+    26,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 2.5,
+   "hdSrc": "運彩",
+   "totLine": 222.5,
+   "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": null,
-     "home": null
+     "away": 1.9,
+     "home": 1.55
     },
     "hd": {
-     "favorite": null,
-     "line": null,
-     "away": null,
-     "home": null
+     "favorite": "home",
+     "line": 2.5,
+     "away": 1.72,
+     "home": 1.72
     },
     "ou": {
-     "line": null,
-     "over": null,
-     "under": null
+     "line": 222.5,
+     "over": 1.72,
+     "under": 1.72
     }
    }
   },
   {
-   "officialId": "NBA_20261116_ATL@MIL",
+   "officialId": "NBA_20261128_MIL@DET",
    "league": "NBA",
-   "date": "2026-11-16",
+   "date": "2026-11-28",
+   "time": "08:30",
+   "away": "公鹿",
+   "home": "活塞",
+   "gid": "2026112831002",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 98,
+   "homeScore": 113,
+   "qAway": [
+    29,
+    21,
+    26,
+    22,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    24,
+    24,
+    42,
+    23,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 10.5,
+   "hdSrc": "運彩",
+   "totLine": 219.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 3.2,
+     "home": 1.16
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 10.5,
+     "away": 1.68,
+     "home": 1.75
+    },
+    "ou": {
+     "line": 219.5,
+     "over": 1.75,
+     "under": 1.68
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261128_PHI@IND",
+   "league": "NBA",
+   "date": "2026-11-28",
+   "time": "08:30",
+   "away": "76人",
+   "home": "溜馬",
+   "gid": "2026112831003",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 111,
+   "homeScore": 87,
+   "qAway": [
+    30,
+    25,
+    30,
+    26,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    22,
+    22,
+    14,
+    29,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 3.5,
+   "hdSrc": "運彩",
+   "totLine": 228.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.46,
+     "home": 2.05
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 3.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 228.5,
+     "over": 1.7,
+     "under": 1.73
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261128_BKN@TOR",
+   "league": "NBA",
+   "date": "2026-11-28",
+   "time": "08:30",
+   "away": "籃網",
+   "home": "暴龍",
+   "gid": "2026112831004",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 100,
+   "homeScore": 124,
+   "qAway": [
+    27,
+    28,
+    24,
+    21,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    31,
+    32,
+    39,
+    22,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 9.5,
+   "hdSrc": "運彩",
+   "totLine": 218.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 3.1,
+     "home": 1.18
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 9.5,
+     "away": 1.72,
+     "home": 1.72
+    },
+    "ou": {
+     "line": 218.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261128_ATL@BOS",
+   "league": "NBA",
+   "date": "2026-11-28",
    "time": "09:00",
    "away": "老鷹",
-   "home": "公鹿",
-   "gid": "2026111631008",
-   "status": "upcoming",
+   "home": "塞爾提",
+   "gid": "2026112831005",
+   "status": "finished",
    "inning": "",
-   "awayScore": null,
-   "homeScore": null,
-   "qAway": [],
-   "qHome": [],
-   "hdFav": null,
-   "hdVal": null,
-   "hdSrc": null,
-   "totLine": null,
-   "mlOffered": false,
+   "awayScore": 87,
+   "homeScore": 86,
+   "qAway": [
+    14,
+    25,
+    31,
+    17,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    29,
+    22,
+    18,
+    17,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 9.5,
+   "hdSrc": "運彩",
+   "totLine": 225.5,
+   "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": null,
-     "home": null
+     "away": 2.95,
+     "home": 1.2
     },
     "hd": {
-     "favorite": null,
-     "line": null,
-     "away": null,
-     "home": null
+     "favorite": "home",
+     "line": 9.5,
+     "away": 1.66,
+     "home": 1.76
     },
     "ou": {
-     "line": null,
-     "over": null,
-     "under": null
+     "line": 225.5,
+     "over": 1.73,
+     "under": 1.7
     }
    }
   },
   {
-   "officialId": "NBA_20261116_OKC@SAC",
+   "officialId": "NBA_20261128_MEM@MIN",
    "league": "NBA",
-   "date": "2026-11-16",
+   "date": "2026-11-28",
+   "time": "09:30",
+   "away": "灰熊",
+   "home": "灰狼",
+   "gid": "2026112831006",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 114,
+   "homeScore": 109,
+   "qAway": [
+    32,
+    29,
+    21,
+    32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    25,
+    25,
+    31,
+    28,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 2.5,
+   "hdSrc": "運彩",
+   "totLine": 220.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.93,
+     "home": 1.53
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 2.5,
+     "away": 1.73,
+     "home": 1.7
+    },
+    "ou": {
+     "line": 220.5,
+     "over": 1.75,
+     "under": 1.68
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261128_DAL@PHO",
+   "league": "NBA",
+   "date": "2026-11-28",
    "time": "10:00",
+   "away": "獨行俠",
+   "home": "太陽",
+   "gid": "2026112831007",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 113,
+   "homeScore": 109,
+   "qAway": [
+    28,
+    25,
+    25,
+    35,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    29,
+    34,
+    32,
+    14,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 3.5,
+   "hdSrc": "運彩",
+   "totLine": 225.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.07,
+     "home": 1.45
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 3.5,
+     "away": 1.75,
+     "home": 1.68
+    },
+    "ou": {
+     "line": 225.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261128_LAL@SA",
+   "league": "NBA",
+   "date": "2026-11-28",
+   "time": "10:30",
+   "away": "湖人",
+   "home": "馬刺",
+   "gid": "2026112831008",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 96,
+   "homeScore": 99,
+   "qAway": [
+    27,
+    27,
+    14,
+    28,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    14,
+    24,
+    30,
+    31,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 5.5,
+   "hdSrc": "運彩",
+   "totLine": 225.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.2,
+     "home": 1.4
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 5.5,
+     "away": 1.68,
+     "home": 1.75
+    },
+    "ou": {
+     "line": 225.5,
+     "over": 1.68,
+     "under": 1.75
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261128_DEN@UTA",
+   "league": "NBA",
+   "date": "2026-11-28",
+   "time": "10:30",
+   "away": "金塊",
+   "home": "爵士",
+   "gid": "2026112831009",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 120,
+   "homeScore": 107,
+   "qAway": [
+    27,
+    25,
+    33,
+    35,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    22,
+    31,
+    32,
+    22,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 9.5,
+   "hdSrc": "運彩",
+   "totLine": 231.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.16,
+     "home": 3.2
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 9.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 231.5,
+     "over": 1.73,
+     "under": 1.7
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261128_GS@POR",
+   "league": "NBA",
+   "date": "2026-11-28",
+   "time": "10:30",
+   "away": "勇士",
+   "home": "拓荒者",
+   "gid": "2026112831010",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 94,
+   "homeScore": 116,
+   "qAway": [
+    11,
+    33,
+    34,
+    16,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    37,
+    30,
+    24,
+    25,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 8.5,
+   "hdSrc": "運彩",
+   "totLine": 216.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.8,
+     "home": 1.23
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 8.5,
+     "away": 1.68,
+     "home": 1.75
+    },
+    "ou": {
+     "line": 216.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261128_NO@LAC",
+   "league": "NBA",
+   "date": "2026-11-28",
+   "time": "10:30",
+   "away": "鵜鶘",
+   "home": "快艇",
+   "gid": "2026112831011",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 105,
+   "homeScore": 104,
+   "qAway": [
+    29,
+    25,
+    26,
+    25,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    28,
+    22,
+    27,
+    27,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 1.5,
+   "hdSrc": "運彩",
+   "totLine": 230.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.85,
+     "home": 1.6
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 1.5,
+     "away": 1.75,
+     "home": 1.68
+    },
+    "ou": {
+     "line": 230.5,
+     "over": 1.75,
+     "under": 1.68
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261129_ORL@WAS",
+   "league": "NBA",
+   "date": "2026-11-29",
+   "time": "06:00",
+   "away": "魔術",
+   "home": "巫師",
+   "gid": "2026112931001",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 116,
+   "homeScore": 91,
+   "qAway": [
+    30,
+    38,
+    27,
+    21,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    21,
+    17,
+    30,
+    23,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 4.5,
+   "hdSrc": "運彩",
+   "totLine": 218.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.45,
+     "home": 2.07
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 4.5,
+     "away": 1.73,
+     "home": 1.7
+    },
+    "ou": {
+     "line": 218.5,
+     "over": 1.63,
+     "under": 1.8
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261129_BKN@CHA",
+   "league": "NBA",
+   "date": "2026-11-29",
+   "time": "07:00",
+   "away": "籃網",
+   "home": "黃蜂",
+   "gid": "2026112931002",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 118,
+   "homeScore": 116,
+   "qAway": [
+    39,
+    34,
+    23,
+    22,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    21,
+    29,
+    38,
+    28,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 6.5,
+   "hdSrc": "運彩",
+   "totLine": 212.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.5,
+     "home": 1.3
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 6.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 212.5,
+     "over": 1.7,
+     "under": 1.73
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261129_IND@CHI",
+   "league": "NBA",
+   "date": "2026-11-29",
+   "time": "09:00",
+   "away": "溜馬",
+   "home": "公牛",
+   "gid": "2026112931003",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 107,
+   "homeScore": 108,
+   "qAway": [
+    32,
+    26,
+    26,
+    23,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    21,
+    29,
+    28,
+    30,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 1.5,
+   "hdSrc": "運彩",
+   "totLine": 231.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.6,
+     "home": 1.85
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 1.5,
+     "away": 1.68,
+     "home": 1.75
+    },
+    "ou": {
+     "line": 231.5,
+     "over": 1.73,
+     "under": 1.7
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261129_OKC@MIL",
+   "league": "NBA",
+   "date": "2026-11-29",
+   "time": "09:00",
    "away": "雷霆",
-   "home": "國王",
-   "gid": "2026111631009",
+   "home": "公鹿",
+   "gid": "2026112931004",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 111,
+   "homeScore": 119,
+   "qAway": [
+    26,
+    38,
+    18,
+    29,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    27,
+    31,
+    34,
+    27,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "away",
+   "hdVal": 12.5,
+   "hdSrc": "運彩",
+   "totLine": 222.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.12,
+     "home": 3.5
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 12.5,
+     "away": 1.68,
+     "home": 1.75
+    },
+    "ou": {
+     "line": 222.5,
+     "over": 1.68,
+     "under": 1.75
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261129_PHI@HOU",
+   "league": "NBA",
+   "date": "2026-11-29",
+   "time": "09:30",
+   "away": "76人",
+   "home": "火箭",
+   "gid": "2026112931005",
+   "status": "finished",
+   "inning": "",
+   "awayScore": 93,
+   "homeScore": 131,
+   "qAway": [
+    26,
+    24,
+    25,
+    18,
+    0,
+    0,
+    0,
+    0
+   ],
+   "qHome": [
+    36,
+    26,
+    31,
+    38,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hdFav": "home",
+   "hdVal": 13.5,
+   "hdSrc": "運彩",
+   "totLine": 220.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 3.5,
+     "home": 1.12
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 13.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 220.5,
+     "over": 1.66,
+     "under": 1.76
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261130_MIA@CLE",
+   "league": "NBA",
+   "date": "2026-11-30",
+   "time": "04:30",
+   "away": "熱火",
+   "home": "騎士",
+   "gid": "2026113031001",
    "status": "upcoming",
    "inning": "",
    "awayScore": null,
    "homeScore": null,
    "qAway": [],
    "qHome": [],
-   "hdFav": null,
-   "hdVal": null,
-   "hdSrc": null,
-   "totLine": null,
-   "mlOffered": false,
+   "hdFav": "home",
+   "hdVal": 1.5,
+   "hdSrc": "運彩",
+   "totLine": 238.5,
+   "mlOffered": true,
    "taiwan": {
     "ml": {
-     "away": null,
-     "home": null
+     "away": 1.73,
+     "home": 1.7
     },
     "hd": {
-     "favorite": null,
-     "line": null,
-     "away": null,
-     "home": null
+     "favorite": "home",
+     "line": 1.5,
+     "away": 1.65,
+     "home": 1.78
     },
     "ou": {
-     "line": null,
-     "over": null,
-     "under": null
+     "line": 238.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261130_BOS@SA",
+   "league": "NBA",
+   "date": "2026-11-30",
+   "time": "05:00",
+   "away": "塞爾提",
+   "home": "馬刺",
+   "gid": "2026113031002",
+   "status": "upcoming",
+   "inning": "",
+   "awayScore": null,
+   "homeScore": null,
+   "qAway": [],
+   "qHome": [],
+   "hdFav": "home",
+   "hdVal": 4.5,
+   "hdSrc": "運彩",
+   "totLine": 213.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.2,
+     "home": 1.4
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 4.5,
+     "away": 1.75,
+     "home": 1.68
+    },
+    "ou": {
+     "line": 213.5,
+     "over": 1.68,
+     "under": 1.75
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261130_LAL@MEM",
+   "league": "NBA",
+   "date": "2026-11-30",
+   "time": "05:00",
+   "away": "湖人",
+   "home": "灰熊",
+   "gid": "2026113031003",
+   "status": "upcoming",
+   "inning": "",
+   "awayScore": null,
+   "homeScore": null,
+   "qAway": [],
+   "qHome": [],
+   "hdFav": "away",
+   "hdVal": 3.5,
+   "hdSrc": "運彩",
+   "totLine": 228.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.46,
+     "home": 2.05
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 3.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 228.5,
+     "over": 1.7,
+     "under": 1.73
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261130_PHO@UTA",
+   "league": "NBA",
+   "date": "2026-11-30",
+   "time": "06:00",
+   "away": "太陽",
+   "home": "爵士",
+   "gid": "2026113031004",
+   "status": "upcoming",
+   "inning": "",
+   "awayScore": null,
+   "homeScore": null,
+   "qAway": [],
+   "qHome": [],
+   "hdFav": "away",
+   "hdVal": 4.5,
+   "hdSrc": "運彩",
+   "totLine": 222.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.4,
+     "home": 2.2
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 4.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 222.5,
+     "over": 1.68,
+     "under": 1.75
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261130_ORL@DET",
+   "league": "NBA",
+   "date": "2026-11-30",
+   "time": "07:00",
+   "away": "魔術",
+   "home": "活塞",
+   "gid": "2026113031005",
+   "status": "upcoming",
+   "inning": "",
+   "awayScore": null,
+   "homeScore": null,
+   "qAway": [],
+   "qHome": [],
+   "hdFav": "home",
+   "hdVal": 4.5,
+   "hdSrc": "運彩",
+   "totLine": 208.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.2,
+     "home": 1.4
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 4.5,
+     "away": 1.73,
+     "home": 1.7
+    },
+    "ou": {
+     "line": 208.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261130_ATL@NY",
+   "league": "NBA",
+   "date": "2026-11-30",
+   "time": "07:00",
+   "away": "老鷹",
+   "home": "尼克",
+   "gid": "2026113031006",
+   "status": "upcoming",
+   "inning": "",
+   "awayScore": null,
+   "homeScore": null,
+   "qAway": [],
+   "qHome": [],
+   "hdFav": "home",
+   "hdVal": 6.5,
+   "hdSrc": "運彩",
+   "totLine": 217.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 2.5,
+     "home": 1.3
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 6.5,
+     "away": 1.68,
+     "home": 1.75
+    },
+    "ou": {
+     "line": 217.5,
+     "over": 1.73,
+     "under": 1.7
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261130_DEN@TOR",
+   "league": "NBA",
+   "date": "2026-11-30",
+   "time": "07:00",
+   "away": "金塊",
+   "home": "暴龍",
+   "gid": "2026113031007",
+   "status": "upcoming",
+   "inning": "",
+   "awayScore": null,
+   "homeScore": null,
+   "qAway": [],
+   "qHome": [],
+   "hdFav": "away",
+   "hdVal": 3.5,
+   "hdSrc": "運彩",
+   "totLine": 223.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.48,
+     "home": 2
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 3.5,
+     "away": 1.73,
+     "home": 1.7
+    },
+    "ou": {
+     "line": 223.5,
+     "over": 1.72,
+     "under": 1.72
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261130_NO@POR",
+   "league": "NBA",
+   "date": "2026-11-30",
+   "time": "07:00",
+   "away": "鵜鶘",
+   "home": "拓荒者",
+   "gid": "2026113031008",
+   "status": "upcoming",
+   "inning": "",
+   "awayScore": null,
+   "homeScore": null,
+   "qAway": [],
+   "qHome": [],
+   "hdFav": "home",
+   "hdVal": 10.5,
+   "hdSrc": "運彩",
+   "totLine": 230.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 3.3,
+     "home": 1.15
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 10.5,
+     "away": 1.72,
+     "home": 1.72
+    },
+    "ou": {
+     "line": 230.5,
+     "over": 1.75,
+     "under": 1.68
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261130_LAC@GS",
+   "league": "NBA",
+   "date": "2026-11-30",
+   "time": "09:30",
+   "away": "快艇",
+   "home": "勇士",
+   "gid": "2026113031009",
+   "status": "upcoming",
+   "inning": "",
+   "awayScore": null,
+   "homeScore": null,
+   "qAway": [],
+   "qHome": [],
+   "hdFav": "home",
+   "hdVal": 3.5,
+   "hdSrc": "運彩",
+   "totLine": 216.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.96,
+     "home": 1.5
+    },
+    "hd": {
+     "favorite": "home",
+     "line": 3.5,
+     "away": 1.66,
+     "home": 1.76
+    },
+    "ou": {
+     "line": 216.5,
+     "over": 1.7,
+     "under": 1.73
+    }
+   }
+  },
+  {
+   "officialId": "NBA_20261130_MIN@SAC",
+   "league": "NBA",
+   "date": "2026-11-30",
+   "time": "10:00",
+   "away": "灰狼",
+   "home": "國王",
+   "gid": "2026113031010",
+   "status": "upcoming",
+   "inning": "",
+   "awayScore": null,
+   "homeScore": null,
+   "qAway": [],
+   "qHome": [],
+   "hdFav": "away",
+   "hdVal": 7.5,
+   "hdSrc": "運彩",
+   "totLine": 220.5,
+   "mlOffered": true,
+   "taiwan": {
+    "ml": {
+     "away": 1.23,
+     "home": 2.8
+    },
+    "hd": {
+     "favorite": "away",
+     "line": 7.5,
+     "away": 1.7,
+     "home": 1.73
+    },
+    "ou": {
+     "line": 220.5,
+     "over": 1.72,
+     "under": 1.72
     }
    }
   }

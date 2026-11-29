@@ -39,13 +39,14 @@ const MAX_PAGES = 4;           // 勝率榜最多翻 4 頁（120 名）
 const ALLIANCES = [
   { id: 1, lg: 'mlb' }, { id: 2, lg: 'npb' }, { id: 6, lg: 'cpbl' }, { id: 9, lg: 'kbo' },
   { id: 7, lg: 'wnba' },   // 籃球（2026-08-03 加入;deep 排 04:40、鬧鐘賽程檔=data/wnba_pregame.json）
+  { id: 3, lg: 'nba' },    // 籃球 NBA（2026-11-21 加入;規則同 WNBA、鬧鐘賽程檔=data/nba_pregame.json）
   { id: 91, lg: 'nhl' },   // 冰球：獨立工作流；首週停抓，第二週起 >60%，15/30 注分級
 ];
 // 守門：EP_LEAGUE/EP_MODE 打錯字就直接擋（模組載入即擋），否則會靜默漏單（例：EP_LEAGUE='mbl' 篩出空清單卻照跑）
 if (EP_LEAGUE && !ALLIANCES.some(a => a.lg === EP_LEAGUE)) { console.error(`未知 EP_LEAGUE=${EP_LEAGUE}`); process.exit(1); }
 if (EP_MODE && EP_MODE !== 'full' && EP_MODE !== 'final') { console.error(`未知 EP_MODE=${EP_MODE}`); process.exit(1); }
-// 無 EP_LEAGUE=舊行為（緊急備援=四棒球聯盟,零變）；wnba/nhl 只在獨立工作流明確指定時跑。
-const ACTIVE_ALLIANCES = EP_LEAGUE ? ALLIANCES.filter(a => a.lg === EP_LEAGUE) : ALLIANCES.filter(a => a.lg !== 'wnba' && a.lg !== 'nhl');
+// 無 EP_LEAGUE=舊行為（緊急備援=四棒球聯盟,零變）；wnba/nba/nhl 只在獨立工作流明確指定時跑。
+const ACTIVE_ALLIANCES = EP_LEAGUE ? ALLIANCES.filter(a => a.lg === EP_LEAGUE) : ALLIANCES.filter(a => a.lg !== 'wnba' && a.lg !== 'nba' && a.lg !== 'nhl');
 // 合格市場：billboard gametype → 市場。mode2=國際盤、mode1=運彩盤(北富盤)。gt0(全部)不用。
 const QUAL_GT = {
   2: { 11: '國際盤讓分', 12: '國際盤大小' },
@@ -56,7 +57,7 @@ const QUAL_GT = {
 function boardMarket(mode, kind, lg) {
   if (kind === 'ou') return 'ou';
   // 棒球特規:國際盤讓分(-1(-185)型)歸獨贏；籃球/冰球兩盤讓分皆是真分差 → 歸讓分。
-  if (kind === 'hd') return (mode === 2 && lg !== 'wnba' && lg !== 'nhl') ? 'ml' : 'hd';
+  if (kind === 'hd') return (mode === 2 && lg !== 'wnba' && lg !== 'nba' && lg !== 'nhl') ? 'ml' : 'hd';
   return 'ml';
 }
 
@@ -202,6 +203,15 @@ function loadScheduleTimes() {
       if (!g.date || !t) continue;
       const ms = Date.parse(`${g.date}T${t}:00+08:00`);
       if (!isNaN(ms)) out.push({ lg: 'nhl', startMs: ms });
+    }
+  } catch (_) {}
+  try {
+    const feed = JSON.parse(fs.readFileSync(path.join('data', 'nba_pregame.json'), 'utf8'));
+    for (const g of (Array.isArray(feed) ? feed : (Array.isArray(feed.games) ? feed.games : []))) {
+      const t = (String(g.time || '').match(/\d{1,2}:\d{2}/) || [])[0];
+      if (!g.date || !t) continue;
+      const ms = Date.parse(`${g.date}T${t}:00+08:00`);
+      if (!isNaN(ms)) out.push({ lg: 'nba', startMs: ms });
     }
   } catch (_) {}
   return out;

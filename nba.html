@@ -586,7 +586,7 @@ function today(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getM
 const esc = (s)=> String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = (sel)=> document.querySelector(sel);
 // wnba-picks-addon.js（棒球 expert-picks-addon 複製版）依賴的棒球全域介面
-function leagueOf(){ return "wnba"; }
+function leagueOf(){ return String((doc&&doc.activeLeague)||"WNBA").toLowerCase(); }   // 明牌依目前聯盟（NBA｜WNBA）過濾（2026-11-21 起 NBA 也抓明牌）
 function save(){ saveDoc(doc); }
 function fmtDate(d){ const p=d.split("-"); return `${parseInt(p[1])}/${parseInt(p[2])}`; }
 const SAMPLE_MIN = 8;   // WNBA 半季 44 場、主客拆分樣本天然小,門檻自棒球 15 降為 8（樣本數照樣印出）
@@ -836,7 +836,10 @@ function autoSettleFromPregame(){
     }
     // 讓分級距快照：結算時固定；只用更完整的資料補（此刻資料檔仍有這場→最完整；否則用賽前即時快照）
     { const now=bbLineSnap(g), best=[now, it.lineLive].filter(Boolean).sort((a,b)=>bbSnapScore(b)-bbSnapScore(a))[0];
-      if(best && bbSnapScore(best)>bbSnapScore(it.lineSnap)){ it.lineSnap=best; changed=true; } }
+      if(best && bbSnapScore(best)>bbSnapScore(it.lineSnap)){ it.lineSnap=best; changed=true; }
+      // 已固定的快照只補大小分（開盤大小分 2026-11-28 才開始記；資料檔還留著這場就補上，不動讓分欄位）
+      else if(it.lineSnap){ for(const [p] of BB_PLATFORMS){ const L=it.lineSnap[p], src=(now&&now[p])||(it.lineLive&&it.lineLive[p]);
+        if(L && src && L.openTotal==null && Number.isFinite(src.openTotal)){ L.openTotal=src.openTotal; if(L.closeTotal==null && Number.isFinite(src.closeTotal)) L.closeTotal=src.closeTotal; changed=true; } } } }
     if(!it.settled || !it.settled.manual){
       const auto = computeAutoSettled(settledModel);
       if(auto && JSON.stringify(it.settled||null)!==JSON.stringify(auto)){ it.settled = auto; changed = true; }
@@ -1350,10 +1353,19 @@ function bbStartMs(g){ const ms=Date.parse(`${g.date}T${String(g.time||"").padSt
 function bbPlatformLine(rows){
   const ok = rows.filter(r=>r.fav && Number.isFinite(r.line));
   if(!ok.length) return null;
-  const o = ok[0], c = ok[ok.length-1], totals = rows.filter(r=>Number.isFinite(r.total));
+  const o = ok[0], c = ok[ok.length-1], totals = rows.filter(r=>Number.isFinite(r.total) && r.total>0);   // 空白大小分（null→0）不算
   return { openFav:o.fav, openLine:Math.abs(o.line), closeFav:c.fav, closeLine:Math.abs(c.line),
+           openTotal: totals.length ? totals[0].total : null,                                   // 2026-11-28 起記開盤大小分
            closeTotal: totals.length ? totals[totals.length-1].total : null, points: ok.length };
 }
+// 大小分基準變動（2026-11-28 使用者要求）：收盤−開盤 ≥2 分＝上調、≤−2 分＝下調、其餘＝微調；沒有開盤大小分就不分組。
+const BB_TOT_GROUPS = [["up","上調 ≥2 分"],["flat","微調 ≤1.5 分"],["down","下調 ≥2 分"]];
+function bbTotGroup(p){
+  if(!p || !Number.isFinite(p.openTotal) || !Number.isFinite(p.closeTotal)) return null;
+  const d = p.closeTotal - p.openTotal;
+  return d>=2 ? "up" : d<=-2 ? "down" : "flat";
+}
+function bbNum(v){ return (v==null || v==="") ? NaN : Number(v); }
 function bbLineSnap(model){
   const api = window.__nbaOddsIntegration, start = bbStartMs(model);
   const pre = (at)=>{ const ms=Date.parse(at||""); return !Number.isFinite(ms) || ms<=start; };   // 只取開賽前的盤口
@@ -1362,11 +1374,11 @@ function bbLineSnap(model){
     const hd = h.markets && h.markets.hd, ou = h.markets && (h.markets.ou || h.markets.total);   // BET365 紀錄的大小放在 markets.total
     return { at:h.observedAt||h.at, fav: bbSide(h.favorite) || (hd && bbSide(hd.favorite)),
              line: Number(h.line!=null ? h.line : (hd && hd.line)),
-             total: Number(h.total && h.total.line!=null ? h.total.line : (ou && ou.line)) };
+             total: bbNum(h.total && h.total.line!=null ? h.total.line : (ou && ou.line)) };
   }).sort(byTime);
   const sm = api && api.gameFor(model,"stake"), bm = api && api.gameFor(model,"bet365");
   const series = ((model.league==="NBA" ? nbaSeriesCache : seriesCache) || {})[model.officialId] || [];
-  const tw = series.filter(r=>pre(r.t)).map(r=>({ at:r.t, fav:bbSide(r.hdFav), line:Number(r.hdVal), total:Number(r.totLine) })).sort(byTime);
+  const tw = series.filter(r=>pre(r.t)).map(r=>({ at:r.t, fav:bbSide(r.hdFav), line:Number(r.hdVal), total:bbNum(r.totLine) })).sort(byTime);
   const snap = { stake: bbPlatformLine(fromHistory(sm)), bet365: bbPlatformLine(fromHistory(bm)), taiwan: bbPlatformLine(tw), mlFav: null };
   const lastMl = (m)=>{
     const hs = (m && Array.isArray(m.history) ? m.history : []).filter(h=>pre(h.observedAt||h.at)).map(h=>h.moneyline || (h.markets && h.markets.ml))
@@ -1487,15 +1499,21 @@ function rvTotalOf(total, line){ if(line==null || !Number.isFinite(Number(line))
 function collectLineMoves(league){
   const cell=()=>({ n:0, fw:0, fwN:0, cov:0, covN:0, ov:0, ovN:0, games:[] });
   const out={}; for(const [p] of BB_PLATFORMS){ out[p]={}; for(const [g] of BB_GROUPS) out[p][g]=cell(); }
-  let total=0;
+  const tot={}; for(const [p] of BB_PLATFORMS){ tot[p]={}; for(const [g] of BB_TOT_GROUPS) tot[p][g]=cell(); }   // 大小分基準變動
+  let total=0, totTotal=0;
   for(const d of Object.keys(doc.boards||{})){
     for(const it of ((doc.boards[d]||{}).items||[])){
       if(!it.settled || it.settled.awayScore==null || !it.lineSnap) continue;
       const rec=(doc.games||[]).find(x=>x.sid===it.id); if(!rec || rec.league!==league) continue;
       const margin=rec.homeScore-rec.awayScore, winner=margin>0?"home":margin<0?"away":null;
-      let counted=false;
+      let counted=false, totCounted=false;
       for(const [p] of BB_PLATFORMS){
-        const L=it.lineSnap[p], g=bbMoveGroup(L); if(!g) continue;
+        const L=it.lineSnap[p], tg=bbTotGroup(L);
+        if(tg){ const o={ date:d, away:rec.awayTeam, home:rec.homeTeam, aScore:rec.awayScore, hScore:rec.homeScore,
+                          tmove:`${L.openTotal}→${L.closeTotal}`, tot: rvTotalOf(rec.awayScore+rec.homeScore, L.closeTotal) };
+          const c=tot[p][tg]; c.n++; c.games.push(o); totCounted=true;
+          if(o.tot==="over"||o.tot==="under"){ c.ovN++; if(o.tot==="over") c.ov++; } }
+        const g=bbMoveGroup(L); if(!g) continue;
         counted=true;
         const c=out[p][g]; c.n++;
         const tl = L.closeTotal!=null ? L.closeTotal : rec.totBasis;
@@ -1510,9 +1528,10 @@ function collectLineMoves(league){
         if(o.tot==="over"||o.tot==="under"){ c.ovN++; if(o.tot==="over") c.ov++; }
       }
       if(counted) total++;
+      if(totCounted) totTotal++;
     }
   }
-  return { total, out };
+  return { total, out, tot, totTotal };
 }
 function renderLineMoveSection(lgSel){
   const pc=(x,n)=> n? Math.round(100*x/n)+"%" : "—";
@@ -1528,6 +1547,18 @@ function renderLineMoveSection(lgSel){
       h+=`<tr class="rv-row grp"><td class="lbl" colspan="5">${pl}</td></tr>`;
       for(const [g,gl] of BB_GROUPS){ const c=r.out[p][g];
         h+=rvDrillRow(gl, c, roleFn, [[c.fw,c.fwN],[c.cov,c.covN],[c.ov,c.ovN]]).replace('<tr class="rv-row', '<tr class="rv-row lm'); }
+    }
+    h+=`</table>`;
+    // 大小分基準變動（2026-11-28 起記開盤大小分；沒有任何紀錄的平台不列）
+    h+=`<div class="rv-head" style="font-size:13px;margin-top:12px">${lg} 大小分基準　<span class="rv-sub">${r.totTotal} 場・開盤 → 收盤・開大用各平台自己的收盤大小</span></div>`;
+    const totPlats = BB_PLATFORMS.filter(([p])=>BB_TOT_GROUPS.some(([g])=>r.tot[p][g].n));
+    if(!totPlats.length){ h+=`<div class="rv-empty">比賽結算後會自動累積。</div>`; continue; }
+    const totRole = g=>`${g.tmove}・開${rvTotText(g.tot)}`;
+    h+=`<table class="rv-table"><tr><th class="lbl">平台／變動</th><th>場數</th><th>開大</th></tr>`;
+    for(const [p,pl] of totPlats){
+      h+=`<tr class="rv-row grp"><td class="lbl" colspan="3">${pl}</td></tr>`;
+      for(const [g,gl] of BB_TOT_GROUPS){ const c=r.tot[p][g];
+        h+=rvDrillRow(gl, c, totRole, [[c.ov,c.ovN]]).replace('<tr class="rv-row', '<tr class="rv-row lm'); }
     }
     h+=`</table>`;
   }
@@ -2665,7 +2696,7 @@ render();
 loadSeedGames();
 loadPregame();
 </script>
-<script src="wnba-picks-addon.js?v=20261009ui1"></script>
+<script src="wnba-picks-addon.js?v=20261121nba1"></script>
 <script src="wnba-divination-addon.js?v=20260924idb1"></script>
 <script src="oddsportal-integration.js?v=20260902dedupe2"></script>
 <script src="sports-market-monitor.js?v=20261015lm1"></script>

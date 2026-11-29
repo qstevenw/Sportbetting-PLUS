@@ -1,0 +1,11 @@
+[Unit]
+Description=Sportbetting-PLUS 玩運彩明牌（%i）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+Environment=HOME=__HOME__
+ExecStart=/opt/sbplus/ops/oracle/picks.sh %i
+TimeoutStartSec=3600

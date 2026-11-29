@@ -1,0 +1,9 @@
+[Unit]
+Description=Sportbetting-PLUS 明牌鬧鐘（%i，每 5 分鐘檢查一次）
+
+[Timer]
+OnCalendar=*:2/5
+Persistent=true
+
+[Install]
+WantedBy=timers.target

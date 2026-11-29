@@ -1,0 +1,11 @@
+[Unit]
+Description=Sportbetting-PLUS 冰球 bet365（每 10 分鐘）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+Environment=HOME=__HOME__
+ExecStart=/opt/sbplus/ops/oracle/nhl_bet365.sh
+TimeoutStartSec=1200

@@ -9,6 +9,16 @@
 背後七條 GitHub Actions 自動化（賠率爬蟲、比分爬蟲、四聯盟明牌智慧鬧鐘、看門狗、三支占卜）。
 資料全存 `data/*.json`，由 Actions 每幾分鐘自動 commit。部署＝push 到 `main`。
 
+## ⚠️ 2026-11 起的新架構（GitHub 帳號停權後）
+
+- **原 GitHub 帳號 youngjchen 自 2026-11-15 起停權**：舊 repo、Pages、Actions 全停。2026-11-14 22:15 UTC 以前的版本紀錄完整保留（取自本機 `origin/main` f418fe4ee3）；之後到 11/29 的紀錄只在舊帳號上、取不回。最新一個 commit 是 2026-11-29 以 Oracle 主機現況做的快照。
+- **網站**：Firebase Hosting `https://sportbetting-plus-2026.web.app`（專案 sportbetting-plus-2026，只保留 10 個版本）。前端讀 raw GitHub 失敗會自動退回 `./data/`。
+- **Oracle 大阪主機**（A1.Flex 1 OCPU/4 GB＋4 GB swap，Ubuntu 24.04 arm64，`/opt/sbplus`）：systemd 計時器 `sbplus-round`（每 5 分：玩運彩賽程比分、冰球 bet365、分析師結算、冰球收盤存檔）、`sbplus-nhl-bet365`（每 10 分）、`sbplus-picks@nhl|nba`（明牌鬧鐘）；**網站唯一發布者**。腳本在 `ops/oracle/`。主機程式是正本，改程式先改主機（`/opt/sbplus` 與 `/opt/sbplus-site/public` 兩處）。
+- **使用者台灣家用電腦**：Stake（冰球、籃球）與 bet365 籃球官網對日本 IP 封鎖（451／擋），改由 Windows 排程 `SBP-Local-Stake-Push` 每 5 分抓、上傳到主機 `/opt/sbplus/data`。每輪先從主機下載這三個檔再抓（接著累積盤口歷史），上傳成功後更新主機心跳 `.ops_state/pc_heartbeat`。
+- **GitHub 只當備援**（新帳號）：`.github/workflows/` 只剩 `fallback-stake.yml`（無排程）；家用電腦心跳 >10 分 → 主機呼叫它代抓 Stake／bet365 籃球。舊 30 條工作流在 `.github/workflows-disabled/`，**勿搬回**。設定見 `ops/oracle/FALLBACK_SETUP.md`。
+- **異地備份**：GitLab 私人倉庫（同一份版本紀錄）。
+- 異常換邊最早在開賽前 ~21 小時出現 → 球季中全天維持每 5 分鐘，不可依開賽時間降頻。
+
 ## Git 鐵則（違反=事故，每條都真實發生過）
 
 1. **push 前必 `git pull --rebase origin main`**——爬蟲每 5 分鐘 commit，本地永遠落後。

@@ -313,3 +313,23 @@ test('collector stores hdLines and hdLinesOpen outside the snapshots; alt-only m
   assert.deepEqual(g2.hdLinesOpen, g1.hdLinesOpen);
   assert.equal(g2.history.length, 1);
 });
+
+test('無金鑰 API：主盤＝Stake NHL 主頁顯示的那組（2026-11-21 對照主頁 14/14 場一致）', () => {
+  const { mainMarketsFromApi } = require('../stake_api_odds.js');
+  const mk = (name, specifiers, outcomes) => ({ name, specifiers, status: 'active', outcomes: outcomes.map(([n, o]) => ({ name: n, odds: o, active: true })) });
+  const groups = [{ name: 'main', markets: [
+    [mk('Winner (Incl. Overtime and Penalties)', '', [['Carolina Hurricanes', 1.5], ['Edmonton Oilers', 2.55]])],
+    [mk('Total (Incl. Overtime and Penalties)', 'total=5.5', [['Over 5.5', 1.64], ['Under 5.5', 2.22]]),
+      mk('Total (Incl. Overtime and Penalties)', 'total=6', [['Over 6', 1.8], ['Under 6', 1.98]]),
+      mk('Total (Incl. Overtime and Penalties)', 'total=6.5', [['Over 6.5', 2.02], ['Under 6.5', 1.77]])],
+    [mk('Handicap (Incl. Overtime and Penalties)', 'hcp=-1.5', [['Carolina Hurricanes (-1.5)', 2.19], ['Edmonton Oilers (1.5)', 1.66]]),
+      mk('Handicap (Incl. Overtime and Penalties)', 'hcp=1.5', [['Carolina Hurricanes (1.5)', 1.19], ['Edmonton Oilers (-1.5)', 4.6]])],
+  ] }, { name: 'goals', markets: [[mk('Carolina Hurricanes Total', 'total=3.5', [['Over 3.5', 1.94], ['Under 3.5', 1.77]])]] }];
+  const out = mainMarketsFromApi(groups, 'Carolina Hurricanes - Edmonton Oilers');
+  assert.deepEqual(out.ml.outcomes.map((o) => [o.side, o.odds]), [['away', 2.55], ['home', 1.5]]);
+  assert.equal(out.hd.favSide, 'home');
+  assert.equal(out.hd.line, 1.5);
+  assert.deepEqual(out.hd.outcomes.map((o) => [o.side, o.line, o.odds]), [['away', 1.5, 1.66], ['home', -1.5, 2.19]]);
+  assert.equal(out.tot.line, 6);
+  assert.deepEqual(out.tot.outcomes.map((o) => o.odds), [1.8, 1.98]);
+});

@@ -302,6 +302,55 @@ function outcomeBySide(market, side, fallbackIndex) {
   return outcomes.find((outcome) => outcome && outcome.side === side) || outcomes[fallbackIndex] || null;
 }
 
+// 2026-11-21：無金鑰 /odds 回應（groups[].markets 為陣列包陣列、含全部副盤線）→ 轉成與官方頁解析相同的結構。
+// 只讀 main 群組；獨贏＝Winner (Incl. OT)；讓分取「獨贏熱門讓 1.5」那條主盤（沒有就取兩邊賠率最接近的）；
+// 大小取兩邊賠率最接近的那條。回傳 { ml, hd, tot }（缺的就不給，交由官方頁補）。
+function mainMarketsFromApi(groups, fixtureName) {
+  let teams;
+  try { teams = stakeHomeAway(fixtureName); } catch (_) { return {}; }
+  const flat = (group) => [].concat(...(Array.isArray(group && group.markets) ? group.markets : []).map((m) => (Array.isArray(m) ? m : [m])));
+  const main = (Array.isArray(groups) ? groups : []).filter((g) => String(g && g.name || '').toLowerCase() === 'main').flatMap(flat)
+    .filter((m) => m && (!m.status || m.status === 'active'));
+  const sideOf = (name) => {
+    const key = normalizedTeamName(String(name || '').replace(/\s*\([+-]?\d+(?:\.\d+)?\)\s*$/, ''));
+    return key === normalizedTeamName(teams.away) ? 'away' : key === normalizedTeamName(teams.home) ? 'home' : null;
+  };
+  const two = (m) => (Array.isArray(m.outcomes) ? m.outcomes : []).filter((o) => o && o.active !== false && validOdds(o.odds));
+  const out = {};
+  const winner = main.find((m) => /^winner\b.*(overtime|penalt)/i.test(String(m.name || '')) && two(m).length === 2);
+  if (winner) {
+    const outcomes = two(winner).map((o) => ({ name: String(o.name).trim(), side: sideOf(o.name), odds: Number(o.odds) }));
+    const away = outcomes.find((o) => o.side === 'away'); const home = outcomes.find((o) => o.side === 'home');
+    if (away && home) out.ml = { market: String(winner.name).trim(), outcomes: [away, home] };
+  }
+  const mlFav = out.ml ? (out.ml.outcomes[0].odds < out.ml.outcomes[1].odds ? 'away' : out.ml.outcomes[1].odds < out.ml.outcomes[0].odds ? 'home' : null) : null;
+  const hcps = main.filter((m) => /^handicap\b.*(overtime|penalt)/i.test(String(m.name || '')) && two(m).length === 2).map((m) => {
+    const outcomes = two(m).map((o) => {
+      const lm = /\(([+-]?\d+(?:\.\d+)?)\)\s*$/.exec(String(o.name || ''));
+      return { name: String(o.name).replace(/\s*\([+-]?\d+(?:\.\d+)?\)\s*$/, '').trim(), side: sideOf(o.name), line: lm ? Number(lm[1]) : null, odds: Number(o.odds) };
+    });
+    const away = outcomes.find((o) => o.side === 'away'); const home = outcomes.find((o) => o.side === 'home');
+    if (!away || !home || !Number.isFinite(away.line) || !Number.isFinite(home.line)) return null;
+    const favSide = away.line < 0 ? 'away' : home.line < 0 ? 'home' : null;
+    return favSide ? { market: String(m.name).trim(), line: Math.abs(away.line), favSide, outcomes: [away, home], gap: Math.abs(away.odds - home.odds) } : null;
+  }).filter(Boolean);
+  const hd = hcps.find((h) => h.line === 1.5 && h.favSide === mlFav) || hcps.slice().sort((a, b) => a.gap - b.gap)[0];
+  if (hd) { delete hd.gap; out.hd = hd; }
+  const tots = main.filter((m) => /^total\b.*(overtime|penalt)/i.test(String(m.name || '')) && two(m).length === 2).map((m) => {
+    const line = marketLineOf(m);
+    const over = two(m).find((o) => /^over\b/i.test(String(o.name))); const under = two(m).find((o) => /^under\b/i.test(String(o.name)));
+    if (!over || !under || !Number.isFinite(line)) return null;
+    return { market: String(m.name).trim(), line, outcomes: [{ name: 'Over', side: 'over', line, odds: Number(over.odds) }, { name: 'Under', side: 'under', line, odds: Number(under.odds) }], gap: Math.abs(over.odds - under.odds) };
+  }).filter(Boolean).sort((a, b) => a.gap - b.gap);
+  if (tots[0]) { const t = tots[0]; delete t.gap; out.tot = t; }
+  return out;
+}
+
+function marketLineOf(market) {
+  const m = /(?:total|hcp)=(-?\d+(?:\.\d+)?)/i.exec(String(market && market.specifiers || ''));
+  return m ? Number(m[1]) : null;
+}
+
 function uiSnapshot(market, kind, at) {
   if (!market) return null;
   if (kind === 'ml') {
@@ -391,12 +440,18 @@ async function collectStakeOdds(options) {
       let markets = null;
       let rawMarkets = [];
       let sourceMode = 'official-page';
-      if (apiKey) {
+      // 2026-11-21：/odds 不帶金鑰也會回盤口（NBA 收集器一直如此），且 groups 在回應最外層、不在 fixture 裡
+      // → 一律先打 API；舊寫法只在有金鑰時打、又只讀 fixture.groups，GitHub 停權後冰球 Stake 盤全斷。
+      {
         try {
           const body = await request(`/odds/${encodeURIComponent(fixture.slug)}`, apiKey);
           detail = body && body.fixture ? body.fixture : body;
-          const groups = detail && detail.groups;
-          const normalized = orientMarkets(normalizeStakeMarkets(groups), detail.name || fixture.name);
+          // 無金鑰版 groups[].markets 是「陣列包陣列」（[[market],[market]]）→ 攤平成單層再交給既有解析
+          const groups = ((detail && detail.groups) || (body && body.groups) || [])
+            .map((group) => ({ ...group, markets: [].concat(...(Array.isArray(group && group.markets) ? group.markets : []).map((m) => (Array.isArray(m) ? m : [m]))) }));
+          const normalized = Object.keys(mainMarketsFromApi(groups, detail.name || fixture.name)).length
+            ? mainMarketsFromApi(groups, detail.name || fixture.name)
+            : orientMarkets(normalizeStakeMarkets(groups), detail.name || fixture.name);
           if (groups && Object.keys(normalized).length) {
             markets = normalized;
             rawMarkets = compactRawMarkets(groups);
@@ -507,6 +562,7 @@ async function main() {
 }
 
 module.exports = {
+  mainMarketsFromApi,
   flattenSchedule,
   selectFixtures,
   officialStartFor,

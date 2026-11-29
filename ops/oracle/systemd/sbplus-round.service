@@ -1,0 +1,11 @@
+[Unit]
+Description=Sportbetting-PLUS 每 5 分鐘：賽程比分、賠率、結算 → Firebase
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+Environment=HOME=__HOME__
+ExecStart=/opt/sbplus/ops/oracle/round.sh
+TimeoutStartSec=1500

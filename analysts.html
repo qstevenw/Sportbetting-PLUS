@@ -449,7 +449,12 @@
     const headers = { Accept: 'application/vnd.github+json' };
     if (pat) headers.Authorization = `Bearer ${pat}`;
     const r = await fetch(`${API}?ref=main&t=${Date.now()}`, { headers, cache: 'no-store' });
-    if (r.status === 404) return { sha: null, picks: [] };
+    // 404：GitHub 讀不到（2026-11 帳號停權、改由 Firebase 託管）→ 讀本站 state/ 備份當唯讀種子，避免歷史推薦變空白
+    if (r.status === 404) {
+      const raw = await fetchJson(PICKS_PATH);
+      if (raw && Array.isArray(raw.picks) && raw.picks.length) return { sha: null, picks: raw.picks, readOnly: true };
+      return { sha: null, picks: [] };
+    }
     if (!r.ok) {
       if (!pat) { const raw = await fetchJson(PICKS_PATH); return { sha: null, picks: (raw && raw.picks) || [], readOnly: true }; }
       throw new Error(`讀取失敗 HTTP ${r.status}`);

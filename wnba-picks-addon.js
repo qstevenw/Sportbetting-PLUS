@@ -13,7 +13,7 @@
   if (window.__expertPicksLoaded) return; window.__expertPicksLoaded = true;
 
   var REPO = 'youngjchen/Sportbetting-PLUS';
-  var LGS = ['wnba'];   // 籃球板：WNBA 單檔（2026-08-03 由棒球 expert-picks-addon.js 整份複製,只換聯盟與資料源）
+  var LGS = ['wnba', 'nba'];   // 2026-11-21：NBA 明牌加入（各自單檔；卡片依 leagueOf() 過濾）
   var FEED_URLS = LGS.map(function (lg) { return 'https://raw.githubusercontent.com/' + REPO + '/main/data/expert_picks_' + lg + '.json'; });
   var FEED_FALLBACKS = LGS.map(function (lg) { return './data/expert_picks_' + lg + '.json'; });
   var FEED_LEGACY = 'https://raw.githubusercontent.com/' + REPO + '/main/data/expert_picks.json';       // 舊單檔：逐聯盟後備＋新檔全缺時的零回歸路徑
@@ -190,7 +190,7 @@
   }
   // 逐聯盟時戳（2026-07-24 任務4）：data.perLg 存在＝四檔合併路徑 → 面板顯示各聯盟時:分緊湊列；
   // 缺 perLg＝全缺新檔走舊單檔零回歸路徑 → 維持原本單一時戳渲染，不動舊行為。
-  var LG_DISP = [['wnba', 'W']];
+  var LG_DISP = [['wnba', 'W'], ['nba', 'N']];
   function fmtHM(raw) {
     if (!raw) return null;
     var isOld = /\(舊\)$/.test(String(raw));
