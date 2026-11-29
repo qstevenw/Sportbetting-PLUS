@@ -21,6 +21,7 @@ run 300 node nba_scraper.js
 # 2026-11-22: bet365 官網對日本 IP 抓不到（官網0），改由使用者台灣電腦抓再傳上來
 # run 300 node nba_bet365_odds.js
 # run 240 node stake_api_odds.js
+run 60 node ops/oracle/pull_picks.js   # 2026-11-29 分析師頁的推薦存在新 GitHub（qstevenw）→ 先拉下來再結算
 run 300 node analyst_settle.js
 run 120 node nhl_close_archive.js
 bash "$APP/ops/oracle/fallback_dispatch.sh"   # 家用電腦離線 >10 分 → 請 GitHub 代抓 Stake／bet365 籃球

@@ -7,7 +7,7 @@
 <!-- 分析師推薦登錄頁（計畫：docs/plans/2026-10-14-analyst-picks-page.md）
      上方橫排分析師、左側豎排聯盟；每場兩顆隊伍鈕：
        左鍵＝表單層：ML → 讓分 → 取消；右鍵／長按＝LOTTO 層：同樣循環。
-     推薦只存 state/analyst_picks.json（本頁唯一寫手，沿用 github-sync 的權杖 gh_sync_pat）；
+     推薦只存 state/analyst_picks.json（本頁唯一寫手；2026-11-29 起寫新帳號 qstevenw 的倉庫，權杖 gh_picks_pat）；
      不讀寫盤面 doc（sportbetting_plus_doc_v2），異常統計／七類零接觸。 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -275,7 +275,7 @@
   <button class="hbtn" id="jumpBtn" title="跳到今天押什麼">🎯</button>
   <button class="hbtn" id="modeBtn" title="切換登錄／分析">📊 分析</button>
   <button class="hbtn" id="retroBtn" title="補登過去的推薦：不提示開賽，狀態標「回溯」">⏪<span class="t"> 回溯模式</span></button>
-  <button class="hbtn" id="patBtn" title="設定 GitHub 權杖（與盤面同步共用）">🔑</button>
+  <button class="hbtn" id="patBtn" title="設定 GitHub 權杖（qstevenw 新帳號，推薦專用）">🔑</button>
   <button class="hbtn" id="syncBtn" title="立即與 GitHub 同步">↻</button>
   <span id="sync" title="載入中"><i class="sdot wait"></i><span class="stxt">載入中…</span></span>
 </header>
@@ -304,14 +304,15 @@
   const mainOnly = (rows) => rows.filter((r) => !isWatch(r.analyst));
   const SHORT = { APE: 'APE', BOOKIE: 'BOO', BANKROLL: 'BAN', SNIPER: 'SNI', MONEY: 'MON', LEO: 'LEO' };
   const LEAGUES = ['NHL', 'MLB', 'NBA'];
-  const REPO = 'youngjchen/Sportbetting-PLUS';
-  const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
+  // 2026-11-29：舊帳號 youngjchen 停權 → 推薦改存新帳號 qstevenw 的倉庫；主機每輪從這裡拉推薦再結算、發布。
+  // 其他資料（賽程、賠率、結算）由主機發布到本站，一律讀本站 ./data/（新倉庫的 data/ 是 11/29 快照，不會更新）。
+  const REPO = 'qstevenw/Sportbetting-PLUS';
   const PICKS_PATH = 'state/analyst_picks.json';
   const API = `https://api.github.com/repos/${REPO}/contents/${PICKS_PATH}`;
   const BLOB_API = `https://api.github.com/repos/${REPO}/git/blobs/`;
   const LOCAL_KEY = 'analyst_picks_v1';
   const VIEW_KEY = 'analyst_picks_view_v1';
-  const PAT_KEY = 'gh_sync_pat';   // 與 github-sync.js 共用
+  const PAT_KEY = 'gh_picks_pat';   // 新帳號專用（只開這個倉庫的 Contents 讀寫）；不再與 github-sync.js 的 gh_sync_pat（舊帳號）共用
   const SRC = {
     NHL: { pregame: 'data/nhl_pregame.json', stake: 'data/stake_api_odds.json', b365: 'data/nhl_bet365_odds.json' },
     MLB: { pregame: 'data/pregame_data.json', stake: 'data/baseball_stake_odds.json' },
@@ -343,11 +344,9 @@
   function saveView() { try { localStorage.setItem(VIEW_KEY, JSON.stringify(view)); } catch (e) {} }
   function saveLocal() { try { localStorage.setItem(LOCAL_KEY, JSON.stringify({ version: 1, savedAt: nowIso(), picks })); } catch (e) { toast('本機儲存失敗：' + e.message); } }
 
-  /* ---------- 資料載入：raw GitHub（最新）→ 本站 data/ 後備 ---------- */
+  /* ---------- 資料載入：本站 data/（主機每 5 分鐘發布，2026-11-29 起不再讀 raw GitHub） ---------- */
   async function fetchJson(rel) {
-    // 本機預覽（localhost）先讀工作目錄的檔案，方便驗證還沒推送的資料；線上一律先讀 raw GitHub（最新）
-    const urls = [`${RAW}${rel}?t=${Date.now()}`, `./${rel}?t=${Date.now()}`];
-    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) urls.reverse();
+    const urls = [`./${rel}?t=${Date.now()}`];
     for (const url of urls) {
       try { const r = await fetch(url, { cache: 'no-store' }); if (r.ok) return await r.json(); } catch (e) {}
     }
@@ -449,7 +448,7 @@
     const headers = { Accept: 'application/vnd.github+json' };
     if (pat) headers.Authorization = `Bearer ${pat}`;
     const r = await fetch(`${API}?ref=main&t=${Date.now()}`, { headers, cache: 'no-store' });
-    // 404：GitHub 讀不到（2026-11 帳號停權、改由 Firebase 託管）→ 讀本站 state/ 備份當唯讀種子，避免歷史推薦變空白
+    // 404：GitHub 讀不到（倉庫或檔案不見）→ 讀本站 state/（主機發布的副本）當唯讀種子，避免歷史推薦變空白
     if (r.status === 404) {
       const raw = await fetchJson(PICKS_PATH);
       if (raw && Array.isArray(raw.picks) && raw.picks.length) return { sha: null, picks: raw.picks, readOnly: true };
@@ -1374,7 +1373,7 @@
     setTimeout(() => { if (Math.abs(box.scrollTop - start) < 2 && Math.abs(target - start) > 2) box.scrollTop = target; }, 700);   // 平滑捲動沒動（背景分頁等）就直接跳
   };
   $('patBtn').onclick = () => {
-    const t = window.prompt('貼上 GitHub 權杖（fine-grained PAT，只需本 repo 的 Contents 讀寫；與盤面同步共用，只存在這台裝置）。留空＝不變更：');
+    const t = window.prompt('貼上 GitHub 權杖（qstevenw 新帳號的 fine-grained PAT，只開 Sportbetting-PLUS 的 Contents 讀寫；只存在這台裝置）。留空＝不變更：');
     if (t && t.trim()) { try { localStorage.setItem(PAT_KEY, t.trim()); } catch (e) {} toast('權杖已更新'); syncNow(); }
   };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && timer) { clearTimeout(timer); syncNow(); } });
