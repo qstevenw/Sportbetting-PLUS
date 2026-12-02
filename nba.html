@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sports-market-monitor.css?v=20261015lm1">
+<link rel="stylesheet" href="sports-market-monitor.css?v=20261203tot2">
 <style>
   :root{
     /* 棒球板同款調色盤（bcard CSS 原樣移植的前提） */
@@ -1360,6 +1360,12 @@ function bbPlatformLine(rows){
 }
 // 大小分基準變動（2026-11-28 使用者要求）：收盤−開盤 ≥2 分＝上調、≤−2 分＝下調、其餘＝微調；沒有開盤大小分就不分組。
 const BB_TOT_GROUPS = [["up","上調 ≥2 分"],["flat","微調 ≤1.5 分"],["down","下調 ≥2 分"]];
+const BB_TOT_SHORT = { up:"上調", flat:"微調", down:"下調" };
+// 多平台組合（2026-12-03 使用者要求）：同一場有幾家加深／縮小／換邊（至少兩個平台有開收盤才算）。
+// 讓分過盤、開大用台彩收盤線（台彩沒有才用比賽紀錄）；熱門＝獨贏熱門。
+// 常態＝同樣台彩收盤讓分級距（≤2.5／3–5.5／6–9.5／≥10）的所有比賽熱門勝率，用來對照「讓分本來就深、熱門本來就常贏」。
+const BB_COMBO_GROUPS = ["deeper","shallower","swap"];
+function bbLineBucket(v){ if(v==null || !Number.isFinite(Number(v))) return null; v=Math.abs(Number(v)); return v<=2.5 ? 0 : v<=5.5 ? 1 : v<=9.5 ? 2 : 3; }
 function bbTotGroup(p){
   if(!p || !Number.isFinite(p.openTotal) || !Number.isFinite(p.closeTotal)) return null;
   const d = p.closeTotal - p.openTotal;
@@ -1437,7 +1443,7 @@ function bbCardLineInfo(model, it){
   const pct=(x,n)=> Math.round(100*x/n);
   const frac=(x,n)=> n ? `${x}/${n}（${pct(x,n)}%）` : "—";
   const out={};
-  for(const [p] of BB_PLATFORMS){
+  for(const [p,pl] of BB_PLATFORMS){
     const L=snap[p], g=bbMoveGroup(L); if(!g) continue;
     const c=hist.out[p][g], pills=[];
     // 每個市場只列歷史上佔優的那一邊：熱門／冷門、讓方／受讓、大／小
@@ -1451,6 +1457,34 @@ function bbCardLineInfo(model, it){
       details:[["級距", `${(BB_GROUPS.find(x=>x[0]===g)||[])[1]}：開 ${team(L.openFav)}讓${L.openLine} → 現 ${team(L.closeFav)}讓${L.closeLine}`],
                ["歷史", c.n ? `${c.n} 場｜熱門勝 ${frac(c.fw,c.fwN)}｜讓方過 ${frac(c.cov,c.covN)}｜開大 ${frac(c.ov,c.ovN)}` : "此級距尚無紀錄"]],
     };
+    // 大小分基準（2026-12-03 使用者要求，同上面讓分的樣子）：開盤→現在＋上調／微調／下調，與這組過去開大或開小（用該平台自己的收盤大小）
+    const tg=bbTotGroup(L);
+    if(tg){
+      const t=hist.tot[p][tg], r=t.ovN ? pct(t.ov,t.ovN) : null, v=r==null ? null : (r>=50 ? r : 100-r);
+      out[p].tot={
+        move:{ text: L.openTotal===L.closeTotal ? `${L.closeTotal} 沒變` : `${L.openTotal}→${L.closeTotal}`, group:BB_TOT_SHORT[tg], tone: tg==="flat" ? "" : "hot" },
+        stats:{ n:t.n, few:t.n>0 && t.n<10, emptyText:"此組尚無紀錄",
+                pills: v==null ? [] : [{ text:`${r>=50?"大":"小"} ${v}%`, hot:v>=60 && t.n>=10 }],
+                title:`${model.league}「${pl} 大小${BB_TOT_SHORT[tg]}」過去 ${t.n} 場：開大 ${frac(t.ov,t.ovN)}` },
+      };
+      out[p].details.push(["大小", `${(BB_TOT_GROUPS.find(x=>x[0]===tg)||[])[1]}：開 ${L.openTotal} → 現 ${L.closeTotal}｜過去 ${t.n} 場開大 ${frac(t.ov,t.ovN)}`]);
+    }
+  }
+  // 多平台組合結論（2026-12-03）：這場幾家加深／縮小／換邊，以及同樣組合過去的結果
+  const grps=BB_PLATFORMS.map(([p])=>bbMoveGroup(snap[p])).filter(Boolean);
+  if(grps.length>=2 && hist.combo){
+    const list=[];
+    for(const g of BB_COMBO_GROUPS){
+      const k=grps.filter(x=>x===g).length; if(!k) continue;
+      const c=hist.combo[`${g}:${k}`], pills=[];
+      const pill=(x,n,a,b)=>{ if(!n) return null; const r=pct(x,n), v=r>=50?r:100-r; pills.push({ text:`${r>=50?a:b} ${v}%`, hot:v>=60 && c.n>=10 }); return r>=50; };
+      const favSide=pill(c.fw,c.fwN,"熱門","冷門"); pill(c.cov,c.covN,"讓方","受讓"); pill(c.ov,c.ovN,"大","小");
+      const e=c.exp!=null ? Math.round(100*c.exp) : null;
+      list.push({ label:`${k}家${BB_GROUP_SHORT[g]}`, n:c.n, pills, few:c.n>0 && c.n<10,
+        base: (e!=null && favSide!=null) ? (favSide ? `熱門常態 ${e}%` : `冷門常態 ${100-e}%`) : "",
+        title:`${model.league}：${grps.length} 個平台有盤口、其中 ${k} 家${BB_GROUP_SHORT[g]}——過去 ${c.n} 場 熱門勝 ${frac(c.fw,c.fwN)}${e!=null?`（同讓分級距常態 ${e}%）`:""}・台彩讓方過盤 ${frac(c.cov,c.covN)}・開大 ${frac(c.ov,c.ovN)}` });
+    }
+    if(list.length) out.combo=list;
   }
   return out;
 }
@@ -1500,7 +1534,9 @@ function collectLineMoves(league){
   const cell=()=>({ n:0, fw:0, fwN:0, cov:0, covN:0, ov:0, ovN:0, games:[] });
   const out={}; for(const [p] of BB_PLATFORMS){ out[p]={}; for(const [g] of BB_GROUPS) out[p][g]=cell(); }
   const tot={}; for(const [p] of BB_PLATFORMS){ tot[p]={}; for(const [g] of BB_TOT_GROUPS) tot[p][g]=cell(); }   // 大小分基準變動
-  let total=0, totTotal=0;
+  const combo={}; for(const g of BB_COMBO_GROUPS) for(const k of [1,2,3]) combo[`${g}:${k}`]=cell();         // 多平台組合
+  const bucket=[0,1,2,3].map(()=>({ n:0, w:0 }));                                                           // 讓分級距常態（熱門勝）
+  let total=0, totTotal=0, comboTotal=0;
   for(const d of Object.keys(doc.boards||{})){
     for(const it of ((doc.boards[d]||{}).items||[])){
       if(!it.settled || it.settled.awayScore==null || !it.lineSnap) continue;
@@ -1529,9 +1565,37 @@ function collectLineMoves(league){
       }
       if(counted) total++;
       if(totCounted) totTotal++;
+      const grps=BB_PLATFORMS.map(([p])=>bbMoveGroup(it.lineSnap[p])).filter(Boolean);
+      if(grps.length>=2){
+        const tw=it.lineSnap.taiwan, fv=it.lineSnap.mlFav||null;
+        const hdFav=(tw && bbSide(tw.closeFav)) || bbSide(rec.hdFav);
+        const hdVal=(tw && Number.isFinite(tw.closeLine)) ? tw.closeLine : (Number.isFinite(bbNum(rec.hdVal)) ? Math.abs(bbNum(rec.hdVal)) : null);
+        const tl=(tw && Number.isFinite(tw.closeTotal)) ? tw.closeTotal : rec.totBasis;
+        const o={ date:d, away:rec.awayTeam, home:rec.homeTeam, aScore:rec.awayScore, hScore:rec.homeScore, fv,
+                  pat: BB_PLATFORMS.map(([p,pl])=>{ const g=bbMoveGroup(it.lineSnap[p]); return g ? pl+BB_GROUP_SHORT[g] : null; }).filter(Boolean).join("・"),
+                  hd: (hdFav && hdVal!=null) ? rvResultOf(hdFav==="home"?margin:-margin, hdVal) : null,
+                  tot: rvTotalOf(rec.awayScore+rec.homeScore, tl), bucket: bbLineBucket(hdVal) };
+        if(fv && winner && o.bucket!=null){ bucket[o.bucket].n++; if(winner===fv) bucket[o.bucket].w++; }
+        let any=false;
+        for(const g of BB_COMBO_GROUPS){
+          const k=grps.filter(x=>x===g).length; if(!k) continue;
+          const c=combo[`${g}:${k}`]; c.n++; c.games.push(o); any=true;
+          if(fv && winner){ c.fwN++; if(winner===fv) c.fw++; }
+          if(o.hd==="cover"||o.hd==="nocover"){ c.covN++; if(o.hd==="cover") c.cov++; }
+          if(o.tot==="over"||o.tot==="under"){ c.ovN++; if(o.tot==="over") c.ov++; }
+        }
+        if(any) comboTotal++;
+      }
     }
   }
-  return { total, out, tot, totTotal };
+  // 每個組合的常態：組合裡每場「同讓分級距的熱門勝率」平均（和局、沒熱門、沒讓分的場不算）
+  const rate=bucket.map(b=> b.n ? b.w/b.n : null);
+  for(const c of Object.values(combo)){
+    let s=0, m=0;
+    for(const o of c.games){ if(o.fv && o.aScore!==o.hScore && o.bucket!=null && rate[o.bucket]!=null){ s+=rate[o.bucket]; m++; } }
+    c.exp = m ? s/m : null;
+  }
+  return { total, out, tot, totTotal, combo, comboTotal, bucket };
 }
 function renderLineMoveSection(lgSel){
   const pc=(x,n)=> n? Math.round(100*x/n)+"%" : "—";
@@ -1549,6 +1613,18 @@ function renderLineMoveSection(lgSel){
         h+=rvDrillRow(gl, c, roleFn, [[c.fw,c.fwN],[c.cov,c.covN],[c.ov,c.ovN]]).replace('<tr class="rv-row', '<tr class="rv-row lm'); }
     }
     h+=`</table>`;
+    // 多平台組合（2026-12-03）：幾家加深／縮小／換邊；括號＝同讓分級距的熱門勝常態
+    if(r.comboTotal){
+      h+=`<div class="rv-head" style="font-size:13px;margin-top:12px">${lg} 多平台組合　<span class="rv-sub">${r.comboTotal} 場（至少兩平台有開收盤）・讓分、大小用台彩收盤線・灰字＝同讓分級距熱門勝常態</span></div>`;
+      const comboRole = g=>`${g.pat}・${rvWinText(g)}・讓分${rvHdText(g.hd)}・開${rvTotText(g.tot)}`;
+      h+=`<table class="rv-table"><tr><th class="lbl">組合</th><th>場數</th><th>熱門勝</th><th>讓分過盤</th><th>開大</th></tr>`;
+      for(const g of BB_COMBO_GROUPS){
+        h+=`<tr class="rv-row grp"><td class="lbl" colspan="5">${BB_GROUP_SHORT[g]}</td></tr>`;
+        for(const k of [1,2,3]){ const c=r.combo[`${g}:${k}`], e=c.exp!=null ? ` <span class="rv-samp">常態${Math.round(100*c.exp)}%</span>` : "";
+          h+=rvDrillRow(`${k} 家${e}`, c, comboRole, [[c.fw,c.fwN],[c.cov,c.covN],[c.ov,c.ovN]]).replace('<tr class="rv-row', '<tr class="rv-row lm'); }
+      }
+      h+=`</table>`;
+    }
     // 大小分基準變動（2026-11-28 起記開盤大小分；沒有任何紀錄的平台不列）
     h+=`<div class="rv-head" style="font-size:13px;margin-top:12px">${lg} 大小分基準　<span class="rv-sub">${r.totTotal} 場・開盤 → 收盤・開大用各平台自己的收盤大小</span></div>`;
     const totPlats = BB_PLATFORMS.filter(([p])=>BB_TOT_GROUPS.some(([g])=>r.tot[p][g].n));
@@ -2699,7 +2775,7 @@ loadPregame();
 <script src="wnba-picks-addon.js?v=20261121nba1"></script>
 <script src="wnba-divination-addon.js?v=20260924idb1"></script>
 <script src="oddsportal-integration.js?v=20260902dedupe2"></script>
-<script src="sports-market-monitor.js?v=20261015lm1"></script>
-<script src="nba-odds-integration.js?v=20261015lm1"></script>
+<script src="sports-market-monitor.js?v=20261203tot1"></script>
+<script src="nba-odds-integration.js?v=20261203tot1"></script>
 </body>
 </html>

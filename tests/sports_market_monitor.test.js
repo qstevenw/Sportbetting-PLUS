@@ -74,3 +74,39 @@ test('籃球讓分級距：格子顯示開盤→現在＋級距與該級距歷�
 test('顯示時間固定轉成台灣時間', () => {
   assert.equal(timeText('2026-10-03T15:57:05.999Z'), '23:57');
 });
+
+test('籃球大小分基準一行＋三平台下方多平台組合（2026-12-03）', () => {
+  const dom = new JSDOM('<!doctype html><body></body>');
+  const monitor = renderPlatformMonitor({
+    documentRef: dom.window.document,
+    combo: [
+      { label: '3家加深', n: 15, pills: [{ text: '熱門 93%', hot: true }, { text: '受讓 60%', hot: true }], base: '熱門常態 80%', title: 't' },
+      { label: '1家縮小', n: 3, few: true, pills: [{ text: '熱門 67%' }] },
+    ],
+    sources: [
+      { key: 'stake', label: 'STAKE', current: '灰狼讓5.5', move: { text: '沒變', group: '微調' }, stats: { n: 182, pills: [{ text: '熱門 66%' }] },
+        tot: { move: { text: '228.5→230.5', group: '上調', tone: 'hot' }, stats: { n: 40, pills: [{ text: '大 55%' }], title: 'NBA「Stake 大小上調」' } } },
+      { key: 'bet365', label: 'BET365', current: '灰狼讓5.5', move: { text: '4.5→5.5', group: '微調' }, stats: { n: 205, pills: [] } },
+      { key: 'taiwan', label: '台彩', current: '灰狼讓5.5', move: { text: '4.5→5.5', group: '微調' }, stats: { n: 207, pills: [] },
+        tot: { move: { text: '229.5 沒變', group: '微調', tone: '' }, stats: { n: 0, emptyText: '此組尚無紀錄' } } },
+    ],
+  });
+  const cells = monitor.querySelectorAll('.market-platform');
+  assert.match(cells[0].querySelector('.market-tot').textContent, /大小228\.5→230\.5上調大 55%40場/);
+  assert.ok(cells[0].querySelector('.market-tot-grp.hot'));
+  assert.equal(cells[1].querySelector('.market-tot'), null);
+  assert.match(cells[2].querySelector('.market-tot').textContent, /229\.5 沒變微調此組尚無紀錄/);
+  const combo = monitor.querySelector('.market-combo');
+  assert.ok(combo && combo.parentNode === monitor);                       // 在三平台列下面、不在可點的標頭裡
+  assert.match(combo.textContent, /3家加深熱門 93%受讓 60%熱門常態 80%15場/);
+  assert.ok(combo.querySelectorAll('.market-combo-item')[1].classList.contains('few'));
+  assert.equal(monitor.querySelector('.market-platform:last-child'), cells[2]);  // 最後一欄的右框線規則不受影響
+});
+
+test('沒有組合與大小資料時，版面和以前一樣', () => {
+  const dom = new JSDOM('<!doctype html><body></body>');
+  const monitor = renderPlatformMonitor({ documentRef: dom.window.document,
+    sources: [{ key: 'stake', label: 'STAKE', current: '企鵝讓1.5', details: [], events: [] }] });
+  assert.equal(monitor.querySelector('.market-combo'), null);
+  assert.equal(monitor.querySelector('.market-tot'), null);
+});

@@ -23,6 +23,18 @@
 .market-stat.hot{background:#d6a828;color:#151006}
 .market-stat-n,.market-stat-none{color:#6f8293;white-space:nowrap}
 .market-stats.few{opacity:.55}
+.market-stat-base{color:#6f8293;white-space:nowrap}
+/* 2026-12-03 籃球：每個平台的大小分基準一行＋三平台下方的多平台組合結論 */
+.market-platform{align-content:start}   /* 欄高不一（有的平台多一行大小）時內容靠上，不要被撐開 */
+.market-tot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding-left:13px;margin-top:3px;font-size:11px}
+.market-tot.few{opacity:.55}
+.market-tot-lbl{color:#6f8293;font-weight:700}
+.market-tot-move{color:#8696a5;font-weight:700;white-space:nowrap}.market-tot-move.hot{color:#ffd27f}
+.market-tot-grp{padding:0 5px;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#8696a5;font-size:10.5px;font-weight:700}
+.market-tot-grp.hot{border-color:#e8a84f;background:#e8a84f;color:#151006}
+.market-combo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:7px 14px 9px 27px;border-top:1px solid rgba(255,255,255,.06);font-size:11px}
+.market-combo-item{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}.market-combo-item.few{opacity:.55}
+.market-combo-lbl{padding:0 6px;border-radius:4px;background:#e8a84f;color:#151006;font-size:10.5px;font-weight:800;white-space:nowrap}
 .market-monitor.diverged{border-bottom-color:rgba(224,128,32,.25)}
 .market-monitor-details{display:grid;grid-template-columns:repeat(var(--market-source-count,3),minmax(0,1fr));gap:0;padding:0 0 10px;border-top:1px solid rgba(255,255,255,.05);background:#0d151c}
 .market-monitor.source-count-2 .market-monitor-details{--market-source-count:2}.market-monitor.source-count-3 .market-monitor-details{--market-source-count:3}

@@ -48,6 +48,45 @@
     cell.appendChild(row);
   }
 
+  function addPills(row, stats) {
+    if (!stats || !stats.n) { addText(row, 'market-stat-none', (stats && stats.emptyText) || '尚無紀錄'); return; }
+    for (const pill of Array.isArray(stats.pills) ? stats.pills : []) {
+      if (pill && pill.text) addText(row, `market-stat${pill.hot ? ' hot' : ''}`, pill.text);
+    }
+    if (stats.base) addText(row, 'market-stat-base', stats.base);
+    addText(row, 'market-stat-n', `${stats.n}場`);
+  }
+
+  // 籃球大小分基準（2026-12-03）：tot＝{ move:{ text, group, tone }, stats }，一行：大小 開→現 [上調] 大 55% 40場
+  function addTot(cell, tot) {
+    if (!tot || !tot.move || !tot.move.text) return;
+    const row = cell.ownerDocument.createElement('span');
+    row.className = `market-tot${tot.stats && tot.stats.few ? ' few' : ''}`;
+    if (tot.stats && tot.stats.title) row.title = tot.stats.title;
+    addText(row, 'market-tot-lbl', '大小');
+    addText(row, `market-tot-move${tot.move.tone ? ` ${tot.move.tone}` : ''}`, tot.move.text);
+    if (tot.move.group) addText(row, `market-tot-grp${tot.move.tone ? ` ${tot.move.tone}` : ''}`, tot.move.group);
+    addPills(row, tot.stats);
+    cell.appendChild(row);
+  }
+
+  // 多平台組合結論（2026-12-03）：combo＝[{ label:'3家加深', n, pills, base, few, title }]，排在三個平台下面整列
+  function addCombo(parent, combo) {
+    const list = Array.isArray(combo) ? combo.filter((entry) => entry && entry.label) : [];
+    if (!list.length) return;
+    const row = parent.ownerDocument.createElement('div');
+    row.className = 'market-combo';
+    for (const entry of list) {
+      const item = parent.ownerDocument.createElement('span');
+      item.className = `market-combo-item${entry.few ? ' few' : ''}`;
+      if (entry.title) item.title = entry.title;
+      addText(item, 'market-combo-lbl', entry.label);
+      addPills(item, entry);
+      row.appendChild(item);
+    }
+    parent.appendChild(row);
+  }
+
   function addSummary(head, source) {
     const cell = head.ownerDocument.createElement('span');
     cell.className = `market-platform ${source.key || ''}${source.changed ? ' changed' : ''}${source.move ? ' has-move' : ''}`.trim();
@@ -56,6 +95,7 @@
     addText(cell, 'market-state', stateText(source));
     addMove(cell, source.move);
     addStats(cell, source.stats);
+    addTot(cell, source.tot);
     head.appendChild(cell);
   }
 
@@ -129,6 +169,7 @@
     head.title = '展開盤口變動明細';
     for (const source of sources) addSummary(head, source);
     root.appendChild(head);
+    addCombo(root, options.combo);
 
     const details = documentRef.createElement('div');
     details.className = 'market-monitor-details';

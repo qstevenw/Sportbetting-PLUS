@@ -270,12 +270,13 @@
     const withLine = (key, details) => details.concat((lineInfo[key] && lineInfo[key].details) || []);
     return api.renderPlatformMonitor({
       documentRef,
+      combo: lineInfo.combo,   // 2026-12-03 多平台組合結論（幾家加深／縮小／換邊）
       sources: [
         {
           key: 'stake', label: 'STAKE', side: stakeMarket && stakeMarket.favorite,
           current: currentLabel(model, stake), available: !!stake,
           changed: stakeEvents.some((event) => event.kind === 'favorite'),
-          move: lineInfo.stake && lineInfo.stake.move, stats: lineInfo.stake && lineInfo.stake.stats,
+          move: lineInfo.stake && lineInfo.stake.move, stats: lineInfo.stake && lineInfo.stake.stats, tot: lineInfo.stake && lineInfo.stake.tot,
           details: withLine('stake', marketDetails(stake, model)), events: stakeEvents,
           sourceLabel: stake ? 'Stake 官網' : null, controls,
         },
@@ -283,14 +284,14 @@
           key: 'bet365', label: 'BET365', side: bet365Market && bet365Market.favorite,
           current: currentLabel(model, bet365), available: !!bet365,
           changed: bet365Events.some((event) => event.kind === 'favorite') || !!(evidence && Number(evidence.bet365FlipCount)),
-          move: lineInfo.bet365 && lineInfo.bet365.move, stats: lineInfo.bet365 && lineInfo.bet365.stats,
+          move: lineInfo.bet365 && lineInfo.bet365.move, stats: lineInfo.bet365 && lineInfo.bet365.stats, tot: lineInfo.bet365 && lineInfo.bet365.tot,
           details: withLine('bet365', marketDetails(bet365, model)), events: bet365Events,
           sourceLabel: bet365 ? sourceLabel('BET365', bet365) : null,
         },
         {
           key: 'taiwan', label: '台彩', side: taiwanMarket && taiwanMarket.favorite,
           current: currentLabel(model, taiwan), available: !!taiwan,
-          changed: taiwanChanged, move: lineInfo.taiwan && lineInfo.taiwan.move, stats: lineInfo.taiwan && lineInfo.taiwan.stats,
+          changed: taiwanChanged, move: lineInfo.taiwan && lineInfo.taiwan.move, stats: lineInfo.taiwan && lineInfo.taiwan.stats, tot: lineInfo.taiwan && lineInfo.taiwan.tot,
           details: withLine('taiwan', marketDetails(taiwan, model)), events: taiwanEvents,
           sourceLabel: taiwan ? '玩運彩開盤' : null,
         },
