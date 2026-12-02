@@ -4,7 +4,7 @@
    熱門讓分價、市場移動，算出押哪隊、什麼盤口、什麼價，以及存檔用的精簡結果與戰績。
    瀏覽器：window.AnalystAdvice；node：require('./analyst-advice.js')
    deps＝{ Core, NhlStake, NhlBet365 }
-   feeds＝{ NHL:{ stake, b365 }, MLB:{ stake }, NBA:{ stake } }（各資料檔原樣）
+   feeds＝{ NHL:{ stake, b365 }, MLB:{ stake }, NBA:{ stake, b365?, taiwan? } }（各資料檔原樣；NBA b365／taiwan 只有主機載，頁面用結算檔的 g.lineMoves）
    docs＝{ nhl:{ items:Map, games:Map }, nba:{ items:Map } }（這台裝置的冰球／籃球頁紀錄；伺服器沒有＝null）
    ============================================================ */
 (function initAnalystAdvice(root, factory) {
@@ -99,6 +99,39 @@
     return snap && deps.Core.lineMoveGroup(snap) ? snap : null;
   }
 
+  // NBA 三平台讓分開盤→現在（2026-12-03，規則 5b「至少兩家縮小」）：{ stake, bet365, taiwan }，每家各自 lineMoveOf 或 null
+  // 來源順序：資料檔（Stake nba_stake_odds、BET365 nba_bet365_odds、台彩 nba_lottery_series；只取開賽前）
+  //   → 結算檔存的 g.lineMoves（主機每輪開賽前存；頁面不載 14 MB 的 BET365 檔就靠這個）→ 這台裝置籃球頁的 lineLive／lineSnap
+  function nbaLineMoves(g, feeds, docs, deps) {
+    if (g.league !== 'NBA') return null;
+    const { Core } = deps; const F = (feeds && feeds.NBA) || {};
+    const start = startMsOf(g);
+    const pre = (at) => { const ms = Date.parse(at || ''); return !Number.isFinite(ms) || ms <= start; };
+    const fromMatch = (m) => {
+      if (!m) return null;
+      const hd = (h) => (h && h.markets && h.markets.hd) || {};
+      const rows = (m.history || []).concat([{ observedAt: m.observedAt, favorite: m.favorite, line: m.line, markets: m.markets }])
+        .filter((h) => h && pre(h.observedAt))
+        .map((h) => ({ at: h.observedAt, fav: side2(h.favorite) || side2(hd(h).favorite), line: h.line != null ? h.line : hd(h).line }));
+      return Core.lineMoveOf(rows);
+    };
+    const tw = F.taiwan && F.taiwan[g.officialId];
+    const live = {
+      stake: fromMatch(nbaMatch(F.stake, g)),
+      bet365: fromMatch(nbaMatch(F.b365, g)),
+      taiwan: Array.isArray(tw) ? Core.lineMoveOf(tw.filter((r) => r && pre(r.t)).map((r) => ({ at: r.t, fav: side2(r.hdFav), line: r.hdVal }))) : null,
+    };
+    const it = docs && docs.nba && docs.nba.items ? docs.nba.items.get(g.officialId) : null;
+    const out = {};
+    for (const p of ['stake', 'bet365', 'taiwan']) {
+      const stored = g.lineMoves && g.lineMoves[p];
+      const dev = it && ((it.lineSnap && it.lineSnap[p]) || (it.lineLive && it.lineLive[p]));
+      const pick = [live[p], stored, dev].find((x) => Core.lineMoveGroup(x));
+      out[p] = pick ? { openFav: pick.openFav, openLine: pick.openLine, closeFav: pick.closeFav, closeLine: pick.closeLine } : null;
+    }
+    return out.stake || out.bet365 || out.taiwan ? out : null;
+  }
+
   // 獨贏市場移動（只顯示、不進規則）：Stake 開盤→現在；冰球另看 BET365。pp＝換算勝率變化（1／賠率）
   function marketMove(g, feeds, deps) {
     const pair = (a, h) => (Number(a) > 1 && Number(h) > 1 ? { away: Number(a), home: Number(h) } : null);
@@ -145,9 +178,11 @@
     const live = all.filter((p) => !ignored(p.analyst));
     const anomaly = liveAnomaly(g, feeds, docs, deps);
     const lineMove = liveLineMove(g, feeds, docs, deps);
+    const lineMoves = nbaLineMoves(g, feeds, docs, deps);
     const snap = stakeSnapshot(g.league, g, feeds, deps) || g.closing || null;
     const spot = g.league === 'NHL' ? Core.priceSpot(snap) : null;
-    let a = Core.adviseGame({ picks: live, core, ann: L.ann, anomaly, anomRecs: L.anomRecs || {}, lineMove, lineRec: L.lineRec || null, spot, spotRec: L.spotRec || null });
+    let a = Core.adviseGame({ picks: live, core, ann: L.ann, anomaly, anomRecs: L.anomRecs || {}, lineMove, lineRec: L.lineRec || null,
+      lineMoves, shrinkRec: L.shrinkRec || null, spot, spotRec: L.spotRec || null });
     let q = null; let alt = null; let note = '';
     if (a.side) {
       const fallback = { market: 'SPREAD', line: defaultSpreadLine(g.league, snap, a.side) || 1.5 };
@@ -160,7 +195,7 @@
       }
       if (!a.side) q = null;
     }
-    return { a, live, q, alt, note, snap, spot, lineMove, anomaly, move: marketMove(g, feeds, deps) };
+    return { a, live, q, alt, note, snap, spot, lineMove, lineMoves, anomaly, move: marketMove(g, feeds, deps) };
   }
 
   // 存檔用（結算檔每場的 advice）：開賽前每輪覆蓋、開賽後不再改
@@ -202,5 +237,5 @@
     return { since, until, all, byLeague, byRule, alt };
   }
 
-  return { stakeSnapshot, defaultSpreadLine, liveAnomaly, liveLineMove, marketMove, quote, decide, freeze, sameAdvice, adviceRecord };
+  return { stakeSnapshot, defaultSpreadLine, liveAnomaly, liveLineMove, nbaLineMoves, marketMove, quote, decide, freeze, sameAdvice, adviceRecord };
 });

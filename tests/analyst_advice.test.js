@@ -7,7 +7,7 @@ const Core = require('../analyst-core.js');
 const NhlStake = require('../nhl_stake_core.js');
 const NhlBet365 = require('../nhl_bet365_core.js');
 const Advice = require('../analyst-advice.js');
-const { adviceSnapshots } = require('../analyst_settle.js');
+const { adviceSnapshots, lineMovesSnapshots } = require('../analyst_settle.js');
 
 const deps = { Core, NhlStake, NhlBet365 };
 const START = Date.parse('2026-11-16T00:00:00Z');   // 台灣 11/16 08:00
@@ -48,6 +48,51 @@ test('adviceSnapshots：只替還沒開賽的場存檔；用預設設定（忽�
   assert.deepEqual([out[nbaGame.officialId].tier, out[nbaGame.officialId].side], ['bet', 'home']);
   const after = adviceSnapshots({ picks, results: { games: {} }, schedule, feeds, history: { games: {}, picks: [] }, now: START + 60e3 });
   assert.deepEqual(after, {});
+});
+
+/* ---------- NBA 規則 5b：至少兩家縮小（2026-12-03） ---------- */
+const iso = (ms) => new Date(ms).toISOString();
+const shrinkFeeds = () => ({
+  stake: { matches: [Object.assign({}, nbaFeed.matches[0], { line: 5.5,
+    history: [{ observedAt: iso(NOW - 86400e3), favorite: 'home', line: 9.5, moneyline: { away: 3.2, home: 1.35 } }] })] },
+  b365: { matches: [{ officialId: nbaGame.officialId, away: nbaGame.away, home: nbaGame.home, scheduledStart: iso(START),
+    observedAt: iso(NOW), favorite: 'home', markets: { hd: { favorite: 'home', line: 5.5 } },
+    history: [{ observedAt: iso(NOW - 86400e3), favorite: 'home', markets: { hd: { favorite: 'home', line: 9 } } },
+      { observedAt: iso(START + 600e3), favorite: 'away', markets: { hd: { favorite: 'away', line: 1 } } }] }] },   // 開賽後那筆不算
+  taiwan: { [nbaGame.officialId]: [{ t: iso(NOW - 86400e3), hdFav: null, hdVal: null }, { t: iso(NOW - 72000e3), hdFav: 'home', hdVal: 8.5 },
+    { t: iso(NOW), hdFav: 'home', hdVal: 6.5 }] },
+});
+
+test('nbaLineMoves：三平台各自開盤→現在（只取開賽前）；資料檔沒有就用結算檔存的', () => {
+  const lm = Advice.nbaLineMoves(nbaGame, { NBA: shrinkFeeds() }, null, deps);
+  assert.deepEqual(lm, {
+    stake: { openFav: 'home', openLine: 9.5, closeFav: 'home', closeLine: 5.5 },
+    bet365: { openFav: 'home', openLine: 9, closeFav: 'home', closeLine: 5.5 },
+    taiwan: { openFav: 'home', openLine: 8.5, closeFav: 'home', closeLine: 6.5 },
+  });
+  const stored = Advice.nbaLineMoves(Object.assign({}, nbaGame, { lineMoves: { stake: null, bet365: lm.bet365, taiwan: lm.taiwan } }), { NBA: {} }, null, deps);
+  assert.deepEqual(stored, { stake: null, bet365: lm.bet365, taiwan: lm.taiwan });
+  assert.equal(Advice.nbaLineMoves(nbaGame, { NBA: {} }, null, deps), null);
+  assert.equal(Advice.nbaLineMoves(Object.assign({}, nbaGame, { league: 'NHL' }), { NBA: shrinkFeeds() }, null, deps), null);
+});
+
+test('decide：NBA 三家縮小、熱門有人推 → 押熱門獨贏（Stake 現價）', () => {
+  const dec = Advice.decide({ g: nbaGame, all: [pick('APE', 'home', { market: 'SPREAD', line: -5.5 }), pick('MONEY', 'away')], core: null, L: { ann: [] },
+    feeds: { NBA: shrinkFeeds() }, deps });
+  assert.deepEqual([dec.a.tier, dec.a.side, dec.a.by, dec.q.pick.market, dec.q.odds], ['bet', 'home', 'lineShrink', 'ML', 1.52]);
+  assert.equal(Advice.freeze(dec, 'T').by, 'lineShrink');
+});
+
+test('lineMovesSnapshots：只存還沒開賽的 NBA 場、沒變不重寫', () => {
+  const schedule = { NHL: new Map(), MLB: new Map(), NBA: new Map([[nbaGame.officialId, nbaGame]]) };
+  const feeds = { NHL: {}, MLB: {}, NBA: shrinkFeeds() };
+  const results = { games: { [nbaGame.officialId]: { league: 'NBA', officialId: nbaGame.officialId } } };
+  const out = lineMovesSnapshots({ results, schedule, feeds, now: NOW });
+  assert.deepEqual(Object.keys(out), [nbaGame.officialId]);
+  assert.equal(out[nbaGame.officialId].taiwan.closeLine, 6.5);
+  const same = { games: { [nbaGame.officialId]: Object.assign({}, results.games[nbaGame.officialId], { lineMoves: out[nbaGame.officialId] }) } };
+  assert.deepEqual(lineMovesSnapshots({ results: same, schedule, feeds, now: NOW }), {});
+  assert.deepEqual(lineMovesSnapshots({ results, schedule, feeds, now: START + 60e3 }), {});
 });
 
 test('adviceRecord：用存檔判斷結算（存檔時的價）、跳過另計、−1.5 可加與否分開', () => {

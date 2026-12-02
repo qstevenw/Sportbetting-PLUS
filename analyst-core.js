@@ -366,6 +366,9 @@
      NBA（2026-11-13 使用者：「NBA 不用主跟分析師，因為幾乎所有人都是賠錢的」）：core＝null，衝突只看兩組對上。
        5. Stake 讓分加深（開盤→現在，同一讓分方、多 ≥2 分）→ 熱門至少一人推＝押熱門獨贏，推薦；沒人推＝跳過。
           （11/12 前例行賽 26 場：熱門直勝 23、讓方過盤只有 12；押熱門獨贏的票 90%、報酬 +18%，NBA 全體押熱門獨贏 +1%）
+       5b. 至少兩家讓分縮小（Stake／BET365／台彩，各自開盤→現在，同一讓分方、少 ≥2 分）→ 熱門至少一人推＝押熱門獨贏。
+          （2026-12-03 使用者：「好，加進去」。11/28 對照：至少兩家縮小 熱門直勝 14/17、同讓分深度常態 63%；
+            12/03 籃球頁：3 家縮小 7/9（常態 63%）、2 家縮小 10/14（常態 60%）。沒人推熱門＝不套這條，照分析師規則。）
        6. 建議押的是冷門獨贏 → 降一級（NBA 全體押冷門獨贏 32%、報酬 −30%；冷門讓分各人差很多，不降）。
      冰球（2026-11-14 使用者：遊騎兵 −1.5 過了，「把這個納入系統」）：
        7. 熱門讓分（−1.5）賠率 < 冷門獨贏賠率，且熱門那邊人數 ≥ 冷門那邊 → 押熱門，推薦；主推獨贏，附 −1.5 的價。
@@ -550,14 +553,26 @@
     return d >= 2 ? 'deeper' : d <= -2 ? 'shallower' : 'small';
   }
   const LINE_GROUP_TXT = { deeper: '加深', small: '微調', shallower: '縮小', swap: '換邊' };
-  // 歷史：labels＝Map(officialId → { group, fav })（fav＝Stake 收盤讓分方）
-  function lineMoveRecord(annotated, labels) {
+  // 多平台讓分縮小（2026-12-03）：moves＝{ stake, bet365, taiwan }（各為 lineMoveOf 的結果或 null）
+  // → { n＝有開盤與現在的平台數, k＝縮小的平台數, plats＝縮小的平台名, fav＝縮小的平台一致的讓分方（不一致＝null）}
+  const LINE_PLATFORMS = [['stake', 'Stake'], ['bet365', 'BET365'], ['taiwan', '台彩']];
+  function lineShrinkOf(moves) {
+    if (!moves) return null;
+    const have = LINE_PLATFORMS.map(([p, name]) => ({ p, name, L: moves[p], g: lineMoveGroup(moves[p]) })).filter((x) => x.g);
+    if (!have.length) return null;
+    const sh = have.filter((x) => x.g === 'shallower');
+    const favs = [...new Set(sh.map((x) => x.L.closeFav))];
+    return { n: have.length, k: sh.length, plats: sh.map((x) => x.name), fav: favs.length === 1 ? favs[0] : null,
+      lines: sh.map((x) => ({ name: x.name, openLine: x.L.openLine, closeLine: x.L.closeLine })) };
+  }
+  // 歷史：labels＝Map(officialId → { group, fav })（fav＝Stake 收盤讓分方）；group＝要統計的那一組（預設加深；'shrink2'＝至少兩家縮小）
+  function lineMoveRecord(annotated, labels, group = 'deeper') {
     const backed = { n: 0, win: 0 }; const unbacked = { n: 0, win: 0 }; const favML = []; const dogML = []; let games = 0;
     for (const [id, list] of groupByGame(annotated)) {
       const lab = labels && labels.get(id);
       if (!lab || !lab.fav) continue;
-      for (const r of list) if (r.market === 'ML') (r.side === lab.fav ? (lab.group === 'deeper' ? favML : null) : dogML)?.push(r);
-      if (lab.group !== 'deeper') continue;
+      for (const r of list) if (r.market === 'ML') (r.side === lab.fav ? (lab.group === group ? favML : null) : dogML)?.push(r);
+      if (lab.group !== group) continue;
       games++;
       const ref = list[0];
       const favWon = ref.side === lab.fav ? ref.direction : ({ win: 'loss', loss: 'win' }[ref.direction] || ref.direction);
@@ -633,7 +648,8 @@
   // picks＝今天這場每人一張主帳票（已排除忽略名單）；ann＝同聯盟、到前一天為止的歷史（已排除忽略名單）
   // anomaly＝{ cls, hdFav } 或 null；anomRecs＝{ convBoth, convOne }（anomalyRecord 結果，可缺）
   // lineMove＝NBA 今天 Stake 開盤→現在 { openFav, openLine, closeFav, closeLine }（fav 為 'away'|'home'）；core＝null＝不設主跟（NBA）
-  function adviseGame({ picks = [], core = 'BOOKIE', ann = [], anomaly = null, anomRecs = {}, lineMove = null, lineRec = null, spot = null, spotRec = null } = {}) {
+  // lineMoves＝NBA 三平台 { stake, bet365, taiwan }（規則 5b）；shrinkRec＝lineMoveRecord(…, 'shrink2')（可缺）
+  function adviseGame({ picks = [], core = 'BOOKIE', ann = [], anomaly = null, anomRecs = {}, lineMove = null, lineRec = null, lineMoves = null, shrinkRec = null, spot = null, spotRec = null } = {}) {
     const sideOf = (s) => picks.filter((p) => p.side === s);
     const away = sideOf('away'); const home = sideOf('home');
     const corePick = picks.find((p) => p.analyst === core) || null;
@@ -651,6 +667,11 @@
       const fav = lineMove.closeFav;
       if (picks.some((p) => p.side === fav)) return out('bet', fav, `Stake 讓分加深 ${lineMove.openLine}→${lineMove.closeLine}、熱門有人推 → 押熱門獨贏`, { by: 'lineMove' });
       if (picks.length) return out('skip', null, '讓分加深指向熱門，但沒人推那邊 → 訊號相反', { by: 'lineMove' });
+    }
+    const shrink = lineShrinkOf(lineMoves);
+    if (shrink && shrink.k) ev.lineShrink = Object.assign({ record: shrinkRec || null }, shrink);
+    if (shrink && shrink.k >= 2 && shrink.fav && picks.some((p) => p.side === shrink.fav)) {
+      return out('bet', shrink.fav, `${shrink.k} 家讓分縮小（${shrink.plats.join('・')}）、熱門有人推 → 押熱門獨贏`, { by: 'lineShrink' });
     }
     if (spot) ev.spot = Object.assign({ record: spotRec || null, backed: spotBacked(spot, picks), verdict: spotHdVerdict(spot, spotRec) }, spot);
     if (rule === 'convBoth' && anomaly.hdFav) {
@@ -732,7 +753,7 @@
     // 冰球價差：主推獨贏、附熱門 −1.5（兩種整季報酬差不多，獨贏起伏較小）
     if (advice.by === 'spot' && advice.ev && advice.ev.spot) return { market: 'ML', line: 0, alt: { market: 'SPREAD', line: advice.ev.spot.favLine, ok: !!(advice.ev.spot.verdict && advice.ev.spot.verdict.ok) } };
     // NBA 讓分加深：熱門會贏但常贏不夠讓分（讓方過盤 12/26）→ 一律獨贏
-    if (advice.by === 'lineMove') return { market: 'ML', line: 0 };
+    if (advice.by === 'lineMove' || advice.by === 'lineShrink') return { market: 'ML', line: 0 };   // 至少兩家縮小（2026-12-03）同樣押熱門獨贏
     if (advice.corePick && advice.corePick.side === advice.side) return { market: advice.corePick.market, line: pickLine(advice.corePick) };
     const same = picks.filter((p) => p.side === advice.side);
     if (same.length) {
@@ -753,7 +774,7 @@
   }
 
   return {
-    lineMoveOf, lineMoveGroup, lineMoveRecord, dogMlAdjust, LINE_GROUP_TXT, priceSpot, spotBacked, spotRecord, SPOT_HD_GAP,
+    lineMoveOf, lineMoveGroup, lineMoveRecord, lineShrinkOf, LINE_PLATFORMS, dogMlAdjust, LINE_GROUP_TXT, priceSpot, spotBacked, spotRecord, SPOT_HD_GAP,
     groupClash, headToHead, edgeSign, adviseGame, advicePick, anomClassify, anomEvidenceFromSnap, anomBestSnap, anomSnapScore,
     anomLabel, anomRule, anomalyRecord, anomTarget, anomBacked, loneRecord, spotHdVerdict, ADVICE_MIN_N, ADVICE_LONE_MIN,
     ANALYSTS, WATCH, REVISERS, LAYERS, SCENARIOS: Object.keys(SCENARIOS), sideIndex, duel, marketKind,

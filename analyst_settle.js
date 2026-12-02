@@ -24,7 +24,8 @@ const RESULTS = 'data/analyst_results.json';
 const SRC = {
   NHL: { pregame: 'data/nhl_pregame.json', stake: 'data/stake_api_odds.json', b365: 'data/nhl_bet365_odds.json' },
   MLB: { pregame: 'data/pregame_data.json', stake: 'data/baseball_stake_odds.json' },
-  NBA: { pregame: 'data/nba_pregame.json', stake: 'data/nba_stake_odds.json' },
+  // b365／taiwan：2026-12-03 規則 5b「至少兩家縮小」用（BET365 籃球 14 MB，只有主機載；頁面讀結算檔存的 lineMoves）
+  NBA: { pregame: 'data/nba_pregame.json', stake: 'data/nba_stake_odds.json', b365: 'data/nba_bet365_odds.json', taiwan: 'data/nba_lottery_series.json' },
 };
 // NBA 2026-27 例行賽：美東 2026-10-20 15:00（BOS@DET）開幕；之前一律季前賽。
 const NBA_REGULAR_START_MS = Date.parse('2026-10-20T04:00:00Z');
@@ -218,6 +219,20 @@ function adviceSnapshots({ picks, results, schedule, feeds, history, now = Date.
   return out;
 }
 
+// NBA 三平台讓分開盤→現在（2026-12-03）：結算檔裡還沒開賽的 NBA 場每輪更新 lineMoves，開賽後不再動（＝收盤）。
+// 頁面不載 BET365 籃球檔，「至少兩家縮小」靠這份；回傳 { officialId: lineMoves }（只列有變的）
+function lineMovesSnapshots({ results, schedule, feeds, now = Date.now() }) {
+  const out = {}; const deps = { Core, NhlStake, NhlBet365 };
+  for (const [id, r] of Object.entries((results && results.games) || {})) {
+    if (r.league !== 'NBA' || r.final) continue;
+    const g = schedule.NBA && schedule.NBA.get(id);
+    if (!g || !(now < g.startMs)) continue;
+    const lm = Advice.nbaLineMoves(Object.assign({}, g, { lineMoves: null }), feeds, null, deps);
+    if (lm && JSON.stringify(lm) !== JSON.stringify(r.lineMoves || null)) out[id] = lm;
+  }
+  return out;
+}
+
 function serialize(results) {
   const ids = Object.keys(results.games).sort((a, b) => {
     const x = results.games[a]; const y = results.games[b];
@@ -234,7 +249,11 @@ async function main() {
   const settled = await settle({ picks: picksDoc.picks, results: readJson(RESULTS, { games: {} }), schedule, stake });
   const { results } = settled; let { changed } = settled;
   try {
-    const feeds = { NHL: { stake: stake.NHL, b365: readJson(SRC.NHL.b365, null) }, MLB: { stake: stake.MLB }, NBA: { stake: stake.NBA } };
+    const feeds = { NHL: { stake: stake.NHL, b365: readJson(SRC.NHL.b365, null) }, MLB: { stake: stake.MLB },
+      NBA: { stake: stake.NBA, b365: readJson(SRC.NBA.b365, null), taiwan: readJson(SRC.NBA.taiwan, null) } };
+    const lms = lineMovesSnapshots({ results, schedule, feeds });
+    for (const [id, lm] of Object.entries(lms)) results.games[id] = Object.assign({}, results.games[id], { lineMoves: lm });
+    if (Object.keys(lms).length) { console.log(`OK NBA 三平台讓分變動 ${Object.keys(lms).length} 場`); changed += Object.keys(lms).length; }
     const snaps = adviceSnapshots({ picks: picksDoc.picks, results, schedule, feeds, history: readJson(HISTORY, null) });
     let n = 0;
     for (const [id, adv] of Object.entries(snaps)) {
@@ -254,4 +273,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
 
-module.exports = { normalizeGames, stakeClosing, compareOfficial, nhlOfficialFrom, mlbOfficialFrom, settle, serialize, adviceSnapshots, NBA_REGULAR_START_MS };
+module.exports = { normalizeGames, stakeClosing, compareOfficial, nhlOfficialFrom, mlbOfficialFrom, settle, serialize, adviceSnapshots, lineMovesSnapshots, NBA_REGULAR_START_MS };

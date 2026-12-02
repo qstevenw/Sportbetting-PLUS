@@ -370,6 +370,46 @@ test('lineMoveRecord：加深場熱門有人推／沒人推的直勝，押熱門
   assert.deepEqual([r.favML.wins, r.favML.settled, r.dogML.wins, r.dogML.settled], [2, 3, 1, 4]);
 });
 
+/* ---------- NBA 規則 5b：至少兩家讓分縮小（2026-12-03） ---------- */
+const mv = (fav, o, c, cf = fav) => ({ openFav: fav, openLine: o, closeFav: cf, closeLine: c });
+
+test('lineShrinkOf：數有資料的平台與縮小的平台；縮小的讓分方不一致＝fav null', () => {
+  assert.deepEqual(core.lineShrinkOf({ stake: mv('home', 8.5, 3.5), bet365: mv('home', 7.5, 7), taiwan: null }),
+    { n: 2, k: 1, plats: ['Stake'], fav: 'home', lines: [{ name: 'Stake', openLine: 8.5, closeLine: 3.5 }] });
+  const two = core.lineShrinkOf({ stake: mv('home', 8.5, 3.5), bet365: mv('home', 7.5, 3.5), taiwan: mv('home', 8.5, 3.5) });
+  assert.deepEqual([two.n, two.k, two.plats, two.fav], [3, 3, ['Stake', 'BET365', '台彩'], 'home']);
+  assert.equal(core.lineShrinkOf({ stake: mv('home', 8.5, 3.5), bet365: mv('away', 5.5, 2.5) }).fav, null);
+  assert.equal(core.lineShrinkOf(null), null);
+  assert.equal(core.lineShrinkOf({ stake: null, bet365: null, taiwan: null }), null);
+});
+
+test('NBA 至少兩家縮小：熱門有人推 → 押熱門獨贏；沒人推、只有一家、讓分方不一致 → 不套用；Stake 加深優先', () => {
+  const lineMoves = { stake: mv('home', 8.5, 3.5), bet365: mv('home', 7.5, 3.5), taiwan: null };
+  const picks = today([['APE', 'home', 'SPREAD', -3.5], ['MONEY', 'away']]);
+  const a = core.adviseGame({ picks, core: null, ann: [], lineMove: lineMoves.stake, lineMoves });
+  assert.deepEqual([a.tier, a.side, a.by, a.reason], ['bet', 'home', 'lineShrink', '2 家讓分縮小（Stake・BET365）、熱門有人推 → 押熱門獨贏']);
+  assert.deepEqual(core.advicePick(a, picks), { market: 'ML', line: 0 });
+  assert.equal(a.ev.lineShrink.k, 2);
+  const none = core.adviseGame({ picks: today([['APE', 'away'], ['MONEY', 'away']]), core: null, ann: [], lineMoves });
+  assert.notEqual(none.by, 'lineShrink');
+  assert.equal(none.ev.lineShrink.k, 2);
+  const one = core.adviseGame({ picks, core: null, ann: [], lineMoves: { stake: mv('home', 8.5, 3.5), bet365: mv('home', 7.5, 7) } });
+  assert.notEqual(one.by, 'lineShrink');
+  const split = core.adviseGame({ picks, core: null, ann: [], lineMoves: { stake: mv('home', 8.5, 3.5), bet365: mv('away', 5.5, 2.5) } });
+  assert.notEqual(split.by, 'lineShrink');
+  const deeper = core.adviseGame({ picks, core: null, ann: [], lineMove: mv('home', 4.5, 7.5),
+    lineMoves: { stake: mv('home', 4.5, 7.5), bet365: mv('home', 8.5, 3.5), taiwan: mv('home', 8.5, 3.5) } });
+  assert.equal(deeper.by, 'lineMove');
+});
+
+test('lineMoveRecord(…, \'shrink2\')：至少兩家縮小場的熱門直勝與押熱門獨贏', () => {
+  const ann = history('BOOKIE', ['APE'], 4, 3);   // BOOKIE 押客、APE 押主；H0–H2 客勝、H3 主勝
+  const labels = new Map([['H0', { group: 'shrink2', fav: 'away' }], ['H1', { group: 'shrink2', fav: 'home' }]]);
+  const r = core.lineMoveRecord(ann, labels, 'shrink2');
+  assert.deepEqual([r.games, r.backed, r.unbacked], [2, { n: 2, win: 1 }, { n: 0, win: 0 }]);
+  assert.deepEqual([r.favML.wins, r.favML.settled], [1, 2]);
+});
+
 /* ---------- 冰球：熱門讓分價 vs 冷門獨贏價（2026-11-14） ---------- */
 // 遊騎兵@加人 11/14：遊騎兵 1.46／加人 2.65；讓分 遊騎兵 −1.5 @2.10／加人 +1.5 @1.71
 const rangers = { ml: { away: 1.46, home: 2.65 }, spread: { line: 1.5, favorite: 'away', away: 2.1, home: 1.71 } };

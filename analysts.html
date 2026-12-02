@@ -288,8 +288,8 @@
 <footer id="summary"></footer>
 <div id="toast"></div>
 
-<script src="./analyst-core.js?v=20261115all"></script>
-<script src="./analyst-advice.js?v=20261129bf"></script>
+<script src="./analyst-core.js?v=20261203sh1"></script>
+<script src="./analyst-advice.js?v=20261203sh1"></script>
 <script src="./nhl_stake_core.js?v=20261004total2"></script>
 <script src="./nhl_bet365_core.js?v=20261004total2"></script>
 <script>
@@ -515,7 +515,7 @@
       if (r.league !== league || r.date !== date) continue;
       const g = byId.get(id) || { league, officialId: id, date: r.date, time: r.time, away: r.away, home: r.home, startMs: startMs(r) };
       if (r.final) Object.assign(g, { awayScore: r.awayScore, homeScore: r.homeScore, final: true });
-      Object.assign(g, { closing: r.closing || null, phase: r.phase || null, review: r.review || null, officialCheck: r.officialCheck || null });
+      Object.assign(g, { closing: r.closing || null, phase: r.phase || null, review: r.review || null, officialCheck: r.officialCheck || null, lineMoves: r.lineMoves || null });
       if (r.review) g.final = false;
       byId.set(id, g);
     }
@@ -1085,8 +1085,17 @@
     const anomRecs = league === 'NHL' && NHLDOC.labels.size
       ? { convBoth: Core.anomalyRecord(ann, NHLDOC.labels, 'convBoth'), convOne: Core.anomalyRecord(ann, NHLDOC.labels, 'convOne') } : {};
     const lineRec = league === 'NBA' && NBADOC.labels.size ? Core.lineMoveRecord(ann, NBADOC.labels) : null;
+    // 至少兩家縮小（2026-12-03）的歷史：這台裝置籃球頁的 lineSnap ∪ 結算檔存的 lineMoves（主機 12/03 起存，兩邊都有以結算檔為準）
+    let shrinkRec = null;
+    if (league === 'NBA') {
+      const sl = new Map();
+      const put = (id, moves) => { const s = Core.lineShrinkOf(moves); if (s && s.k >= 2 && s.fav) sl.set(id, { group: 'shrink2', fav: s.fav }); else sl.delete(id); };
+      for (const [id, it] of NBADOC.items) if (it.settled && it.settled.awayScore != null && it.lineSnap) put(id, it.lineSnap);
+      for (const [id, r] of Object.entries(RESULTS)) if (r.league === 'NBA' && r.final && r.lineMoves) put(id, r.lineMoves);
+      shrinkRec = Core.lineMoveRecord(ann, sl, 'shrink2');
+    }
     const spotRec = league === 'NHL' ? Core.spotRecord(ann, GAMES) : null;   // GAMES＝statsLedger() 合併的比賽（含收盤價）
-    ADV_IDX = { key, ann, anomRecs, lineRec, spotRec };
+    ADV_IDX = { key, ann, anomRecs, lineRec, shrinkRec, spotRec };
     return ADV_IDX;
   }
 
@@ -1123,7 +1132,7 @@
       const ev = a.ev; const coreSide = a.corePick && a.corePick.side;
       if (a.by === 'anomaly' || a.by === 'both') dots++;
       if (a.by === 'spot') dots++;
-      if (a.by === 'lineMove') dots++;
+      if (a.by === 'lineMove' || a.by === 'lineShrink') dots++;
       if (!cnt(a.side === 'away' ? 'home' : 'away')) dots++;
       if (ev.signals && coreSide === a.side) { if (ev.signals.clash > 0) dots++; if (ev.signals.h2h > 0) dots++; }
       if (ev.lone && ev.lone.side === 'core' && coreSide === a.side) dots++;
@@ -1142,7 +1151,9 @@
     const tags = [];
     if (a.ev.anomaly) tags.push(`<span class="abadge ${a.ev.anomaly.cls.kind}${a.ev.anomaly.rule ? ' hot' : ''}" title="${esc(a.ev.anomaly.label)}">${esc(shortAnom(a.ev.anomaly.cls))}</span>`);
     if (sp && sp.cheap) tags.push(`<span class="abadge${sp.backed ? ' hot' : ''}" title="熱門讓分 ${sp.favHd.toFixed(2)} < 冷門獨贏 ${sp.dogMl.toFixed(2)}">💰</span>`);
-    if (lm && lm.group !== 'small') tags.push(`<span class="abadge${lm.group === 'deeper' ? ' hot' : ''}">${lm.label}</span>`);
+    const sh = a.ev.lineShrink;   // 至少兩家縮小（2026-12-03）：標「2家縮小」，取代 Stake 自己的「縮小」
+    if (sh && sh.k >= 2) tags.push(`<span class="abadge${a.by === 'lineShrink' ? ' hot' : ''}" title="${esc(sh.plats.join('・'))} 讓分縮小">${sh.k}家縮小</span>`);
+    if (lm && lm.group !== 'small' && !(sh && sh.k >= 2 && lm.group === 'shallower')) tags.push(`<span class="abadge${lm.group === 'deeper' ? ' hot' : ''}">${lm.label}</span>`);
     if (move && move.big) tags.push(`<span class="abadge${a.side && move.team !== a.side ? ' flip' : ''}">大幅轉向${esc(team(move.team))}</span>`);
     const tagHtml = tags.join('');
     const open = advOpen.has(g.officialId);
@@ -1163,7 +1174,14 @@
       if (an.rule && an.hdFav) t += ` · 今天有人撐 ${okMark(Core.anomBacked(an.rule, an.hdFav, live))}`;
       evh += line('異常', t, an.rule ? (NHLDOC.found ? '' : '這台裝置沒有冰球頁紀錄，歷史從缺') : '這類異常不影響判斷');
     }
-    if (lm) {
+    if (sh && sh.k >= 2) {   // 規則 5b：至少兩家縮小（2026-12-03）
+      let t = `${sh.lines.map((x) => `${x.name} ${x.openLine}→${x.closeLine}`).join('・')}${sh.fav ? ` · 熱門 ${esc(team(sh.fav))}` : ' · 讓分方不一致'}`;
+      const rec = sh.record;
+      if (rec && rec.games) t += ` · 過去 ≥2 家縮小 熱門直勝 <b>${rec.backed.win + rec.unbacked.win}/${rec.backed.n + rec.unbacked.n}</b>、有人推時 ${rec.backed.win}/${rec.backed.n}、押熱門獨贏 ${numS(rec.favML)}`;
+      if (sh.fav) t += ` · 今天熱門有人推 ${okMark(live.some((p) => p.side === sh.fav))}`;
+      evh += line(`${sh.k}家縮小`, t, sh.fav ? '' : '縮小的平台讓分方不同，不套用');
+    }
+    if (lm && !(sh && sh.k >= 2 && lm.group === 'shallower')) {
       let t = lm.group === 'swap' ? `Stake 讓分方 ${esc(team(lm.openFav))} 讓 ${lm.openLine} → ${esc(team(lm.closeFav))} 讓 ${lm.closeLine}`
         : `Stake ${esc(team(lm.closeFav))} 讓 ${lm.openLine} → ${lm.closeLine}（${lm.closeLine - lm.openLine >= 0 ? '+' : ''}${Math.round((lm.closeLine - lm.openLine) * 10) / 10}）`;
       const rec = lm.record;
@@ -1255,7 +1273,7 @@
     if (!table) return `<span class="arec" data-advrec="1" title="系統戰績（存檔判斷，自 ${rec.since.slice(5).replace('-', '/')}）">📒 ${short(lg)}</span>`;
     let h = '';
     {
-      const RULE = { anomaly: '異常', both: '異常＋分析師', spot: '價差', lineMove: '加深', analysts: '分析師' };   // both＝分析師判斷與「收斂·只有一家對調」同方向
+      const RULE = { anomaly: '異常', both: '異常＋分析師', spot: '價差', lineMove: '加深', lineShrink: '縮小', analysts: '分析師' };   // both＝分析師判斷與「收斂·只有一家對調」同方向
       h += `<div class="aev arec-tbl">${Object.entries(rec.byLeague).map(([k, c]) => `<div class="evl"><span class="evk">${k}</span><span>${fmt(c)}${c.skip ? ` · ⏭ ${c.skip}` : ''}</span></div>`).join('')}
         ${Object.entries(rec.byRule).map(([k, c]) => `<div class="evl"><span class="evk">${RULE[k] || k}</span><span>${fmt(c)}</span></div>`).join('')}
         ${rec.alt.ok.n || rec.alt.no.n ? `<div class="evl"><span class="evk">−1.5</span><span>可加 ${fmt(rec.alt.ok)}</span></div>` : ''}
