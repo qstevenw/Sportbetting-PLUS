@@ -50,21 +50,29 @@ jobs:
             curl -fsS --max-time 60 "$SITE/data/$f.json?t=$(date +%s)" -o "data/$f.json" || echo "WARN 下載失敗 $f"
           done
           # 三個盤口檔優先從主機拿：網站要等主機下一輪發布才更新，連續兩次代抓都從網站拿會蓋掉前一次的紀錄
+          # 2026-12-06：主機與網站都拿不到「能解析的完整檔」時，這個檔本輪不抓也不傳（/tmp/base_ok 沒有它）。
+          #   12/03 22:30、12/06 12:00 主機檔被半截上傳弄壞、網站也發布了壞檔，舊寫法照跑 → 從空檔重來 → 蓋掉好幾天的盤口歷史。
+          valid() { node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' "$1" 2>/dev/null; }
+          : > /tmp/base_ok
           for f in stake_api_odds nba_stake_odds nba_bet365_odds; do
             if [ -f ~/.ssh/fb_key ] && [ -n "$HOST" ] \
               && ssh -i ~/.ssh/fb_key $SSH_OPT -o BatchMode=yes -o ConnectTimeout=20 "ubuntu@$HOST" "download $f.json" > "/tmp/$f.json" \
-              && node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' "/tmp/$f.json"; then
-              mv "/tmp/$f.json" "data/$f.json"; echo "主機最新版 $f"
+              && valid "/tmp/$f.json"; then
+              mv "/tmp/$f.json" "data/$f.json"; echo "主機最新版 $f"; echo "$f" >> /tmp/base_ok
             else
-              echo "WARN 主機下載失敗，改用網站版 $f"
-              curl -fsS --max-time 60 "$SITE/data/$f.json?t=$(date +%s)" -o "data/$f.json" || echo "WARN 網站也下載失敗 $f"
+              echo "WARN 主機下載失敗或檔案不完整，改用網站版 $f"
+              if curl -fsS --max-time 60 "$SITE/data/$f.json?t=$(date +%s)" -o "/tmp/$f.site.json" && valid "/tmp/$f.site.json"; then
+                mv "/tmp/$f.site.json" "data/$f.json"; echo "網站版 $f"; echo "$f" >> /tmp/base_ok
+              else
+                echo "::warning::$f 主機與網站都拿不到完整檔 → 本輪不抓也不傳這個檔（避免從空檔重來蓋掉主機的盤口歷史）"
+              fi
             fi
           done
           sha1sum data/stake_api_odds.json data/nba_stake_odds.json data/nba_bet365_odds.json > /tmp/before.sha1 || true
       - name: Stake 冰球／籃球（資料介面，不需瀏覽器）
         run: |
-          timeout 240 node stake_api_odds.js || echo "WARN Stake 冰球失敗"
-          timeout 180 node nba_stake_odds.js || echo "WARN Stake 籃球失敗"
+          if grep -qx stake_api_odds /tmp/base_ok; then timeout 240 node stake_api_odds.js || echo "WARN Stake 冰球失敗"; else echo "略過 Stake 冰球（沒有完整的舊檔）"; fi
+          if grep -qx nba_stake_odds /tmp/base_ok; then timeout 180 node nba_stake_odds.js || echo "WARN Stake 籃球失敗"; else echo "略過 Stake 籃球（沒有完整的舊檔）"; fi
       - if: ${{ inputs.bet365 == 'true' }}
         uses: actions/setup-python@v5
         with:
@@ -77,7 +85,7 @@ jobs:
           pip -q install "scrapling[fetchers]==0.4.15"
           python -m playwright install chromium >/dev/null
           python -m patchright install chromium >/dev/null
-          timeout 300 node nba_bet365_odds.js || echo "WARN bet365 籃球失敗"
+          if grep -qx nba_bet365_odds /tmp/base_ok; then timeout 300 node nba_bet365_odds.js || echo "WARN bet365 籃球失敗"; else echo "略過 bet365 籃球（沒有完整的舊檔）"; fi
       - name: 只把有更新的檔案傳回 Oracle 主機
         env:
           HOST: ${{ secrets.ORACLE_HOST }}
@@ -85,6 +93,7 @@ jobs:
           [ -f ~/.ssh/fb_key ] && [ -n "$HOST" ] || { echo "::error::缺 ORACLE_FALLBACK_KEY / ORACLE_HOST secret"; exit 1; }
           sent=0
           for f in stake_api_odds.json nba_stake_odds.json nba_bet365_odds.json; do
+            grep -qx "${f%.json}" /tmp/base_ok || { echo "不傳 $f（本輪沒有完整的舊檔）"; continue; }
             grep -q "  data/$f\$" /tmp/before.sha1 && grep "  data/$f\$" /tmp/before.sha1 | sha1sum -c --status && continue
             ssh -i ~/.ssh/fb_key $SSH_OPT -o BatchMode=yes "ubuntu@$HOST" "upload $f" < "data/$f" && sent=$((sent+1))
           done
