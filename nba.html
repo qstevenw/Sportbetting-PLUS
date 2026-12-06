@@ -772,6 +772,39 @@ let pregameFeeds = { WNBA:{ updated:null, games:[] }, NBA:{ updated:null, games:
 let oddsCache = { updated:null, games:{} };
 let seriesCache = {};
 let nbaSeriesCache = {};   // NBA 台彩讓分序列（讓分級距統計用）
+// ===== 永久存檔（2026-12-07 使用者：「所有資料都保存，可以長期看見」）=====
+// 即時檔只留約 7～8 天（賽程、Stake、BET365、台彩序列）；主機 odds_archive.js 每輪把每場併進 data/archive/<來源>/<日期>.json，永不刪。
+// 看今天以前的 NBA 日期時讀那天的日檔：卡片（賽程比分）、三平台盤口和台彩序列都補回來，和比賽當天看到的一樣。
+let nbaSeriesLive = {};
+const nbaArch = { pregame:{}, series:{}, loaded:{} };
+function nbaRebuildSeries(){
+  const out = { ...(nbaSeriesLive||{}) };
+  for(const [k,rows] of Object.entries(nbaArch.series)) if(Array.isArray(rows) && (!Array.isArray(out[k]) || rows.length>out[k].length)) out[k]=rows;
+  nbaSeriesCache = out;
+}
+function nbaBoardGames(league, date){
+  const games=(pregameCache.games||[]).filter(g=>g.league===league&&g.date===date);
+  if(league!=="NBA") return games;
+  const have=new Set(games.map(g=>g.officialId));
+  for(const g of (nbaArch.pregame[date]||[])) if(!have.has(g.officialId)){ games.push(g); have.add(g.officialId); }
+  return games;
+}
+function nbaArchiveDayLoad(date){
+  if(!date || doc.activeLeague!=="NBA" || date>=twOffset(0) || nbaArch.loaded[date]) return;
+  nbaArch.loaded[date] = true;
+  (async()=>{
+    const get = async(src)=>{ try{ const r=await fetch(`data/archive/${src}/${date}.json?t=${Date.now()}`); if(!r.ok) return null; const j=await r.json(); return (j && j.entries) || null; }catch(_){ return null; } };
+    const [pg, se, st, b3] = await Promise.all(["nba_pregame","nba_lottery_series","nba_stake_odds","nba_bet365_odds"].map(get));
+    if(!pg && !se && !st && !b3) return;
+    if(pg) nbaArch.pregame[date] = Object.values(pg).filter(g=>g && g.officialId).map(g=>({ ...g, league:g.league||"NBA" }));
+    if(se){ Object.assign(nbaArch.series, se); nbaRebuildSeries(); }
+    let tries = 0;
+    const apply = ()=>{ const api=window.__nbaOddsIntegration;
+      if(!api || !api.addArchive){ if(++tries<40) setTimeout(apply, 250); else render(); return; }
+      if(st) api.addArchive("stake", st); if(b3) api.addArchive("bet365", b3); render(); };
+    apply();
+  })();
+}
 async function loadPregame(){
   const feeds = [["WNBA","data/wnba_pregame.json"],["NBA","data/nba_pregame.json"]];
   await Promise.all(feeds.map(async ([league,url])=>{
@@ -798,7 +831,7 @@ async function loadPregame(){
   }catch(e){}
   try{
     const r4 = await fetch(`data/nba_lottery_series.json?t=${Date.now()}`);
-    if(r4.ok){ const j4 = await r4.json(); if(j4 && typeof j4==="object"){ nbaSeriesCache = j4; } }
+    if(r4.ok){ const j4 = await r4.json(); if(j4 && typeof j4==="object"){ nbaSeriesLive = j4; nbaRebuildSeries(); } }
   }catch(e){}
   autoSettleFromPregame();                              // 台彩序列到齊後補記讓分級距快照
   render();                                             // 卡片上列的台彩級距要等序列到齊才算得出來
@@ -1240,7 +1273,7 @@ $("#settleRemove").onclick = ()=>{
 // ===== 重點總結／今日戰績（棒球版移植） =====
 function leagueOfModel(m){ return (m.league||"WNBA").toLowerCase(); }
 function currentModels(){
-  return (pregameCache.games||[]).filter(g=>g.date===doc.activeDate&&g.league===doc.activeLeague)
+  return nbaBoardGames(doc.activeLeague, doc.activeDate)
     .map(modelFromPregame).filter(m=>!m._item.hidden);
 }
 function collectSummary(models){
@@ -2371,7 +2404,7 @@ function renderDates(){
   if(!dates.includes(doc.activeDate)) dates.push(doc.activeDate);
   const cnt = (d)=>{
     const s=new Set();
-    for(const g of pregameCache.games||[]) if(g.league===doc.activeLeague&&g.date===d) s.add(g.officialId);
+    for(const g of nbaBoardGames(doc.activeLeague, d)) s.add(g.officialId);
     for(const g of doc.games||[]) if(g.league===doc.activeLeague&&g.date===d) s.add(g.sid);
     return s.size;
   };
@@ -2421,7 +2454,7 @@ function sortedTeams(league, teams, season){
 function teamsForToday(league){
   const s = new Set();
   for(const g of (doc.games||[])) if(g.league===league && g.date===doc.activeDate){ s.add(g.awayTeam); s.add(g.homeTeam); }
-  for(const g of (pregameCache.games||[])) if(g.league===league&&g.date===doc.activeDate){ s.add(g.away); s.add(g.home); }
+  for(const g of nbaBoardGames(league, doc.activeDate)){ s.add(g.away); s.add(g.home); }
   return s;
 }
 function isMobileLayout(){ return window.matchMedia("(max-width:700px)").matches; }
@@ -2738,6 +2771,7 @@ $("#lgWNBA").onclick = ()=> setLeague("WNBA");
 // ===== render =====
 function render(){
   closeBPop();
+  nbaArchiveDayLoad(doc.activeDate);                                         // 舊日期：讀永久存檔（載完會再畫一次）
   renderDates();
   $("#lgNBA").classList.toggle("on", doc.activeLeague==="NBA");
   $("#lgWNBA").classList.toggle("on", doc.activeLeague==="WNBA");
@@ -2748,7 +2782,7 @@ function render(){
   if(doc.cols!=="auto"){ board.style.gridTemplateColumns=`repeat(${doc.cols}, minmax(0,1fr))`; board.style.alignItems="start"; board.style.justifyItems="center"; }
   else { board.style.gridTemplateColumns=""; }
   document.body.style.zoom = doc.uiScale!==1 ? doc.uiScale : "";
-  let todays=(pregameCache.games||[]).filter(g=>g.league===doc.activeLeague&&g.date===doc.activeDate)
+  let todays=nbaBoardGames(doc.activeLeague, doc.activeDate)
     .sort((a,b)=> (a.time||"") < (b.time||"") ? -1 : 1);
   if(doc.sortMkt){
     const key={ml:["mlAway","mlHome"],hd:["hdGive","hdRecv"],tot:["over","under"]}[doc.sortMkt]||[];
@@ -2776,6 +2810,6 @@ loadPregame();
 <script src="wnba-divination-addon.js?v=20260924idb1"></script>
 <script src="oddsportal-integration.js?v=20260902dedupe2"></script>
 <script src="sports-market-monitor.js?v=20261203tot1"></script>
-<script src="nba-odds-integration.js?v=20261203tot1"></script>
+<script src="nba-odds-integration.js?v=20261207arch1"></script>
 </body>
 </html>

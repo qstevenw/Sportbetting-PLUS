@@ -302,6 +302,16 @@
   function install(global) {
     if (global.__nbaOddsIntegration) return global.__nbaOddsIntegration;
     const feeds = { stake: { matches: {} }, bet365: { matches: {} } };
+    // 永久存檔（2026-12-07）：即時檔只留 7 天；舊日期由 nba.html 讀 data/archive/<來源>/<日期>.json 後 addArchive 進來。
+    // 查詢用的 feeds＝即時檔 ∪ 存檔（即時沒有的場、或存檔的變盤歷史比較完整時用存檔）。
+    const live = { stake: feeds.stake, bet365: feeds.bet365 };
+    const arch = { stake: {}, bet365: {} };
+    function rebuild(source) {
+      const matches = { ...((live[source] && live[source].matches) || {}) };
+      const len = (e) => ((e && e.history) || []).length;
+      for (const [k, e] of Object.entries(arch[source])) if (!matches[k] || len(e) > len(matches[k])) matches[k] = e;
+      feeds[source] = { ...(live[source] || {}), matches };
+    }
 
     async function fetchOne(urls) {
       let last;
@@ -319,8 +329,8 @@
 
     async function refresh() {
       const results = await Promise.allSettled([fetchOne(URLS.stake), fetchOne(URLS.bet365)]);
-      if (results[0].status === 'fulfilled') feeds.stake = results[0].value;
-      if (results[1].status === 'fulfilled') feeds.bet365 = results[1].value;
+      if (results[0].status === 'fulfilled') { live.stake = results[0].value; rebuild('stake'); }
+      if (results[1].status === 'fulfilled') { live.bet365 = results[1].value; rebuild('bet365'); }
       try { if (typeof global.render === 'function') global.render(); } catch (_) {}
       return feeds;
     }
@@ -341,7 +351,14 @@
       renderMonitor(model, item, evidence) {
         return renderMonitor(model, item, { stake: findMatch(feeds.stake, model), bet365: findMatch(feeds.bet365, model) }, Date.now(), global.document, evidence);
       },
-      _setFeeds(value) { if (value && value.stake) feeds.stake = value.stake; if (value && value.bet365) feeds.bet365 = value.bet365; },
+      addArchive(source, entries) {
+        if (!arch[source] || !entries || typeof entries !== 'object') return;
+        Object.assign(arch[source], entries); rebuild(source);
+      },
+      _setFeeds(value) {
+        if (value && value.stake) { live.stake = value.stake; rebuild('stake'); }
+        if (value && value.bet365) { live.bet365 = value.bet365; rebuild('bet365'); }
+      },
       _getFeeds() { return feeds; },
     };
     global.__nbaOddsIntegration = api;

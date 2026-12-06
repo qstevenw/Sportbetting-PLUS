@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 每 5 分鐘一輪（Oracle 免費主機；取代停權的 GitHub Actions）：
-# 冰球／籃球賽程比分 → Stake、bet365 賠率 → 分析師結算 → 冰球收盤存檔 → 發布到 Firebase。
+# 冰球／籃球賽程比分 → Stake、bet365 賠率 → 分析師結算 → 冰球收盤存檔 → 永久存檔＋每日備份 → 發布到 Firebase。
 # 棒球四聯盟與 WNBA 休季中，未納入；開季時把對應程式加進下面清單即可。
 set -u
 APP="${SBPLUS_APP:-/opt/sbplus}"
@@ -24,5 +24,7 @@ run 300 node nba_scraper.js
 run 60 node ops/oracle/pull_picks.js   # 2026-11-29 分析師頁的推薦存在新 GitHub（qstevenw）→ 先拉下來再結算
 run 300 node analyst_settle.js
 run 120 node nhl_close_archive.js
+run 180 node odds_archive.js             # 2026-12-07 所有盤口／賽程／台彩序列永久存檔（data/archive/<來源>/<日期>.json，永不刪）
+bash "$APP/ops/oracle/daily_backup.sh"  # 2026-12-07 每天一份 data／state 完整備份（backup/daily，永不刪）
 bash "$APP/ops/oracle/fallback_dispatch.sh"   # 家用電腦離線 >10 分 → 請 GitHub 代抓 Stake／bet365 籃球
 bash "$APP/ops/oracle/publish.sh"

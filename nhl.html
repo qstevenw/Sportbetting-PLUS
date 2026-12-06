@@ -863,6 +863,34 @@ let pregameCache = { updated:null, games:[] };
 let stakeOddsCache = { updated:null, games:{} };
 let oddsCache = { updated:null, games:{} };
 let seriesCache = {};
+// ===== 永久存檔（2026-12-07 使用者：「所有資料都保存，可以長期看見」）=====
+// 即時檔只留幾天（Stake 3 天、賽程約 8 天）；主機 odds_archive.js 每輪把每場併進 data/archive/<來源>/<日期>.json，永不刪。
+// 看今天以前的日期時讀那天的日檔：即時檔沒有的場、或存檔的變盤歷史比較完整時用存檔，卡片和比賽當天看到的一樣。
+let stakeLive = { updated:null, games:{} }, b365Live = { updated:null, games:{} }, seriesLive = {};
+const nhlArch = { stake:{}, b365:{}, series:{}, pregame:{}, loaded:{} };
+function nhlMergeGames(liveGames, archGames){
+  const games = { ...(liveGames||{}) };
+  const len = (e)=> Array.isArray(e) ? e.length : ((e && e.history) || []).length;
+  for(const [k,e] of Object.entries(archGames||{})){ const cur=games[k]; if(!cur || len(e)>len(cur)) games[k]=e; }
+  return games;
+}
+function nhlRebuildFeeds(){
+  stakeOddsCache = { ...stakeLive, games:nhlMergeGames(stakeLive.games, nhlArch.stake) };
+  oddsCache = { ...b365Live, games:nhlMergeGames(b365Live.games, nhlArch.b365) };
+  seriesCache = { ...seriesLive, games:nhlMergeGames(seriesLive && seriesLive.games, nhlArch.series) };
+}
+function nhlArchiveDayLoad(date){
+  if(!date || date>=twOffset(0) || nhlArch.loaded[date]) return;
+  nhlArch.loaded[date] = true;
+  (async()=>{
+    const get = async(src)=>{ try{ const r=await fetch(`data/archive/${src}/${date}.json?t=${Date.now()}`); if(!r.ok) return null; const j=await r.json(); return (j && j.entries) || null; }catch(_){ return null; } };
+    const [st, b3, se, pg] = await Promise.all(["stake_api_odds","nhl_bet365_odds","nhl_lottery_series","nhl_pregame"].map(get));
+    if(!st && !b3 && !se && !pg) return;
+    Object.assign(nhlArch.stake, st||{}); Object.assign(nhlArch.b365, b3||{}); Object.assign(nhlArch.series, se||{});
+    if(pg) nhlArch.pregame[date] = Object.values(pg).filter(g=>g && g.officialId);
+    nhlRebuildFeeds(); render();
+  })();
+}
 async function loadPregame(){
   let archiveOk = false;
   try{ archiveOk = await nhlArchiveFillIfDue(); }catch(_){}   // 太久沒開：先用收盤存檔補齊，再跑自動結算
@@ -876,7 +904,7 @@ async function loadPregame(){
   try{
     const rs = await fetch(`data/stake_api_odds.json?t=${Date.now()}`);
     if(rs.ok){ const js = await rs.json(); if(js && js.provider==="stake-official" && js.games){
-      stakeOddsCache = js;
+      stakeLive = js; nhlRebuildFeeds();
       autoSettleFromPregame();
       const st=$("#stamp");
       if(st){
@@ -894,7 +922,7 @@ async function loadPregame(){
   try{
     const r2 = await fetch(`data/nhl_bet365_odds.json?t=${Date.now()}`);
     if(r2.ok){ const j2 = await r2.json(); if(j2 && j2.games){
-      oddsCache = j2;
+      b365Live = j2; nhlRebuildFeeds();
       autoSettleFromPregame();
       const st=$("#stamp");
       if(st){
@@ -906,7 +934,7 @@ async function loadPregame(){
   }catch(e){}
   try{
     const r3 = await fetch(`data/nhl_lottery_series.json?t=${Date.now()}`);
-    if(r3.ok){ const j3 = await r3.json(); if(j3 && typeof j3==="object"){ seriesCache = j3; } }
+    if(r3.ok){ const j3 = await r3.json(); if(j3 && typeof j3==="object"){ seriesLive = j3; nhlRebuildFeeds(); } }
   }catch(e){}
 }
 setInterval(loadPregame, 5*60e3);
@@ -1638,6 +1666,10 @@ function leagueOfModel(m){ return (m.league||"NHL").toLowerCase(); }
 function gamesOfDate(d){
   const games=(pregameCache.games||[]).filter(g=>g.date===d);
   const have=new Set(games.map(g=>g.officialId)), pair=new Set(games.map(g=>g.away+"@"+g.home));   // 開賽時間改過（如 0900→0904）也算同一場
+  for(const g of (nhlArch.pregame[d]||[])){                                  // 已滾出即時檔 → 永久存檔的賽程比分（2026-12-07）
+    if(have.has(g.officialId) || pair.has(g.away+"@"+g.home)) continue;
+    games.push(g); have.add(g.officialId); pair.add(g.away+"@"+g.home);
+  }
   for(const r of (doc.games||[])){
     if(r.league!=="NHL" || r.date!==d || have.has(r.sid) || pair.has(r.awayTeam+"@"+r.homeTeam)) continue;
     const tm=/_(\d{2})(\d{2})$/.exec(String(r.sid||""));
@@ -3127,6 +3159,7 @@ $("#zoomctlToggle").onclick=()=>{ const z=$("#zoomctl"); z.classList.toggle("col
 // ===== render =====
 function render(){
   closeBPop();
+  nhlArchiveDayLoad(doc.activeDate);                                         // 舊日期：讀永久存檔（載完會再畫一次）
   renderDates();
   $("#lgNHL").classList.toggle("on", doc.activeLeague==="NHL");
   $("#logoDot").style.background = LEAGUES[doc.activeLeague].colorHex;
