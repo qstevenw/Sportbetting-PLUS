@@ -5,8 +5,8 @@ APP="${SBPLUS_APP:-/opt/sbplus}"; SITE="${SBPLUS_SITE:-/opt/sbplus-site}"
 FIREBASE="${FIREBASE_BIN:-firebase}"
 exec 8>/tmp/sbplus-publish.lock
 flock 8
-rsync -a --checksum "$APP/data/" "$SITE/public/data/"
-rsync -a --checksum "$APP/state/" "$SITE/public/state/"
+rsync -a --checksum --exclude="*.tmp" "$APP/data/" "$SITE/public/data/"   # 寫入／上傳中的暫存檔（*.tmp）不發布（2026-12-06）
+rsync -a --checksum --exclude="*.tmp" "$APP/state/" "$SITE/public/state/"
 H=$(cd "$SITE/public" && find data state -type f -print0 | sort -z | xargs -0 sha1sum | sha1sum | cut -c1-40)
 [ "$H" = "$(cat "$SITE/.last_hash" 2>/dev/null)" ] && { echo "資料沒變，不部署"; exit 0; }
 if (cd "$SITE" && timeout 600 "$FIREBASE" deploy --only hosting --project sportbetting-plus-2026 --non-interactive -m "auto $(date -u +%FT%TZ)" >/tmp/sbplus-deploy.log 2>&1); then
