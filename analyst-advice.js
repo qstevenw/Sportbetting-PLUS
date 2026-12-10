@@ -35,7 +35,7 @@
       if (!hit) return null;
       return { ml: hit.ml && { away: hit.ml.away, home: hit.ml.home },
         spread: hit.hd && { line: hit.hd.line, favorite: hit.hd.favorite, away: hit.hd.away, home: hit.hd.home },
-        lines: hit.game && Array.isArray(hit.game.hdLines) ? hit.game.hdLines : undefined };   // Stake 副盤（2026-11-15 起）
+        lines: hit.game && deps.NhlStake.handicapLines ? deps.NhlStake.handicapLines(hit.game) : undefined };   // Stake 副盤（2026-11-15 起；12-11 起 API 模式也從 rawMarkets 解析）
     }
     if (league === 'MLB') {
       const m = feed.matches && feed.matches[g.officialId];

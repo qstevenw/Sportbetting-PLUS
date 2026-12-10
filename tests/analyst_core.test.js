@@ -547,3 +547,12 @@ test('advice：大幅轉向熱門＋熱門人數不輸對面、同組過去 ≥2
   assert.notEqual(small.by, 'bigMove');
   assert.equal(small.ev.bigMove, undefined);
 });
+
+test('priceFor：熱門 +1.5 用收盤副盤 lines 的價（主盤只有熱門 −1.5）', () => {
+  const closing = { ml: { away: 2.06, home: 1.74 }, spread: { line: 1.5, favorite: 'home', away: 1.43, home: 2.8 },
+    lines: [{ line: 1.5, favorite: 'away', away: 3.5, home: 1.29 }, { line: 1.5, favorite: 'home', away: 1.43, home: 2.8 }, { line: 2.5, favorite: 'home', away: 1.23, home: 4.1 }] };
+  const g = game(2, 3, { closing });
+  assert.equal(core.priceFor(pick({ side: 'home', market: 'SPREAD', line: 1.5 }), g).odds, 1.29);
+  assert.equal(core.priceFor(pick({ side: 'away', market: 'SPREAD', line: 1.5 }), g).odds, 1.43);
+  assert.equal(core.priceFor(pick({ side: 'home', market: 'SPREAD', line: -2.5 }), g).odds, 4.1);
+});

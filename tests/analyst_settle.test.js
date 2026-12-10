@@ -80,3 +80,19 @@ test('serialize keeps one game per line and round-trips', () => {
   const doc = JSON.parse(text);
   assert.deepEqual(Object.keys(doc.games), ['a', 'b']);
 });
+
+test('NHL closing keeps every Stake handicap line parsed from rawMarkets (2026-12-11)', async () => {
+  const stake = JSON.parse(JSON.stringify(fx.stake));
+  const g = Object.values(stake.NHL.games).find((x) => x.awayTeam === '魔鬼');
+  const H = 'Handicap (Incl. Overtime and Penalties)';
+  g.rawMarkets = [
+    { name: H, status: 'active', outcomes: [{ name: 'Detroit Red Wings (-1.5)', odds: 2.6 }, { name: 'New Jersey Devils (1.5)', odds: 1.5 }] },
+    { name: H, status: 'active', outcomes: [{ name: 'Detroit Red Wings (1.5)', odds: 1.25 }, { name: 'New Jersey Devils (-1.5)', odds: 3.8 }] },
+  ];
+  const { results } = await S.settle({ picks: [PICKS[0]], results: { games: {} }, schedule: schedule(), stake, now: NOW, official: official() });
+  assert.deepEqual(results.games['NHL_20261014_魔鬼@紅翼_0600'].closing.lines, [
+    { line: 1.5, favorite: 'away', away: 3.8, home: 1.25 }, { line: 1.5, favorite: 'home', away: 1.5, home: 2.6 }]);
+  g.lastPregameAt = '2026-10-13T22:30:00Z';   // 開賽後才抓的 → 不當收盤
+  const late = await S.settle({ picks: [PICKS[0]], results: { games: {} }, schedule: schedule(), stake, now: NOW, official: official() });
+  assert.equal(late.results.games['NHL_20261014_魔鬼@紅翼_0600'].closing.lines, undefined);
+});

@@ -67,7 +67,9 @@ function stakeClosing(league, g, feed) {
     if (!hit) return null;
     const ml = hit.ml && before(hit.ml.at) ? { away: hit.ml.away, home: hit.ml.home } : null;
     const spread = hit.hd && before(hit.hd.at) ? { line: hit.hd.line, favorite: hit.hd.favorite, away: hit.hd.away, home: hit.hd.home } : null;
-    return ml || spread ? { ml, spread, at: (hit.hd && hit.hd.at) || (hit.ml && hit.ml.at), source: 'stake' } : null;
+    // 副盤（熱門 +1.5、−2.5…，2026-12-11）：Stake 檔開賽後不再更新，最後一次開賽前抓的就是收盤
+    const lines = hit.game && before(hit.game.lastPregameAt || (hit.hd && hit.hd.at)) ? NhlStake.handicapLines(hit.game) : [];
+    return ml || spread ? Object.assign({ ml, spread, at: (hit.hd && hit.hd.at) || (hit.ml && hit.ml.at), source: 'stake' }, lines.length ? { lines } : {}) : null;
   }
   let m = null;
   if (league === 'MLB') m = feed.matches && feed.matches[g.officialId];

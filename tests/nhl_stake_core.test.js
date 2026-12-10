@@ -246,3 +246,23 @@ test('keeps a current Stake and Bet365 disagreement classified as flipped', () =
   assert.equal(summary.classification, 'flipped');
   assert.equal(summary.currentRelation, 'diverged');
 });
+
+test('handicapLines：沒有 hdLines 時從 API rawMarkets 解析全部讓分線（12/11 騎士@參議員 參議員 +1.5 @1.29）', () => {
+  const H = 'Handicap (Incl. Overtime and Penalties)';
+  const mk = (a, an, ao, h, hn, ho) => ({ group: 'main', name: H, status: 'active', outcomes: [{ name: `${a} (${an})`, odds: ao, active: true }, { name: `${h} (${hn})`, odds: ho, active: true }] });
+  const game = { teams: ['Vegas Golden Knights', 'Ottawa Senators'], rawMarkets: [
+    { group: 'main', name: 'Winner (Incl. Overtime and Penalties)', outcomes: [{ name: 'Ottawa Senators', odds: 1.74 }, { name: 'Vegas Golden Knights', odds: 2.06 }] },
+    mk('Ottawa Senators', -1.5, 2.8, 'Vegas Golden Knights', 1.5, 1.43),
+    mk('Ottawa Senators', 1.5, 1.29, 'Vegas Golden Knights', -1.5, 3.5),
+    mk('Ottawa Senators', -2.5, 4.1, 'Vegas Golden Knights', 2.5, 1.23),
+    mk('Ottawa Senators', -1.5, 2.8, 'Vegas Golden Knights', 1.5, 1.43),   // 重複的列只留一組
+    Object.assign(mk('Ottawa Senators', -3.5, 8.2, 'Vegas Golden Knights', 3.5, 1.07), { status: 'suspended' }),
+  ] };
+  assert.deepEqual(require('../nhl_stake_core.js').handicapLines(game), [
+    { line: 1.5, favorite: 'away', away: 3.5, home: 1.29 },
+    { line: 1.5, favorite: 'home', away: 1.43, home: 2.8 },
+    { line: 2.5, favorite: 'home', away: 1.23, home: 4.1 },
+  ]);
+  assert.deepEqual(require('../nhl_stake_core.js').handicapLines({ hdLines: [{ line: 1.5, favorite: 'home', away: 1.4, home: 2.9 }], rawMarkets: game.rawMarkets }), [{ line: 1.5, favorite: 'home', away: 1.4, home: 2.9 }]);
+  assert.deepEqual(require('../nhl_stake_core.js').handicapLines({ rawMarkets: game.rawMarkets }), []);   // 對不上隊名就不猜
+});

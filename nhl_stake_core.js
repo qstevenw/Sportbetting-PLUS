@@ -221,10 +221,41 @@
     };
   }
 
+  // Stake 讓分各線（主盤＋副盤，例 熱門 +1.5、−2.5）：網頁抓的 hdLines 優先；沒有就解析 API 的
+  // rawMarkets「Handicap (Incl. Overtime and Penalties)」（2026-12-11：API 模式從不寫 hdLines，副盤價一直沒存到）。
+  // 回傳 [{ line, favorite, away, home }]：favorite＝讓 line 分那隊；隊名對 teams[客, 主]（英文），沒有就用獨贏 outcomes 的 side
+  function handicapLines(game) {
+    if (!game) return [];
+    if (Array.isArray(game.hdLines) && game.hdLines.length) return game.hdLines;
+    let names = Array.isArray(game.teams) && game.teams.length === 2 ? game.teams : [game.awayName, game.homeName];
+    if (!names[0] || !names[1]) {
+      const oc = (game.ml && Array.isArray(game.ml.outcomes)) ? game.ml.outcomes : [];
+      const nm = (side) => { const x = oc.find((o) => o && o.side === side); return x && x.name; };
+      names = [nm('away'), nm('home')];
+    }
+    const [awayName, homeName] = names;
+    if (!awayName || !homeName) return [];
+    const out = new Map();
+    for (const m of Array.isArray(game.rawMarkets) ? game.rawMarkets : []) {
+      if (!m || m.name !== 'Handicap (Incl. Overtime and Penalties)' || (m.status && m.status !== 'active')) continue;
+      const oc = (Array.isArray(m.outcomes) ? m.outcomes : []).map((x) => {
+        const mm = /^(.*\S)\s*\(([+-]?\d+(?:\.\d+)?)\)\s*$/.exec(String(x && x.name || ''));
+        return mm && x.active !== false && Number(x.odds) > 1 ? { team: mm[1], line: Number(mm[2]), odds: Number(x.odds) } : null;
+      });
+      if (oc.length !== 2 || oc.some((x) => !x)) continue;
+      const a = oc.find((x) => x.team === awayName); const h = oc.find((x) => x.team === homeName);
+      if (!a || !h || a === h || a.line === 0 || a.line !== -h.line) continue;
+      const line = Math.abs(h.line); const favorite = h.line < 0 ? 'home' : 'away';
+      if (!out.has(`${favorite}|${line}`)) out.set(`${favorite}|${line}`, { line, favorite, away: a.odds, home: h.odds });
+    }
+    return [...out.values()].sort((l, r) => l.line - r.line || (l.favorite < r.favorite ? -1 : 1));
+  }
+
   return {
     MATCH_TOLERANCE_MS,
     FEED_FRESH_MS,
     findStakeGame,
+    handicapLines,
     marketSnapshot,
     marketOutcome,
     applyOddsToPregame,
