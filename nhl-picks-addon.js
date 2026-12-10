@@ -20,6 +20,7 @@
   var FEED_LEGACY_LOCAL = './data/expert_picks.json';
   var REFRESH_MS = 5 * 60 * 1000;   // 賽前終盤資料要在開賽前 20 分到板上 → 5 分刷新（檔案僅 ~200KB）
   var TOL_MIN = 120;
+  var RECV_MIN_WP = 70;   // 受讓明牌門檻（見 picksForCard）
   var data = null;
 
   /* ---- 工具 ---- */
@@ -47,7 +48,10 @@
       var swapped = tmEq(p.away, it.home) && tmEq(p.home, it.away);
       if (!straight && !swapped) return false;
       var d = minDiff(p.time, it.gameTime);
-      return d == null || d <= TOL_MIN;                       // 雙重賽靠時間分場；缺時間就從寬
+      if (d != null && d > TOL_MIN) return false;             // 雙重賽靠時間分場；缺時間就從寬
+      // 受讓門檻 70%（2026-12-11 使用者拍板）：冰球受讓 +1.5 賠率只有 1.3~1.4，60% 不夠回本；
+      // 受讓單要本季勝率 70%+ 才算（不顯示、不算共識）。資料檔照存，其他盤照 60%。
+      return !(optOf(it, p) === 'hdRecv' && !(Number(p.wp) >= RECV_MIN_WP));
     });
   }
   // pick → 卡片選項鍵

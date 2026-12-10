@@ -44,7 +44,8 @@
     }
     const m = nbaMatch(feed, g);
     if (!m) return null;
-    return { ml: m.moneyline, spread: m.handicapOdds && m.line != null && { line: m.line, favorite: m.favorite, away: m.handicapOdds.away, home: m.handicapOdds.home } };
+    return { ml: m.moneyline, spread: m.handicapOdds && m.line != null && { line: m.line, favorite: m.favorite, away: m.handicapOdds.away, home: m.handicapOdds.home },
+      lines: Array.isArray(m.hdLines) && m.hdLines.length ? m.hdLines : undefined };   // NBA 副盤（2026-12-11）
   }
   // 讓分線：MLB 固定 +1.5；NBA、NHL 照當下 Stake 主盤（讓方負、受讓方正）
   function defaultSpreadLine(league, snap, side) {

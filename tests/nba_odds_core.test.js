@@ -105,6 +105,23 @@ test('STAKE 選擇雙邊賠率最接近的全場讓分與大小基準線', () =>
   assert.deepEqual(market.total, { line: 229.5, over: 1.85, under: 1.85 });
 });
 
+test('STAKE 讓分主盤＋副盤全部存進 hdLines（收盤副盤價用）', () => {
+  const market = parseStakeMarkets(stakeGroups(), { name: 'Toronto Raptors - Miami Heat' });
+  assert.deepEqual(market.hdLines, [
+    { line: 1.5, favorite: 'home', away: 2.07, home: 1.68 },
+    { line: 3.5, favorite: 'home', away: 1.83, home: 1.88 },
+    { line: 5.5, favorite: 'home', away: 1.66, home: 2.09 },
+  ]);
+  const lines = [{ line: 3.5, favorite: 'home', away: 1.83, home: 1.88 }];
+  const base = { officialId: 'NBA_20261004_MIA@TOR', scheduledStart: '2026-10-03T23:00:00.000Z', favorite: 'home', line: 3.5 };
+  const pre = mergeStakeObservation(null, { ...base, hdLines: lines }, '2026-10-03T20:00:00.000Z');
+  assert.deepEqual(pre.hdLines, lines);
+  assert.equal(pre.hdLinesAt, '2026-10-03T20:00:00.000Z');
+  assert.equal(pre.history[0].hdLines, undefined);   // 副盤不進歷史
+  const late = mergeStakeObservation(pre, { ...base, hdLines: [] }, '2026-10-03T23:05:00.000Z');
+  assert.deepEqual(late.hdLines, lines);   // 開賽後凍結＝收盤副盤
+});
+
 test('STAKE 不把單隊大小分誤當成全場大小分', () => {
   const market = parseStakeMarkets(stakeGroups(), { name: 'Toronto Raptors - Miami Heat' });
   assert.notEqual(market.total.line, 113.5);

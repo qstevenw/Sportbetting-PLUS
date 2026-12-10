@@ -80,11 +80,12 @@ function stakeClosing(league, g, feed) {
   }
   if (!m || !before(m.observedAt)) return null;
   const line = league === 'MLB' ? m.canonicalLine : m.line;
-  return {
+  const lines = league === 'NBA' && Array.isArray(m.hdLines) && m.hdLines.length ? m.hdLines : null;   // NBA 副盤（2026-12-11）
+  return Object.assign({
     ml: m.moneyline || null,
     spread: m.handicapOdds && line != null ? { line, favorite: m.favorite, away: m.handicapOdds.away, home: m.handicapOdds.home } : null,
     at: m.observedAt, source: 'stake',
-  };
+  }, lines ? { lines } : {});
 }
 
 // 冰球 Stake 獨贏開盤（markets.ml.open）：{ away, home, source }；開盤固定，抓到一次就不再改

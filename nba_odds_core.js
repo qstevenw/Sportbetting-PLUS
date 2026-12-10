@@ -248,6 +248,14 @@ function parseStakeMarkets(groups, fixture) {
     result.line = Math.abs(handicap.awayLine);
     result.handicapOdds = { away: Number(handicap.away.odds), home: Number(handicap.home.odds) };
   }
+  // 全部讓分線（主盤＋副盤，2026-12-11）：[{ line, favorite, away, home }]，favorite＝讓 line 分那隊；收盤副盤價用
+  const hdLines = new Map();
+  for (const c of handicapCandidates) {
+    if (!validOdds(c.left) || !validOdds(c.right) || c.awayLine === 0) continue;
+    const favorite = c.awayLine < 0 ? 'away' : 'home'; const line = Math.abs(c.awayLine);
+    if (!hdLines.has(`${favorite}|${line}`)) hdLines.set(`${favorite}|${line}`, { line, favorite, away: Number(c.away.odds), home: Number(c.home.odds) });
+  }
+  if (hdLines.size) result.hdLines = [...hdLines.values()].sort((a, b) => a.line - b.line || (a.favorite < b.favorite ? -1 : 1));
   if (total) result.total = { line: total.line, over: Number(total.over.odds), under: Number(total.under.odds) };
   return result;
 }
@@ -317,6 +325,8 @@ function mergeStakeObservation(previous, current, observedAt) {
     total: next.total || old.total || null,
     favorite: next.favorite || old.favorite || null,
     line: next.line == null ? (old.line == null ? null : old.line) : next.line,
+    hdLines: next.hdLines || old.hdLines || null,   // 副盤不進 history（太大）；開賽後凍結＝收盤
+    hdLinesAt: next.hdLines ? observedAt : (old.hdLinesAt || null),
     observedAt,
     frozenAt: null,
   };

@@ -114,6 +114,7 @@ async function collectStakeNbaOdds(options = {}) {
         line: markets.line == null ? null : Number(markets.line),
         handicapOdds: markets.handicapOdds || null,
         total: markets.total || null,
+        hdLines: markets.hdLines || null,
         sourceUrl: `https://stake.com/sports/basketball/usa/${fixture.slug}`,
       };
       const card = matchPregameGame(normalized, pregame.games || []);

@@ -96,3 +96,18 @@ test('NHL closing keeps every Stake handicap line parsed from rawMarkets (2026-1
   const late = await S.settle({ picks: [PICKS[0]], results: { games: {} }, schedule: schedule(), stake, now: NOW, official: official() });
   assert.equal(late.results.games['NHL_20261014_魔鬼@紅翼_0600'].closing.lines, undefined);
 });
+
+test('NBA closing keeps Stake hdLines; alt-line spread ticket gets priced (2026-12-11)', async () => {
+  const stake = JSON.parse(JSON.stringify(fx.stake));
+  stake.NBA.matches[0].hdLines = [
+    { line: 1.5, favorite: 'away', away: 1.89, home: 1.88 },
+    { line: 6.5, favorite: 'away', away: 2.9, home: 1.4 },
+  ];
+  const { results } = await S.settle({ picks: [PICKS[3]], results: { games: {} }, schedule: schedule(), stake, now: NOW, official: official() });
+  const nba = results.games['NBA_20261014_CLE@ORL'];
+  assert.deepEqual(nba.closing.lines, stake.NBA.matches[0].hdLines);
+  const row = Core.buildLedger([PICKS[3]], results.games)[0];
+  assert.equal(row.odds, 1.4);   // 魔術 +6.5 副盤價
+  const plain = await S.settle({ picks: [PICKS[3]], results: { games: {} }, schedule: schedule(), stake: fx.stake, now: NOW, official: official() });
+  assert.equal(plain.results.games['NBA_20261014_CLE@ORL'].closing.lines, undefined);
+});
