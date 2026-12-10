@@ -26,7 +26,7 @@ test('decide：NBA 兩人同邊沒人反對 → 押、帶 Stake 現價與市場�
     feeds: { NBA: { stake: nbaFeed } }, deps });
   assert.deepEqual([dec.a.tier, dec.a.side, dec.q.pick.market, dec.q.odds], ['bet', 'home', 'ML', 1.52]);
   assert.equal(dec.move.team, 'home');
-  assert.equal(dec.move.pp, Math.round((1 / 1.52 - 1 / 1.55) * 1000) / 10);
+  assert.equal(dec.move.pp, 1.3);   // 2026-12-11 起用去水換算勝率：61.7%→63.1%
   const frozen = Advice.freeze(dec, 'T');
   assert.deepEqual([frozen.tier, frozen.side, frozen.market, frozen.line, frozen.odds, frozen.by], ['bet', 'home', 'ML', 0, 1.52, 'analysts']);
   assert.ok(Advice.sameAdvice(frozen, Object.assign({}, frozen, { at: 'U' })));

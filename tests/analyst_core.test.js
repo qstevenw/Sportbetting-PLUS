@@ -496,3 +496,54 @@ test('單人反對分人看：主跟的人單人反對且過去單人反對有�
   const c = core.adviseGame({ picks: today([['APE', 'away'], ['BOOKIE', 'home'], ['MONEY', 'home']]), core: 'BOOKIE', ann: history('APE', ['BOOKIE', 'MONEY'], 4, 4, { prefix: 'C' }) });
   assert.notEqual(c.reason.slice(0, 3), 'APE');
 });
+
+test('mlMoveOf：Stake 獨贏去水勝率開盤→現在；≥2.5 點＝大幅（12/11 藍調@猛瑪象 2.9、油人@軍刀 2.2）', () => {
+  assert.deepEqual(core.mlMoveOf({ away: 2.02, home: 1.77 }, { away: 2.16, home: 1.68 }), { team: 'home', pp: 2.9, fav: 'home', big: true });
+  assert.deepEqual(core.mlMoveOf({ away: 1.84, home: 1.94 }, { away: 1.76, home: 2.03 }), { team: 'away', pp: 2.2, fav: 'away', big: false });
+  assert.equal(core.mlMoveOf(null, { away: 1.8, home: 2 }), null);
+  assert.equal(core.mlMoveOf({ away: 1.8, home: 2 }, { away: 0, home: 2 }), null);
+});
+
+test('bigMoveStance：轉向那隊人數不輸對面＝backed；對面人多（含這邊沒人）＝against', () => {
+  const st = (on, off) => core.bigMoveStance([...Array(on).fill({ side: 'home' }), ...Array(off).fill({ side: 'away' })], 'home');
+  assert.equal(st(3, 1).group, 'backed');
+  assert.equal(st(1, 1).group, 'backed');
+  assert.equal(st(1, 0).group, 'backed');
+  assert.equal(st(1, 2).group, 'against');
+  assert.equal(st(0, 2).group, 'against');
+  assert.equal(st(0, 0).group, 'none');
+});
+
+test('bigMoveRecord：用 mlOpen＋收盤獨贏分組，押轉向那隊獨贏的戰績', () => {
+  const ann = history('APE', ['BOOKIE'], 5, 3);   // APE 押客、BOOKIE 押主（1:1）；客勝 3／5
+  const games = {};
+  for (let i = 0; i < 5; i++) games[`H${i}`] = { final: true, awayScore: i < 3 ? 3 : 1, homeScore: i < 3 ? 1 : 3, mlOpen: { away: 2.0, home: 1.85 }, closing: { ml: { away: 1.8, home: 2.05 } } };
+  delete games.H4.mlOpen;   // 沒有開盤 → 不算
+  const r = core.bigMoveRecord(ann, games);
+  assert.deepEqual(Object.keys(r), ['fav|backed']);
+  assert.deepEqual([r['fav|backed'].n, r['fav|backed'].win], [4, 3]);
+  assert.equal(r['fav|backed'].roi, 0.35);   // (0.8×3 − 1) ÷ 4
+});
+
+test('advice：大幅轉向熱門＋熱門人數不輸對面、同組過去 ≥20 場報酬為正 → 押熱門獨贏（優先於單人反對）', () => {
+  const picks = today([['APE', 'home'], ['SNIPER', 'home'], ['MONEY', 'home'], ['BOOKIE', 'away', 'SPREAD', 1.5]]);
+  const bigMove = { team: 'home', pp: 2.9, fav: 'home', big: true };
+  const rec = { 'fav|backed': { n: 65, win: 54, profit: 18.7, roi: 0.287 }, 'fav|against': { n: 23, win: 11, profit: -4.7, roi: -0.203 } };
+  const a = core.adviseGame({ picks, core: 'BOOKIE', ann: [], bigMove, bigMoveRec: rec });
+  assert.deepEqual([a.tier, a.side, a.by, a.follow], ['bet', 'home', 'bigMove', 'against']);
+  assert.match(a.reason, /大幅轉向熱門（\+2\.9 點）、熱門那邊 3:1/);
+  assert.deepEqual(core.advicePick(a, picks), { market: 'ML', line: 0 });
+  // 同組不到 20 場 → 不用這條
+  const few = core.adviseGame({ picks, core: 'BOOKIE', ann: [], bigMove, bigMoveRec: { 'fav|backed': { n: 12, win: 10, profit: 5, roi: 0.4 } } });
+  assert.notEqual(few.by, 'bigMove');
+  assert.equal(few.ev.bigMove.key, 'fav|backed');
+  // 熱門人少（1:2）→ 不押熱門，照分析師規則並註明不採用
+  const against = core.adviseGame({ picks: today([['APE', 'home'], ['SNIPER', 'away'], ['BOOKIE', 'away']]), core: 'BOOKIE', ann: [], bigMove, bigMoveRec: rec });
+  assert.equal(against.by, 'analysts');
+  assert.equal(against.side, 'away');
+  assert.match(against.reason, /大幅轉向熱門但對面人多（過去 11\/23、報酬 -20%）→ 不採用/);
+  // 沒到大幅 → 不影響
+  const small = core.adviseGame({ picks, core: 'BOOKIE', ann: [], bigMove: { team: 'home', pp: 2.2, fav: 'home', big: false }, bigMoveRec: rec });
+  assert.notEqual(small.by, 'bigMove');
+  assert.equal(small.ev.bigMove, undefined);
+});

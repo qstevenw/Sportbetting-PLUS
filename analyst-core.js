@@ -389,6 +389,11 @@
   const ADVICE_MIN_N = 5;
   const ADVICE_LONE_MIN = 10;
   const SPOT_HD_MIN_N = 20;
+  /* 2026-12-11 獨贏大幅轉向（使用者：「大幅轉向+熱門有分析師推要加，大幅轉向本身就是一種訊號，也要加」）：
+       9/30～12/10 冰球 88 場大幅轉向熱門：熱門贏 74%（隱含 60%）；熱門那邊人數不輸對面 65 場 83%、+29%；
+       對面人多 23 場 48%、−20%。轉向冷門 17 場太少，先只記錄。規則用同組過去戰績自己決定（≥20 場、報酬為正才押）。 */
+  const BIG_MOVE_PP = 2.5;
+  const BIG_MOVE_MIN_N = 20;
   const SPOT_HD_EDGE = 0.03;
   const ADVICE_EDGE = 0.05;
 
@@ -606,6 +611,42 @@
     const nf = list.filter((p) => p.side === spot.fav).length;
     return nf >= 1 && nf >= list.length - nf;
   }
+  // 冰球獨贏大幅轉向（2026-12-11）：Stake 獨贏去水換算勝率，開盤→現在（收盤）升 ≥2.5 個百分點＝大幅（同 nhl.html 卡片標籤）。
+  // team＝勝率升的那隊、fav＝現在的獨贏熱門；pp 無條件捨去到 0.1，pp ≥ 2.5 ⇔ 大幅
+  function noVigAway(x) { const a = Number(x && x.away); const h = Number(x && x.home); return a > 1 && h > 1 ? (1 / a) / (1 / a + 1 / h) : null; }
+  function mlMoveOf(open, now) {
+    const p0 = noVigAway(open); const p1 = noVigAway(now);
+    if (p0 == null || p1 == null) return null;
+    const mv = (p1 - p0) * 100;
+    const a = Number(now.away); const h = Number(now.home);
+    const pp = Math.floor(Math.abs(mv) * 10 + 1e-9) / 10;
+    return { team: mv >= 0 ? 'away' : 'home', pp, fav: a < h ? 'away' : h < a ? 'home' : null, big: pp >= BIG_MOVE_PP };
+  }
+  // 分析師站哪邊（同 spotBacked）：on＝押轉向那隊、off＝押另一邊；backed＝這邊有人且人數不輸對面、against＝對面人多（含這邊沒人）
+  function bigMoveStance(list, team) {
+    const on = list.filter((p) => p.side === team).length; const off = list.length - on;
+    return { on, off, group: !list.length ? 'none' : on >= 1 && on >= off ? 'backed' : 'against' };
+  }
+  const bigMoveKey = (move, stance) => `${move.team === move.fav ? 'fav' : 'dog'}|${stance.group}`;
+  // 過去的大幅轉向場（開盤＝games[id].mlOpen、收盤＝closing.ml）：分 轉向熱門/冷門 × 有人推/對面人多，押轉向那隊獨贏的戰績
+  function bigMoveRecord(annotated, games) {
+    const rec = {};
+    for (const [id, list] of groupByGame(annotated)) {
+      const g = games && games[id];
+      if (!g || !g.final || g.awayScore == null || g.homeScore == null) continue;
+      const close = g.closing && g.closing.ml;
+      const mv = mlMoveOf(g.mlOpen, close);
+      if (!mv || !mv.big || !mv.fav) continue;
+      const k = bigMoveKey(mv, bigMoveStance(list, mv.team));
+      const c = rec[k] || (rec[k] = { n: 0, win: 0, profit: 0, roi: null });
+      const margin = (mv.team === 'away' ? 1 : -1) * (Number(g.awayScore) - Number(g.homeScore));
+      c.n++;
+      if (margin > 0) { c.win++; c.profit += Number(close[mv.team]) - 1; } else c.profit -= 1;
+      c.roi = Math.round((c.profit / c.n) * 1000) / 1000;
+    }
+    return rec;
+  }
+
   // 歷史：games＝officialId → 比賽（closing＝收盤快照、awayScore/homeScore/final）；只算「讓分價低於冷門獨贏」的場
   function spotRecord(annotated, games) {
     const cell = () => ({ n: 0, win: 0, mlP: 0, cover: 0, hdP: 0 });
@@ -649,7 +690,8 @@
   // anomaly＝{ cls, hdFav } 或 null；anomRecs＝{ convBoth, convOne }（anomalyRecord 結果，可缺）
   // lineMove＝NBA 今天 Stake 開盤→現在 { openFav, openLine, closeFav, closeLine }（fav 為 'away'|'home'）；core＝null＝不設主跟（NBA）
   // lineMoves＝NBA 三平台 { stake, bet365, taiwan }（規則 5b）；shrinkRec＝lineMoveRecord(…, 'shrink2')（可缺）
-  function adviseGame({ picks = [], core = 'BOOKIE', ann = [], anomaly = null, anomRecs = {}, lineMove = null, lineRec = null, lineMoves = null, shrinkRec = null, spot = null, spotRec = null } = {}) {
+  // bigMove＝冰球 mlMoveOf(開盤, 現在)；bigMoveRec＝bigMoveRecord(ann, games)（可缺）
+  function adviseGame({ picks = [], core = 'BOOKIE', ann = [], anomaly = null, anomRecs = {}, lineMove = null, lineRec = null, lineMoves = null, shrinkRec = null, spot = null, spotRec = null, bigMove = null, bigMoveRec = null } = {}) {
     const sideOf = (s) => picks.filter((p) => p.side === s);
     const away = sideOf('away'); const home = sideOf('home');
     const corePick = picks.find((p) => p.analyst === core) || null;
@@ -682,6 +724,21 @@
     const convOneOn = rule === 'convOne' && anomaly.hdFav && anomBacked(rule, anomaly.hdFav, picks);
     if (spot && spot.cheap && !convOneOn && spotBacked(spot, picks)) {
       return out('bet', spot.fav, `熱門讓分 ${spot.favHd} 比冷門獨贏 ${spot.dogMl} 低、熱門那邊人數不少 → 押熱門`, { by: 'spot' });
+    }
+
+    // 獨贏大幅轉向（2026-12-11）：看「轉向熱門／冷門 × 轉向那隊有人推且人數不輸對面／對面人多」同組過去的戰績；
+    // 有人推那組過去 ≥20 場、押那隊獨贏報酬為正 → 押那隊獨贏（排在單人反對等分析師規則前面）；對面人多那組報酬為負 → 註明不採用
+    let bigMoveNote = '';
+    if (bigMove && bigMove.big && bigMove.fav) {
+      const st = bigMoveStance(picks, bigMove.team); const key = bigMoveKey(bigMove, st);
+      const rec = (bigMoveRec && bigMoveRec[key]) || null;
+      const who = bigMove.team === bigMove.fav ? '熱門' : '冷門';
+      ev.bigMove = Object.assign({ stance: st, key, rec }, bigMove);
+      const recTxt = rec ? `過去 ${rec.win}/${rec.n}、報酬 ${rec.roi >= 0 ? '+' : ''}${Math.round(rec.roi * 100)}%` : '過去沒有紀錄';
+      if (st.group === 'backed' && !convOneOn && rec && rec.n >= BIG_MOVE_MIN_N && rec.roi > 0) {
+        return out('bet', bigMove.team, `大幅轉向${who}（+${bigMove.pp} 點）、${who}那邊 ${st.on}:${st.off} 人數不輸對面：${recTxt} → 押${who}獨贏`, { by: 'bigMove' });
+      }
+      if (st.group === 'against' && rec && rec.n >= ADVICE_MIN_N && rec.roi < 0) bigMoveNote = `；大幅轉向${who}但對面人多（${recTxt}）→ 不採用`;
     }
 
     // 分析師規則（只分押／跳過）
@@ -742,7 +799,7 @@
       if (base.side === other && base.tier === 'bet') return out(base.tier, other, `${base.reason}；收斂·只有一家對調也指向這邊`, { by: 'both' });
       return out('bet', other, '收斂·只有一家對調、另一邊人數不少 → 押另一邊', { by: 'anomaly', analystView: base });
     }
-    return out(base.tier, base.side, base.reason, { by: 'analysts' });
+    return out(base.tier, base.side, base.reason + bigMoveNote, { by: 'analysts' });
   }
 
   // 建議的盤口：跟主跟的人＝他的盤口；否則用那邊最多人押的盤口；沒人押那邊＝ML（收斂·只有一家＝受讓）
@@ -753,7 +810,7 @@
     // 冰球價差：主推獨贏、附熱門 −1.5（兩種整季報酬差不多，獨贏起伏較小）
     if (advice.by === 'spot' && advice.ev && advice.ev.spot) return { market: 'ML', line: 0, alt: { market: 'SPREAD', line: advice.ev.spot.favLine, ok: !!(advice.ev.spot.verdict && advice.ev.spot.verdict.ok) } };
     // NBA 讓分加深：熱門會贏但常贏不夠讓分（讓方過盤 12/26）→ 一律獨贏
-    if (advice.by === 'lineMove' || advice.by === 'lineShrink') return { market: 'ML', line: 0 };   // 至少兩家縮小（2026-12-03）同樣押熱門獨贏
+    if (advice.by === 'lineMove' || advice.by === 'lineShrink' || advice.by === 'bigMove') return { market: 'ML', line: 0 };   // 至少兩家縮小（2026-12-03）、冰球獨贏大幅轉向（2026-12-11）同樣押獨贏
     if (advice.corePick && advice.corePick.side === advice.side) return { market: advice.corePick.market, line: pickLine(advice.corePick) };
     const same = picks.filter((p) => p.side === advice.side);
     if (same.length) {
@@ -774,7 +831,7 @@
   }
 
   return {
-    lineMoveOf, lineMoveGroup, lineMoveRecord, lineShrinkOf, LINE_PLATFORMS, dogMlAdjust, LINE_GROUP_TXT, priceSpot, spotBacked, spotRecord, SPOT_HD_GAP,
+    lineMoveOf, lineMoveGroup, lineMoveRecord, lineShrinkOf, mlMoveOf, bigMoveStance, bigMoveRecord, BIG_MOVE_PP, BIG_MOVE_MIN_N, LINE_PLATFORMS, dogMlAdjust, LINE_GROUP_TXT, priceSpot, spotBacked, spotRecord, SPOT_HD_GAP,
     groupClash, headToHead, edgeSign, adviseGame, advicePick, anomClassify, anomEvidenceFromSnap, anomBestSnap, anomSnapScore,
     anomLabel, anomRule, anomalyRecord, anomTarget, anomBacked, loneRecord, spotHdVerdict, ADVICE_MIN_N, ADVICE_LONE_MIN,
     ANALYSTS, WATCH, REVISERS, LAYERS, SCENARIOS: Object.keys(SCENARIOS), sideIndex, duel, marketKind,

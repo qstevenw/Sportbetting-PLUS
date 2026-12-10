@@ -85,6 +85,14 @@ function stakeClosing(league, g, feed) {
   };
 }
 
+// 冰球 Stake 獨贏開盤（markets.ml.open）：{ away, home, source }；開盤固定，抓到一次就不再改
+function stakeOpenMl(g, feed) {
+  if (!feed) return null;
+  const hit = NhlStake.findStakeGame(feed, { date: g.date, time: g.time, away: g.away, home: g.home });
+  const o = hit && hit.open && hit.open.ml;
+  return o && Number(o.away) > 1 && Number(o.home) > 1 ? { away: Number(o.away), home: Number(o.home), source: 'stake' } : null;
+}
+
 /* ---------- 官方核對 ---------- */
 async function fetchJson(url) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
@@ -164,6 +172,7 @@ async function settle({ picks, results, schedule, stake, now = Date.now(), offic
     if (!base.startMs) base.startMs = startMs(base);
     const entry = { ...(prev || {}), league, officialId: id, date: base.date, time: base.time, away: base.away, home: base.home };
     if (entry.closing === undefined && now >= base.startMs) entry.closing = stakeClosing(league, base, stake[league]) || null;
+    if (league === 'NHL' && !entry.mlOpen) { const o = stakeOpenMl(base, stake.NHL); if (o) entry.mlOpen = o; }   // 獨贏開盤（2026-12-11，算大幅轉向用）
     if (g && g.finished) {
       const check = compareOfficial(league, g, await official(league, g, cache));
       entry.officialCheck = check.status;
@@ -195,7 +204,7 @@ function adviceSnapshots({ picks, results, schedule, feeds, history, now = Date.
       const rows = Core.filterRows(ledger, { league, phases: DEFAULT_PHASES, to: addDays(date, -1) })
         .filter((r) => !Core.WATCH.includes(r.analyst) && !ADVICE_IGNORE.includes(r.analyst));
       const ann = Core.annotateContexts(rows);
-      ctxCache.set(k, { ann, spotRec: league === 'NHL' ? Core.spotRecord(ann, games) : null });
+      ctxCache.set(k, { ann, spotRec: league === 'NHL' ? Core.spotRecord(ann, games) : null, bigMoveRec: league === 'NHL' ? Core.bigMoveRecord(ann, games) : null });
     }
     return ctxCache.get(k);
   };

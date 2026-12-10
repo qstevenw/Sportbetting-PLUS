@@ -149,13 +149,12 @@
       const first = m && (m.history || []).find((h) => h && h.moneyline && Number(h.moneyline.away) > 1);
       if (m && first && m.moneyline) stake = { open: pair(first.moneyline.away, first.moneyline.home), now: pair(m.moneyline.away, m.moneyline.home) };
     }
-    const shift = (x) => (x && x.open && x.now ? { away: 1 / x.now.away - 1 / x.open.away, home: 1 / x.now.home - 1 / x.open.home } : null);
-    const s = shift(stake); const b = shift(bet365);
-    if (!s) return null;
-    const team = s.away >= s.home ? 'away' : 'home';   // 換算勝率變高的那隊
-    const pp = Math.round(s[team] * 1000) / 10;
-    const bpp = b ? Math.round(b[team] * 1000) / 10 : null;
-    return { stake, bet365, team, pp, bpp, big: pp >= 2.5, onlyStake: pp >= 2.5 && bpp != null && Math.abs(bpp) < 1 };
+    // 2026-12-11 起改用去水換算勝率（同 nhl.html 卡片「大幅轉向看好」）：team＝勝率升的那隊、pp＝升幾個百分點、fav＝現在的獨贏熱門
+    const sm = stake && stake.open && stake.now ? deps.Core.mlMoveOf(stake.open, stake.now) : null;
+    if (!sm) return null;
+    const bm = bet365 && bet365.open && bet365.now ? deps.Core.mlMoveOf(bet365.open, bet365.now) : null;
+    const bpp = bm ? (bm.team === sm.team ? bm.pp : -bm.pp) : null;
+    return { stake, bet365, team: sm.team, pp: sm.pp, bpp, fav: sm.fav, big: sm.big, onlyStake: sm.big && bpp != null && Math.abs(bpp) < 1 };
   }
 
   // 建議盤口的價：Stake 現價（開賽後用收盤）；受讓盤已不在主盤（隊伍變讓分方）就改 ML
@@ -172,7 +171,7 @@
   }
 
   // 單場判斷。all＝每位分析師這場的主帳票（表單優先、沒有才 LOTTO，已排除觀察名單）；ignored(a)＝⚙ 忽略；core＝主跟（NBA 傳 null）
-  // L＝{ ann, anomRecs, lineRec, spotRec }（同聯盟、到前一天為止）
+  // L＝{ ann, anomRecs, lineRec, spotRec, bigMoveRec }（同聯盟、到前一天為止）
   function decide({ g, all, ignored = () => false, core, L, feeds, docs = null, deps }) {
     const { Core } = deps;
     const live = all.filter((p) => !ignored(p.analyst));
@@ -181,8 +180,10 @@
     const lineMoves = nbaLineMoves(g, feeds, docs, deps);
     const snap = stakeSnapshot(g.league, g, feeds, deps) || g.closing || null;
     const spot = g.league === 'NHL' ? Core.priceSpot(snap) : null;
+    const move = marketMove(g, feeds, deps);
     let a = Core.adviseGame({ picks: live, core, ann: L.ann, anomaly, anomRecs: L.anomRecs || {}, lineMove, lineRec: L.lineRec || null,
-      lineMoves, shrinkRec: L.shrinkRec || null, spot, spotRec: L.spotRec || null });
+      lineMoves, shrinkRec: L.shrinkRec || null, spot, spotRec: L.spotRec || null,
+      bigMove: g.league === 'NHL' ? move : null, bigMoveRec: L.bigMoveRec || null });
     let q = null; let alt = null; let note = '';
     if (a.side) {
       const fallback = { market: 'SPREAD', line: defaultSpreadLine(g.league, snap, a.side) || 1.5 };
@@ -195,7 +196,7 @@
       }
       if (!a.side) q = null;
     }
-    return { a, live, q, alt, note, snap, spot, lineMove, lineMoves, anomaly, move: marketMove(g, feeds, deps) };
+    return { a, live, q, alt, note, snap, spot, lineMove, lineMoves, anomaly, move };
   }
 
   // 存檔用（結算檔每場的 advice）：開賽前每輪覆蓋、開賽後不再改

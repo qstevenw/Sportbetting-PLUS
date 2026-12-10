@@ -288,8 +288,8 @@
 <footer id="summary"></footer>
 <div id="toast"></div>
 
-<script src="./analyst-core.js?v=20261203sh1"></script>
-<script src="./analyst-advice.js?v=20261203sh1"></script>
+<script src="./analyst-core.js?v=20261211bm1"></script>
+<script src="./analyst-advice.js?v=20261211bm1"></script>
 <script src="./nhl_stake_core.js?v=20261004total2"></script>
 <script src="./nhl_bet365_core.js?v=20261004total2"></script>
 <script>
@@ -1095,7 +1095,8 @@
       shrinkRec = Core.lineMoveRecord(ann, sl, 'shrink2');
     }
     const spotRec = league === 'NHL' ? Core.spotRecord(ann, GAMES) : null;   // GAMES＝statsLedger() 合併的比賽（含收盤價）
-    ADV_IDX = { key, ann, anomRecs, lineRec, shrinkRec, spotRec };
+    const bigMoveRec = league === 'NHL' ? Core.bigMoveRecord(ann, GAMES) : null;   // 獨贏大幅轉向（2026-12-11；開盤＝結算檔 mlOpen）
+    ADV_IDX = { key, ann, anomRecs, lineRec, shrinkRec, spotRec, bigMoveRec };
     return ADV_IDX;
   }
 
@@ -1211,7 +1212,9 @@
       const both = (x) => `${esc(team(move.team))} ${mv(x, move.team)}、${esc(team(opp(move.team)))} ${mv(x, opp(move.team))}`;
       const bOk = move.bet365 && move.bet365.open && move.bet365.now;
       const t = `Stake ${both(move.stake)}（${esc(team(move.team))} 勝率 +${move.pp} 點）${bOk ? ` · BET365 ${move.bpp != null && Math.abs(move.bpp) < 0.5 ? '沒動' : both(move.bet365)}` : ''}`;
-      evh += line(move.big ? '轉向' : '獨贏', t, '只顯示，不影響判斷');
+      const bmv = a.ev.bigMove;   // 冰球大幅轉向（2026-12-11 起列入判斷）：轉向那隊 vs 對面的人數、同組過去戰績
+      const bTxt = bmv ? `${bmv.team === bmv.fav ? '熱門' : '冷門'} ${bmv.stance.on}:${bmv.stance.off} · 同組過去 ${bmv.rec ? `${bmv.rec.win}/${bmv.rec.n} ${bmv.rec.roi >= 0 ? '+' : ''}${Math.round(bmv.rec.roi * 100)}%` : '—'}` : '';
+      evh += line(move.big ? '轉向' : '獨贏', t, bmv ? bTxt : move.big ? '' : '沒到大幅（2.5 點），不影響判斷');
     }
     if (a.ev.clash) {
       const c = a.ev.clash;
@@ -1273,7 +1276,7 @@
     if (!table) return `<span class="arec" data-advrec="1" title="系統戰績（存檔判斷，自 ${rec.since.slice(5).replace('-', '/')}）">📒 ${short(lg)}</span>`;
     let h = '';
     {
-      const RULE = { anomaly: '異常', both: '異常＋分析師', spot: '價差', lineMove: '加深', lineShrink: '縮小', analysts: '分析師' };   // both＝分析師判斷與「收斂·只有一家對調」同方向
+      const RULE = { anomaly: '異常', both: '異常＋分析師', spot: '價差', lineMove: '加深', lineShrink: '縮小', bigMove: '大幅轉向', analysts: '分析師' };   // both＝分析師判斷與「收斂·只有一家對調」同方向
       h += `<div class="aev arec-tbl">${Object.entries(rec.byLeague).map(([k, c]) => `<div class="evl"><span class="evk">${k}</span><span>${fmt(c)}${c.skip ? ` · ⏭ ${c.skip}` : ''}</span></div>`).join('')}
         ${Object.entries(rec.byRule).map(([k, c]) => `<div class="evl"><span class="evk">${RULE[k] || k}</span><span>${fmt(c)}</span></div>`).join('')}
         ${rec.alt.ok.n || rec.alt.no.n ? `<div class="evl"><span class="evk">−1.5</span><span>可加 ${fmt(rec.alt.ok)}</span></div>` : ''}
