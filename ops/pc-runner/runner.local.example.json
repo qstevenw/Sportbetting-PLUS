@@ -1,0 +1,4 @@
+{
+  "host": "ubuntu@<oracle-host-address>",
+  "key": "D:/path/to/ssh_private_key"
+}

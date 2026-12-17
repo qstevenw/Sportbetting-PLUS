@@ -3,3 +3,5 @@ __pycache__/
 node_modules/
 .venv/
 .ops_state/
+# PC runner: host address + key path stay on the PC only (this repo is public on GitHub)
+ops/pc-runner/runner.local.json
