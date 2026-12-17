@@ -519,6 +519,7 @@
       if (r.review) g.final = false;
       byId.set(id, g);
     }
+    for (const g of byId.values()) applyManual(g);
     return [...byId.values()].sort((a, b) => a.startMs - b.startMs);
   }
   function mainPick(analyst, officialId) { return findPick(analyst, officialId, 'card') || findPick(analyst, officialId, 'lotto'); }
@@ -623,7 +624,7 @@
         : '<div class="legend">左鍵＝表單、右鍵（手機長按）＝LOTTO；各點 1 下 ML、2 下讓分、3 下取消｜只有 LOTTO＝淺黃</div>')
       + games.map((g) => {
         const snap = stakeSnapshot(g.league, g) || g.closing;
-        const state = g.review ? '⚠ 待核對' : g.final ? (g.officialCheck === 'ok' ? '完賽 ✔官方' : '完賽') : Date.now() >= g.startMs ? '進行中' : '';
+        const state = g.review ? '⚠ 待核對' : g.final ? (g.manual ? '完賽（手動）' : g.officialCheck === 'ok' ? '完賽 ✔官方' : '完賽') : Date.now() >= g.startMs ? '進行中' : '';
         return `<div class="game"><div class="gtime"><b>${esc(g.time)}</b>${state}</div>${teamButton(g, 'away', snap)}${teamButton(g, 'home', snap)}${infoCell(g)}</div>`;
       }).join('');
     $('list').insertAdjacentHTML('beforeend', renderAdvice(games));
@@ -683,6 +684,10 @@
       if (g) games[p.officialId] = Object.assign({}, g);
     }
     for (const [id, r] of Object.entries(RESULTS)) games[id] = Object.assign({}, games[id] || {}, r, r.review ? { final: false } : {});
+    for (const id of manualIds()) {
+      const g = games[id] || (() => { const lg = manualOf(id).league; const x = DATA[lg] && DATA[lg].games.find((y) => y.officialId === id); return x ? Object.assign({}, x) : null; })();
+      if (g) games[id] = applyManual(Object.assign({}, g));
+    }
     GAMES = games;
     return Core.buildLedger(Core.mergePicks(HISTORY ? HISTORY.picks : [], live), games);
   }
@@ -1035,13 +1040,29 @@
 
   // 冰球頁存在這台裝置的 doc（同網域 localStorage）：手動異常標記、賽前快照、讓分方紀錄 → 異常歷史
   const NHL_DOC_KEY = 'sportbetting_nhl_doc_v1';
-  let NHLDOC = { ver: 0, items: new Map(), games: new Map(), labels: new Map(), found: false };
+  let NHLDOC = { ver: 0, items: new Map(), games: new Map(), labels: new Map(), manual: new Map(), found: false };
+  // 2026-12-17 使用者：「手動結算也要同步到分析頁」→ 冰球／籃球頁手動結算的比分優先（同冰球頁「手動覆蓋優先」）
+  function manualScore(it, league) {
+    const s = it && it.settled;
+    if (!s || !s.manual || s.awayScore == null || s.homeScore == null) return null;
+    const a = Number(s.awayScore); const h = Number(s.homeScore);
+    return Number.isFinite(a) && Number.isFinite(h) ? { league, awayScore: a, homeScore: h } : null;
+  }
+  const manualSig = (m) => [...m].map(([k, v]) => `${k}:${v.awayScore}-${v.homeScore}`).sort().join(',');
+  const manualOf = (id) => (NHLDOC.manual && NHLDOC.manual.get(id)) || (NBADOC.manual && NBADOC.manual.get(id)) || null;
+  const manualIds = () => [...(NHLDOC.manual || new Map()).keys(), ...(NBADOC.manual || new Map()).keys()];
+  function applyManual(g) {
+    const m = g && manualOf(g.officialId);
+    if (m) Object.assign(g, { awayScore: m.awayScore, homeScore: m.homeScore, final: true, review: null, manual: true });
+    return g;
+  }
   function readNhlDoc() {
     const d = readJson(NHL_DOC_KEY);
-    const items = new Map(); const recs = new Map(); const labels = new Map();
+    const items = new Map(); const recs = new Map(); const labels = new Map(); const manual = new Map();
     if (d && d.boards) {
       for (const g of d.games || []) if (g && g.sid) recs.set(g.sid, g);
       for (const b of Object.values(d.boards)) for (const it of (b && b.items) || []) if (it && it.id) items.set(it.id, it);
+      for (const [id, it] of items) { const m = manualScore(it, 'NHL'); if (m) manual.set(id, m); }
       for (const [id, it] of items) {
         if (!it.settled || it.settled.awayScore == null) continue;
         const rec = recs.get(id); if (!rec || !rec.hdFav) continue;
@@ -1050,26 +1071,27 @@
         if (cls) labels.set(id, { cls, hdFav: rec.hdFav });
       }
     }
-    const sig = `${items.size}|${labels.size}|${[...labels.values()].map((l) => Core.anomRule(l.cls) || '').join('')}`;
-    if (sig !== NHLDOC.sig) NHLDOC = { ver: NHLDOC.ver + 1, sig, items, games: recs, labels, found: !!(d && d.boards) };
+    const sig = `${items.size}|${labels.size}|${[...labels.values()].map((l) => Core.anomRule(l.cls) || '').join('')}|${manualSig(manual)}`;
+    if (sig !== NHLDOC.sig) NHLDOC = { ver: NHLDOC.ver + 1, sig, items, games: recs, labels, manual, found: !!(d && d.boards) };
   }
   // 籃球頁存在這台裝置的 doc：已結算場的 lineSnap.stake（開盤→收盤）→ 讓分級距歷史
   const NBA_DOC_KEY = 'sportbetting_nba_doc_v1';
-  let NBADOC = { ver: 0, labels: new Map(), items: new Map(), found: false };
+  let NBADOC = { ver: 0, labels: new Map(), items: new Map(), manual: new Map(), found: false };
   function readNbaDoc() {
     const d = readJson(NBA_DOC_KEY);
-    const labels = new Map(); const items = new Map();
+    const labels = new Map(); const items = new Map(); const manual = new Map();
     if (d && d.boards) {
       for (const b of Object.values(d.boards)) for (const it of (b && b.items) || []) {
         if (!it || !it.id) continue;
         items.set(it.id, it);
+        const m = manualScore(it, 'NBA'); if (m) manual.set(it.id, m);
         const L = it.settled && it.settled.awayScore != null && it.lineSnap && it.lineSnap.stake;
         const group = Core.lineMoveGroup(L);
         if (group) labels.set(it.id, { group, fav: L.closeFav });
       }
     }
-    const sig = `${items.size}|${labels.size}`;
-    if (sig !== NBADOC.sig) NBADOC = { ver: NBADOC.ver + 1, sig, labels, items, found: !!(d && d.boards) };
+    const sig = `${items.size}|${labels.size}|${manualSig(manual)}`;
+    if (sig !== NBADOC.sig) NBADOC = { ver: NBADOC.ver + 1, sig, labels, items, manual, found: !!(d && d.boards) };
   }
   const advDocs = () => ({ nhl: NHLDOC, nba: NBADOC });   // 這台裝置的冰球／籃球頁紀錄（手動異常標記、讓分快照）
 
@@ -1077,7 +1099,7 @@
   let ADV_IDX = null;
   function adviceIndex(league, beforeDate) {
     if (!HISTORY) return null;
-    const settledLive = Core.livePicks(picks).filter((p) => RESULTS[p.officialId] && RESULTS[p.officialId].final).length;
+    const settledLive = Core.livePicks(picks).filter((p) => (RESULTS[p.officialId] && RESULTS[p.officialId].final) || manualOf(p.officialId)).length;
     const key = [league, RESULTS_VER, settledLive, beforeDate, (adv.ignore || []).join('+'), advCore(), NHLDOC.ver, NBADOC.ver].join('|');
     if (ADV_IDX && ADV_IDX.key === key) return ADV_IDX;
     const rows = mainOnly(Core.filterRows(statsLedger(), { league, phases: DEFAULT_PHASES, to: addDays(beforeDate, -1) })).filter((r) => !ignored(r.analyst));
@@ -1441,6 +1463,12 @@
     } finally { refreshing = false; }
   }
   setInterval(refreshData, 5 * 60 * 1000);
+  window.addEventListener('storage', (e) => {
+    if (e.key !== NHL_DOC_KEY && e.key !== NBA_DOC_KEY) return;
+    const v = NHLDOC.ver + NBADOC.ver;
+    readNhlDoc(); readNbaDoc();
+    if (NHLDOC.ver + NBADOC.ver !== v) { const box = $('list'); const keep = box.scrollTop; render(); box.scrollTop = keep; }
+  });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshData(); });
   boot();
 })();

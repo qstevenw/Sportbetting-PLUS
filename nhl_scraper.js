@@ -11,6 +11,7 @@ const cheerio = require('cheerio');
 const { fetchText, shutdown } = require('./sidecar_client.js');
 const { parseDay } = require('./nba_lab/wnba_pull_ps.js');
 const { resolveHandicap } = require('./playsport_scraper.js');
+const { finalizeFromNhlApi, keepFinished } = require('./nhl_final_check.js');   // 2026-12-17 點球／延長卡「進行中」
 
 const OUT = path.join('data', 'nhl_pregame.json');
 const SERIES = path.join('data', 'nhl_lottery_series.json');
@@ -254,6 +255,9 @@ async function run() {
   }
   const previousFile = loadJSON(OUT, { games: [] });
   stabilizeIds(all, previousFile.games);
+  { const kept = keepFinished(all, previousFile.games); if (kept) console.log(`保留上一份已完賽 ${kept} 場（玩運彩回報未完賽）`); }
+  try { const n = await finalizeFromNhlApi(all, { log: console.log }); if (n) console.log(`NHL 官方補完賽 ${n} 場`); }
+  catch (error) { console.log(`NHL 官方補完賽失敗：${error.message}`); }
   const merged = mergeGames(previousFile.games, all, new Set([twoDaysAgo, yesterday, today, tomorrow]), twDate(-KEEP_DAYS));
   const seriesChanged = recordSeries(all, observedAt);
   saveAtomic(OUT, { updated: observedAt, seasonStart: SEASON_START, count: merged.length, rules: { pregameIncludesOvertimeAndShootout: true }, games: merged });
