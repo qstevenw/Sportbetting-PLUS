@@ -111,7 +111,8 @@ jobs:
           echo "傳回主機 $sent 個檔案"
       - name: Stake 單節大小盤（只抓開賽前；接著主機的日檔抓，傳回主機合併、不覆蓋）
         # 2026-12-21 使用者：電腦斷線要改由 GitHub 雲端抓。這裡抓的盤口列帶 src:"github"。
-        if: ${{ inputs.quarters == 'true' }}
+        # !cancelled()：前面 Stake／bet365 哪一步失敗都照樣抓單節盤（電腦整台離線時同一輪會一起跑）
+        if: ${{ !cancelled() && inputs.quarters == 'true' }}
         env:
           HOST: ${{ secrets.ORACLE_HOST }}
           QUARTERS_SRC: github
