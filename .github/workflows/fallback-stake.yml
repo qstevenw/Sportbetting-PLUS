@@ -5,6 +5,14 @@ name: fallback-stake
 on:
   workflow_dispatch:
     inputs:
+      stake:
+        description: 'false＝這輪不抓 Stake 冰球／籃球（電腦只有單節盤沒回報時）'
+        required: false
+        default: 'true'
+      quarters:
+        description: 'true＝抓 Stake NBA 單節大小盤（只抓開賽前；電腦 SBP-Local-Stake-Quarters 超過 25 分沒回報時，約 15 分一次）'
+        required: false
+        default: 'false'
       bet365:
         description: 'true＝同時抓 bet365 籃球（要開瀏覽器，較慢）'
         required: false
@@ -43,6 +51,7 @@ jobs:
             echo "SSH_OPT=-o StrictHostKeyChecking=accept-new" >> "$GITHUB_ENV"
           fi
       - name: 先拿最新資料（盤口歷史接著累積，不從舊檔重來）
+        if: ${{ inputs.stake != 'false' }}
         env:
           HOST: ${{ secrets.ORACLE_HOST }}
         run: |
@@ -70,6 +79,7 @@ jobs:
           done
           sha1sum data/stake_api_odds.json data/nba_stake_odds.json data/nba_bet365_odds.json > /tmp/before.sha1 || true
       - name: Stake 冰球／籃球（資料介面，不需瀏覽器）
+        if: ${{ inputs.stake != 'false' }}
         run: |
           if grep -qx stake_api_odds /tmp/base_ok; then timeout 240 node stake_api_odds.js || echo "WARN Stake 冰球失敗"; else echo "略過 Stake 冰球（沒有完整的舊檔）"; fi
           if grep -qx nba_stake_odds /tmp/base_ok; then timeout 180 node nba_stake_odds.js || echo "WARN Stake 籃球失敗"; else echo "略過 Stake 籃球（沒有完整的舊檔）"; fi
@@ -87,6 +97,7 @@ jobs:
           python -m patchright install chromium >/dev/null
           if grep -qx nba_bet365_odds /tmp/base_ok; then timeout 300 node nba_bet365_odds.js || echo "WARN bet365 籃球失敗"; else echo "略過 bet365 籃球（沒有完整的舊檔）"; fi
       - name: 只把有更新的檔案傳回 Oracle 主機
+        if: ${{ inputs.stake != 'false' }}
         env:
           HOST: ${{ secrets.ORACLE_HOST }}
         run: |
@@ -98,6 +109,26 @@ jobs:
             ssh -i ~/.ssh/fb_key $SSH_OPT -o BatchMode=yes "ubuntu@$HOST" "upload $f" < "data/$f" && sent=$((sent+1))
           done
           echo "傳回主機 $sent 個檔案"
+      - name: Stake 單節大小盤（只抓開賽前；接著主機的日檔抓，傳回主機合併、不覆蓋）
+        # 2026-12-21 使用者：電腦斷線要改由 GitHub 雲端抓。這裡抓的盤口列帶 src:"github"。
+        if: ${{ inputs.quarters == 'true' }}
+        env:
+          HOST: ${{ secrets.ORACLE_HOST }}
+          QUARTERS_SRC: github
+        run: |
+          [ -f ~/.ssh/fb_key ] && [ -n "$HOST" ] || { echo "::error::缺 ORACLE_FALLBACK_KEY / ORACLE_HOST secret"; exit 1; }
+          Q=data/archive/nba_stake_quarters; mkdir -p "$Q"
+          for k in -1 0 1; do
+            d=$(TZ=Asia/Taipei date -d "$k day" +%F)
+            if ssh -i ~/.ssh/fb_key $SSH_OPT -o BatchMode=yes -o ConnectTimeout=20 "ubuntu@$HOST" "download nba_stake_quarters/$d.json" > /tmp/q.json 2>/dev/null \
+              && node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' /tmp/q.json; then
+              mv /tmp/q.json "$Q/$d.json"; echo "主機日檔 $d"
+            else echo "主機沒有 $d 的日檔"; fi
+          done
+          timeout 180 node nba_stake_quarters.js || echo "::warning::單節盤這輪失敗"
+          node -e 'const fs=require("fs"),d=process.argv[1],o={};for(const f of fs.readdirSync(d))if(/^\d{4}-\d\d-\d\d\.json$/.test(f))o[f.slice(0,10)]=JSON.parse(fs.readFileSync(d+"/"+f,"utf8"));process.stdout.write(JSON.stringify(o))' "$Q" > /tmp/q_bundle.json
+          node -e 'const o=JSON.parse(require("fs").readFileSync("/tmp/q_bundle.json","utf8"));for(const [d,doc] of Object.entries(o)){let n=0,g=0;for(const e of Object.values(doc.entries||{}))for(const rows of Object.values(e.quarters||{}))for(const r of rows){n++;if(r.src==="github")g++}console.log(d,"場次",Object.keys(doc.entries||{}).length,"盤口列",n,"其中 GitHub 抓的",g)}'
+          ssh -i ~/.ssh/fb_key $SSH_OPT -o BatchMode=yes "ubuntu@$HOST" "merge-quarters" < /tmp/q_bundle.json
       - name: 刪除金鑰
         if: always()
         run: rm -f ~/.ssh/fb_key

@@ -7,6 +7,15 @@
 
 三個盤口檔：`stake_api_odds.json`（Stake 冰球）、`nba_stake_odds.json`（Stake 籃球）、`nba_bet365_odds.json`（bet365 籃球）。
 
+## Stake 單節大小盤（2026-12-21 加）
+- 電腦：排程 `SBP-Local-Stake-Quarters` 每 15 分跑 `ops/pc-runner/stake_quarters.js`（只抓開賽前）→ 把有變的日檔送主機
+  `merge_quarters.js` 合併（主機回傳合併結果存回電腦）→ 同一條連線 `touch .ops_state/pc_quarters`。
+- 主機：`pc_quarters` 超過 25 分沒更新 → `fallback_dispatch.sh` 呼叫 `fallback-stake.yml`（`quarters=true`，約 15 分一次；
+  電腦其他排程正常時 `stake=false`，只抓單節盤）。
+- GitHub：用專用金鑰 `download nba_stake_quarters/<日期>.json` 拿主機前天～明天的日檔 → 跑 `nba_stake_quarters.js`
+  （新列帶 `src:"github"`）→ `merge-quarters` 送回主機合併。兩邊都是合併、只增不減，交接時不會互相蓋掉。
+- 存檔：`data/archive/nba_stake_quarters/<台灣日期>.json`，永不刪除。
+
 ## 一次性設定（憑證一律由使用者本人輸入；Claude 不代填、不轉述）
 
 1. **建立備援專用金鑰（只能下載／上傳三個 json）**：在家用電腦產生，公鑰加到主機並綁強制指令

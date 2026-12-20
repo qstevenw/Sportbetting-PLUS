@@ -108,6 +108,10 @@
   @media (max-width:680px){ .bqs th, .bqs td{ padding:1px 3px; } }
   .bqs .side{ color:var(--ink-dim); font-size:10px; }
   .bqs .liveq{ color:#3ad6a0; font-weight:700; }
+  .bqs .qou b{ display:block; font-size:13px; line-height:1.15; } .bqs .qou i{ display:block; font-style:normal; font-size:9.5px; color:#5c6678; }
+  .qo{ color:var(--hot); } .qu{ color:#3aa0ff; } .qp{ color:var(--ink-dim); }
+  .qsum{ margin-top:3px; font-size:13px; font-weight:800; color:var(--ink); white-space:nowrap; } .qsum small{ font-weight:400; font-size:10px; color:var(--ink-dim); margin-left:4px; }
+  .qsum.hit{ padding:0 8px; border:1px solid var(--lit); border-radius:999px; }
   .binfo{ display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; border:1px solid var(--ink-dim); color:var(--ink-dim); font-size:11px; font-weight:700; font-family:Georgia,serif; font-style:italic; cursor:pointer; flex:0 0 auto; user-select:none; }
   .binfo:hover{ border-color:var(--lit); color:var(--lit); }
   .bpop{ position:fixed; z-index:6000; min-width:210px; max-width:320px; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; box-shadow:0 14px 34px rgba(0,0,0,.6); padding:11px 13px; font-size:12px; line-height:1.75; color:var(--ink); }
@@ -804,6 +808,30 @@ function nbaArchiveDayLoad(date){
       if(st) api.addArchive("stake", st); if(b3) api.addArchive("bet365", b3); render(); };
     apply();
   })();
+}
+// ===== 單節大小（2026-12-20 使用者：「在計分欄增加辨識幾大幾小的功能，不然還要我自己算」）=====
+// 盤＝Stake 開賽前最後一個單節盤（data/archive/nba_stake_quarters/<日期>.json，2026-12-21 起）；沒開盤的節留空，不用別的盤或平均代替。
+const nbaQL = {};
+function nbaQuarterLinesLoad(date){
+  if(!date || doc.activeLeague!=="NBA" || date<"2026-12-21") return;
+  const c = nbaQL[date] || (nbaQL[date]={ at:0, entries:null });
+  if(Date.now()-c.at < (date<twOffset(0) ? 3600e3 : 5*60e3)) return;
+  c.at = Date.now();
+  fetch(`data/archive/nba_stake_quarters/${date}.json?t=${Date.now()}`).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.entries){ c.entries=j.entries; render(); } }).catch(()=>{});
+}
+function nbaQuarterCalls(model){
+  const entry = ((nbaQL[model.date]||{}).entries||{})[model.officialId];
+  if(!entry || !entry.quarters) return null;
+  const inn = String(model.inning||""), curQ = /OT/.test(inn) ? 5 : +((/第(\d)節/.exec(inn)||[])[1]||0);   // 玩運彩 inning：第1~4節／OT／1OT
+  const pts = (i)=>{ const a=(model.qAway||[])[i], h=(model.qHome||[])[i]; return a==null||h==null ? null : (+a)+(+h); };
+  const calls = [0,1,2,3].map(i=>{
+    const row = (entry.quarters["q"+(i+1)]||[]).filter(r=>r.act).pop();
+    if(!row) return { line:null, pts:pts(i), r:null };
+    const p = pts(i), done = model.status==="finished" || curQ > i+1 || [1,2,3,4].some(k=>pts(i+k)>0);   // 已打到後面的節（下一節剛開打還是 0:0）＝這節打完
+    const r = p==null ? null : p>row.line ? "大" : !done ? null : p<row.line ? "小" : "走";    // 還沒打完但已超過盤口＝確定是大
+    return { line:row.line, o:row.o, u:row.u, pts:p, r };
+  });
+  return calls.some(c=>c.line!=null) ? calls : null;
 }
 async function loadPregame(){
   const feeds = [["WNBA","data/wnba_pregame.json"],["NBA","data/nba_pregame.json"]];
@@ -2242,8 +2270,17 @@ function renderCardW(model){
       let th="<tr><th></th>"; for(let i=1;i<=nQ;i++) th+=`<th>${i<=4?"Q"+i:"OT"}</th>`; th+="</tr>";
       const cells=(arr)=>{ let h=""; for(let i=0;i<nQ;i++){ const v=(arr||[])[i]; const liveq = live && i===(arr||[]).length-1; h+=`<td class="${liveq?"liveq":""}">${v==null?"–":v}</td>`; } return h; };
       const t=document.createElement("table"); t.className="bqs";
-      t.innerHTML = `${th}<tr><td class="side">客</td>${cells(model.qAway)}</tr><tr><td class="side">主</td>${cells(model.qHome)}</tr>`;
+      const calls = model.league==="NBA" ? nbaQuarterCalls(model) : null;
+      const qcls = { "大":"qo", "小":"qu", "走":"qp" };
+      const ouRow = calls ? `<tr class="qou"><td></td>${calls.map((c,i)=>c.line==null ? `<td title="Q${i+1} 開賽前沒有盤">–</td>`
+        : `<td title="Q${i+1} Stake 開賽前 ${c.line}（大 ${c.o}／小 ${c.u}）${c.pts!=null?"・兩隊合計 "+c.pts:""}"><b class="${qcls[c.r]||""}">${c.r||"·"}</b><i>${c.line}</i></td>`).join("")}</tr>` : "";
+      t.innerHTML = `${th}<tr><td class="side">客</td>${cells(model.qAway)}</tr><tr><td class="side">主</td>${cells(model.qHome)}</tr>${ouRow}`;
       mid.appendChild(t);
+      if(calls){
+        const nO=calls.filter(c=>c.r==="大").length, nU=calls.filter(c=>c.r==="小").length, miss=calls.map((c,i)=>c.line==null?"Q"+(i+1):"").filter(Boolean);
+        if(nO+nU){ const sum=document.createElement("div"); sum.className="qsum"+(nO+nU===4&&nO!==nU&&nO&&nU?" hit":"");
+          sum.innerHTML=`<span class="qo">${nO}大</span><span class="qu">${nU}小</span>${miss.length?`<small>缺 ${miss.join("、")}</small>`:""}`; mid.appendChild(sum); }
+      }
     }
     score.append(teamBlock("away",["score","name","pcts"]), mid, teamBlock("home",["pcts","name","score"]));
     body.appendChild(score);
@@ -2771,6 +2808,7 @@ $("#lgWNBA").onclick = ()=> setLeague("WNBA");
 // ===== render =====
 function render(){
   closeBPop();
+  nbaQuarterLinesLoad(doc.activeDate);                                       // 單節大小盤（計分欄標幾大幾小）
   nbaArchiveDayLoad(doc.activeDate);                                         // 舊日期：讀永久存檔（載完會再畫一次）
   renderDates();
   $("#lgNBA").classList.toggle("on", doc.activeLeague==="NBA");
