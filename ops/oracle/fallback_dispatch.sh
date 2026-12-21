@@ -18,7 +18,8 @@ qhb=$(age "$ST/pc_quarters")
 stake=false; [ "$hb" -gt 600 ] && [ "$(age "$ST/fallback_last_dispatch")" -ge 240 ] && stake=true
 quarters=false; [ "$qhb" -gt 1500 ] && [ "$(age "$ST/fallback_last_quarters")" -ge 840 ] && quarters=true
 if [ "$stake" = false ] && [ "$quarters" = false ]; then
-  if [ "$hb" -le 600 ]; then echo "家用電腦在線（${hb} 秒前回報、單節盤 ${qhb} 秒前）→ GitHub 備援不啟動"; else echo "4 分鐘內已請過 GitHub，略過"; fi
+  if [ "$hb" -le 600 ] && [ "$qhb" -le 1500 ]; then echo "家用電腦在線（${hb} 秒前回報、單節盤 ${qhb} 秒前）→ GitHub 備援不啟動"
+  else echo "電腦 ${hb} 秒、單節盤 ${qhb} 秒沒回報；GitHub 剛代抓過（Stake 4 分、單節盤 14 分內不重複），等下一輪"; fi
   exit 0
 fi
 b365=false; [ "$stake" = true ] && [ "$(age "$ST/fallback_last_b365")" -ge 840 ] && b365=true   # bet365 要開瀏覽器較慢 → 約 15 分鐘一次
